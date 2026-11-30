@@ -1,3 +1,4 @@
+import {loadingMarkup} from '../ui/loading.js';
 import {MAX_TEXT,MAX_TRANSLATION_FIELD,validRequest,validOutput} from './protocol.js';
 import {directionFor} from './rules.js';
 import {acceptsAutomatic,splitDocument,translateDocument} from './document.js';
@@ -77,7 +78,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
       '<button class="n5-lookup-chip">Dịch câu</button></form>':'')+
       '<div data-translation-source></div><div data-translation-result></div><div data-translation-document></div>'+
       (full?'<div data-translation-facts></div>':'')+
-      '<p class="n5-result-note" data-translation-status role="status"></p>'+
+      '<p class="n5-result-note" data-translation-status role="status"></p><div data-n5-translation-loading aria-hidden="true"></div>'+
       '<div class="n5-lookup-actions n5-result-toolbar" aria-label="Thao tác bản dịch">'+
       (compact?['Dừng lượt dịch|cancel']:['Nghe tiếng Nhật|audio','Sao chép bản dịch|copy','Lưu câu|save','Kiểm tra câu|check','Dịch chuyên sâu bằng AI|ai','Dừng lượt dịch|cancel'])
         .map(item=>chip(...item.split('|'))).join('')+'</div>'+
@@ -93,6 +94,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
       '<div data-translation-history></div></details>':'');
     const target=root.querySelector('[data-translation-result]');
     const status=root.querySelector('[data-translation-status]');
+    const loading=root.querySelector('[data-n5-translation-loading]');
     const heading=root.querySelector('[data-translation-source]');
     const extra=root.querySelector('[data-translation-technical]');
     const source=root.querySelector('[name="text"]');
@@ -126,6 +128,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
       controller.signal.addEventListener('abort',()=>{
         if (ai) ai.disabled=false;
         tools.cancel.hidden=true;
+        loading.replaceChildren();
       },{once:true});
       tools.cancel.hidden=false;
       status.textContent='';
@@ -202,9 +205,11 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
           return;
         }
         status.textContent='Đang dịch bằng Gemini…';
+        loading.innerHTML=loadingMarkup();
         if (ai) ai.disabled=true;
         const reply=await sendOnce({text:selected,direction:actual},controller.signal,{retry:retry || force});
         if (!live(controller)) return;
+        loading.replaceChildren();
         if (reply.error) {status.textContent=messages[reply.error] || '';return;}
         const result={...reply.result,direction:actual};
         show(result);
