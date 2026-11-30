@@ -24,6 +24,7 @@
   let scrollFrame = 0;
   let lastScroll = Math.max(0,scrollY);
   let momentum = 0;
+  let cardGesture;
 
   const closeRail = () => document.body.removeAttribute('data-n5-rail-open');
 
@@ -86,6 +87,7 @@
     tabBar.classList.remove('is-scroll-hidden');
     lastScroll=Math.max(0,scrollY);
     momentum=0;
+    if (!desktop.matches) document.documentElement.toggleAttribute('data-n5-result-scrolled',lastScroll>=80);
   }
 
   function onScroll() {
@@ -154,6 +156,28 @@
     }
   }
 
+  main.addEventListener('touchstart',event=>{
+    cardGesture=undefined;
+    const card=event.target.closest('.flashcard-stage');
+    if (!card || event.target.closest('button') || event.touches.length!==1) return;
+    const {clientX,clientY,identifier}=event.touches[0];
+    cardGesture={card,clientX,clientY,identifier};
+  },{passive:true});
+  main.addEventListener('touchend',event=>{
+    const start=cardGesture;
+    cardGesture=undefined;
+    if (!start?.card.isConnected || event.touches.length) return;
+    const touch=Array.from(event.changedTouches).find(item=>item.identifier===start.identifier);
+    if (!touch) return;
+    const dx=touch.clientX-start.clientX;
+    const dy=touch.clientY-start.clientY;
+    if (Math.abs(dx)<56 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+    event.preventDefault();
+    if (dx<0) nextFlashcard();
+    else prevFlashcard();
+  },{passive:false});
+  main.addEventListener('touchcancel',()=>{cardGesture=undefined;},{passive:true});
+
   window.n5Workspace = {
     show(next) {
       if (view!==next) {
@@ -178,8 +202,13 @@
   window.addEventListener('resize',showTabs,{passive:true});
   document.addEventListener('click',onClick);
   sidebar.addEventListener('click',event=>{
-    if (desktop.matches && document.body.matches('.sidebar-collapsed,[data-n5-focus]') &&
-        event.target.closest('summary[data-n5-nav-heading]')) document.body.setAttribute('data-n5-rail-open','');
+    const summary=event.target.closest('summary[data-n5-nav-heading]');
+    if (!summary || !desktop.matches || !document.body.matches('.sidebar-collapsed,[data-n5-focus]')) return;
+    if (!document.body.hasAttribute('data-n5-rail-open')) {
+      event.preventDefault();
+      document.body.setAttribute('data-n5-rail-open','');
+      summary.parentElement.open=true;
+    }
   });
   document.addEventListener('pointerdown',event=>{
     if (!sidebar.contains(event.target)) closeRail();

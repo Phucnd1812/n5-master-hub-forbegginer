@@ -1942,7 +1942,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         <details class="nav-group" data-nav-group="tools">
           <summary class="n5-sidebar-heading" data-n5-nav-heading title="Tra cứu" aria-label="Tra cứu"><i data-lucide="search" aria-hidden="true"></i><span>Tra cứu</span></summary>
           <div class="space-y-1 mt-1">
-            <button onclick="navigateTo('translator')" data-nav="translator" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Google Dịch Nhật – Việt</span></button>
+            <button onclick="navigateTo('translator')" data-nav="translator" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Dịch Nhật – Việt</span></button>
             <button onclick="openGeminiProWindow()" title="Mở ứng dụng Gemini bằng tài khoản Google của bạn" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-xl transition-all"><i data-lucide="sparkles" class="w-5 h-5 mr-3 text-violet-500"></i><span>Gemini Pro (ứng dụng)</span><i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto opacity-60"></i></button>
             <button type="button" class="nav-item" data-n5-tool="handwriting"><i data-lucide="pen-line" aria-hidden="true"></i><span>Viết tay Kanji</span></button>
           </div>
@@ -4685,7 +4685,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <h2 id="n5DashboardContinue">${icon('book-open-check')} Tiếp tục học</h2>
             ${previous ? `<div class="n5-resume-card">
                 <p class="n5-bento-meta">${studyEscape(previous.label)}${lastLesson?' · '+studyEscape(lastLesson):''}</p>
-                ${title?`<p lang="ja" class="n5-resume-title">${studyEscape(title)}</p>`:''}
+                ${title?`<p lang="${position.view==='reading'?'vi':'ja'}" class="n5-resume-title">${studyEscape(title)}</p>`:''}
                 <button class="n5-native-action" type="button" onclick="resumeLearningPosition()">Mở bài học gần nhất ${icon('arrow-right')}</button>
               </div>` :
               `<div class="n5-resume-card"><p>Vị trí học sẽ được lưu khi bạn mở bài.</p>${go('vocab','Học từ vựng','arrow-right')}</div>`}
@@ -6315,17 +6315,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       if (item && p.view!=='reading') window.__n5PendingSearchTarget=item.id;
       navigateTo(p.view,false,p.view==='reading'?item?.id:undefined);
       if (item && window.__n5PendingSearchTarget===item.id) window.__n5PendingSearchTarget=null;
-      requestAnimationFrame(()=>{
-        if (state.currentView!==p.view || state.globalSearchActive) return;
-        const main = document.getElementById('mainContainer');
-        const target = item && document.getElementById('search-item-'+item.id);
-        const {scroller,scrollTop,readingTop} = n5LearningViewport(main);
-        const top = target && Number.isFinite(p.offset) ?
-          scrollTop+target.getBoundingClientRect().top-readingTop-p.offset :
-          Number.isFinite(p.scrollTop)?Math.max(0,p.scrollTop):0;
-        scroller.scrollTo({top,behavior:'instant'});
-        saveLearningPosition();
-      });
+      const main = document.getElementById('mainContainer');
+      const target = item && document.getElementById('search-item-'+item.id);
+      const {scroller,scrollTop,readingTop} = n5LearningViewport(main);
+      const top = target && Number.isFinite(p.offset) ?
+        scrollTop+target.getBoundingClientRect().top-readingTop-p.offset :
+        Number.isFinite(p.scrollTop)?Math.max(0,p.scrollTop):0;
+      scroller.scrollTo({top,behavior:'instant'});
+      saveLearningPosition();
     }
     function recordStudySession() {
       const now=Date.now(),previous=window.__n5LastStudyTick||window.__n5SessionStart||now;
@@ -7297,7 +7294,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       // swipe left to dismiss it. Ignore drawing surfaces and form controls.
       if (window.matchMedia('(max-width: 767px)').matches) {
         let swipeStartX = 0, swipeStartY = 0, swipeTracking = false;
-        const ignoredSwipeTarget = target => !!target.closest('input, textarea, select, button, a, canvas, [contenteditable="true"], .kanji-stroke-box');
+        const ignoredSwipeTarget = target => !!target.closest('input, textarea, select, button, a, canvas, [contenteditable="true"], .kanji-stroke-box, .flashcard-stage');
         document.addEventListener('touchstart', event => {
           if (event.touches.length !== 1) { swipeTracking = false; return; }
           const t = event.touches[0]; swipeStartX = t.clientX; swipeStartY = t.clientY;

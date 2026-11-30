@@ -155,9 +155,17 @@ html:root #sidebar nav .nav-item[aria-current="page"]::before {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  body[data-n5-focus] #mainLayout > header [data-n5-progress-summary] { display: none; }
+  body[data-n5-focus] #mainLayout > header :is([data-n5-progress-summary],#desktopSidebarToggleBtn) { display: none !important; }
 }
 @media (max-width: 767px) {
+  html:root #mainLayout {
+    margin-inline-start: 0 !important;
+    transition: none !important;
+  }
+  html:root #mainLayout > header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
   html:root #mobileBottomNav {
     max-width: 34rem;
     margin-inline: auto;
@@ -195,6 +203,7 @@ html:root #sidebar nav .nav-item[aria-current="page"]::before {
   }
   html[data-n5-keyboard-open] #mobileBottomNav,
   body[data-n5-focus] #mobileBottomNav { visibility: hidden; pointer-events: none; }
+  html:not([data-n5-result-scrolled]) #quickActions { visibility: hidden; pointer-events: none; }
   body[data-n5-focus] :is(#homeHeaderBtn,#backHeaderBtn) { display: none !important; }
   #n5FocusToggle { min-width: 44px; padding-inline: .55rem; }
   #n5FocusToggle span { display: none !important; }
@@ -241,6 +250,7 @@ html:root #mainContainer[data-n5-page="dashboard"] .n5-bento {
 }
 #dashboardPage.n5-bento .n5-bento-primary {
   grid-column: span 7;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -257,6 +267,12 @@ html:root #mainContainer[data-n5-page="dashboard"] .n5-bento {
     linear-gradient(127deg,#242966 3%,#383b8e 64%,#4559a5) !important;
   box-shadow: var(--n5-shadow);
 }
+html:root.dark #dashboardPage.n5-bento .n5-bento-primary {
+  background:
+    radial-gradient(ellipse at 105% 12%,#687bee65 0%,transparent 60%),
+    linear-gradient(127deg,#22264d 3%,#333979 64%,#384985) !important;
+}
+#dashboardPage.n5-bento .n5-bento-primary::after { content: none; }
 .n5-bento-primary h2 {
   margin: var(--n5-gap-4) 0 var(--n5-gap-2);
   font-size: clamp(1.46rem,2.8vw,2.3rem);
@@ -422,6 +438,9 @@ html[data-n5-effects=full] .n5-bento [data-n5-tilt]:hover { position: relative; 
   .n5-bento-heading { align-items: center; }
   .n5-bento-heading button kbd { display: none; }
   #dashboardPage.n5-bento .n5-bento-primary { grid-column: 1/-1; min-height: 0; }
+  .n5-bento-hero-icon { display: none; }
+  .n5-bento-primary h2 { margin-top: 0; }
+  #dashboardPage.n5-bento .n5-bento-primary > p { margin-bottom: 0 !important; }
   #dashboardPage .n5-bento-card { grid-column: 1/-1; padding: var(--n5-gap-4); }
   #dashboardPage .n5-bento-progress { grid-template-columns: minmax(0,1fr) auto; }
   .n5-bento-progress-track { grid-column: 1/-1; grid-row: 2; }
@@ -436,7 +455,7 @@ html:root #mainContainer[data-n5-page] [data-n5-study-card]:is([data-n5-study-ca
 .n5-grammar-meaning {
   margin-block: 0 var(--n5-gap-3);
   color: var(--n5-text);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--n5-vietnamese-scale,1));
   line-height: var(--n5-reading-line,1.65);
 }
 .n5-grammar-meaning strong { color: var(--n5-accent-strong); margin-inline-end: .35em; }
@@ -484,6 +503,7 @@ html:root #mainContainer[data-n5-page] [data-n5-study-card]:is([data-n5-study-ca
   background: var(--n5-accent);
 }
 #mainContainer #flashcardElement { transition-duration: var(--n5-settle) !important; }
+#mainContainer .flashcard-stage { touch-action: pan-y pinch-zoom; }
 #mainContainer .flashcard-stage:focus-visible { outline: 2px solid var(--n5-focus); outline-offset: 5px; border-radius: var(--n5-card-radius); }
 html:root #mainContainer[data-n5-page=flashcard] .flashcard-front-face { background: var(--n5-surface-elevated) !important; }
 html:root #mainContainer[data-n5-page=flashcard] .flashcard-back-face { background: linear-gradient(136deg,#272b56,#243f59) !important; }

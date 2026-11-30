@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.54.1 — Premium Native Experience
+
+- Tổ chức trang Tổng quan thành Bento với tra cứu, tiếp tục học, ôn tập, lịch sử, công cụ ghim và tiến độ giáo trình.
+- Thanh bên desktop có thanh biểu tượng thu gọn và mở nhóm bằng chuột hoặc bàn phím. Thanh điều hướng mobile dạng nổi tự ẩn khi đọc cuộn xuống và hiện lại khi cuộn lên.
+- Thêm chế độ Tập trung và khôi phục bài gần nhất theo mục, bộ lọc và vị trí đọc. Giữ đường truy cập tra cứu, phát âm và Ctrl+K.
+- Tinh chỉnh thẻ từ vựng, Kanji, ngữ pháp và Flashcard. Thêm thanh tiến độ thẻ, phản hồi gọn và trạng thái chờ có độ trễ cho tác vụ tải dữ liệu.
+- Cập nhật cache PWA và kiểm thử nâng cấp từ v5.53. [Báo cáo v5.54.1](docs/v5.54.1-review.md)
+
 ## v5.53 — Intelligent Dictionary, Hybrid Translation & Native Experience
 
 - Nhận diện Kanji tự động sau khi dừng viết. Phạm vi Thông minh kết hợp kho giáo trình với 6.703 mẫu ngoại tuyến và so khớp cả khi tỷ lệ nét hơi lệch. Giữ phạm vi N5 và nút Nhận diện thủ công.

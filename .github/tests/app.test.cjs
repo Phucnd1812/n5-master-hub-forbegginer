@@ -406,7 +406,7 @@ test('Tổng quan is a standalone active button on desktop and mobile', {timeout
   assert.equal(await sidebarHome.getAttribute('aria-current'),'page');
   assert.equal(await sidebarHome.getAttribute('aria-expanded'),null);
   assert.equal(await sidebarHome.locator('svg.lucide-house').count(),1);
-  assert.equal(await page.locator('#sidebar nav details summary').count(),4);
+  assert.equal(await page.locator('#sidebar nav details summary').count(),5);
   await go(page,'analytics');
   assert.equal(await sidebarHome.getAttribute('aria-current'),null);
   await sidebarHome.click();
@@ -415,6 +415,8 @@ test('Tổng quan is a standalone active button on desktop and mobile', {timeout
   assert(await page.locator('body').evaluate(body => body.classList.contains('sidebar-collapsed')));
   await page.locator('#desktopSidebarToggleBtn').click();
   await page.setViewportSize({width:390,height:844});
+  const resized=await page.evaluate(()=>document.getElementById('mainLayout').getBoundingClientRect().right);
+  assert(resized<=391);
   const bottomHome = page.locator('[data-mobile-tab="home"]');
   assert.equal(await bottomHome.getAttribute('aria-current'),'page');
   await page.locator('[data-mobile-tab="learn"]').click();
@@ -628,7 +630,7 @@ test('touch layout preserves full depth without pointer tilt or horizontal overf
   await page.locator('#sidebarOverlay').tap({position:{x:page.viewportSize().width - 8,y:100}});
   await page.waitForFunction(() => document.documentElement.dataset.n5Effects === 'full');
   const stat = page.locator('.dashboard-stat-card[data-n5-tilt]').first();
-  await stat.tap();
+  await stat.scrollIntoViewIfNeeded();
   await stat.dispatchEvent('pointermove',{pointerType:'touch',clientX:12,clientY:34,bubbles:true});
   assert.equal(await page.locator('[data-n5-tilting]').count(),0);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -1318,6 +1320,7 @@ test('AI respects manual mode, caches and cancels requests, and renders provider
   const preview=page.locator('#n5InstantLookup:not([hidden])');
   await preview.getByText('Đang dịch bằng Gemini…',{exact:true}).waitFor();
   await receivedHeldRequest;
+  await preview.locator('[data-n5-translation-loading] .n5-skeleton-lines').waitFor();
   assert.equal(calls,used+1);
   await inline.getByText(/Bản dịch đối chiếu/).waitFor();
   await search.fill('テレビを見ています。');
@@ -1895,4 +1898,113 @@ test('live recognition returns independently authored 知 折 着 without manual
     assert.equal(await panel.locator('[data-n5-handwriting-scope="smart"]').getAttribute('aria-pressed'),'true');
     await panel.getByRole('button',{name:'Xóa nét'}).click();
   }
+});
+
+test('Bento reuses local history, pins tools, and restores the study item and filter after reload', {timeout:90_000}, async t => {
+  const {page}=await openApp(t,{viewport:{width:1370,height:940}});
+  const main=page.locator('#mainContainer');
+  const dashboard=main.locator('#dashboardPage');
+  const columns=await dashboard.evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length);
+  assert.equal(columns,12);
+  const pin=dashboard.locator('[data-n5-pin="translator"]');
+  await pin.click();
+  assert.equal(await pin.getAttribute('aria-pressed'),'true');
+  const favourite=page.locator('#sidebar [data-n5-pinned] [data-n5-tool="translator"]');
+  await favourite.waitFor();
+  await page.locator('#desktopSidebarToggleBtn').click();
+  const rail=page.locator('#sidebar');
+  assert((await rail.boundingBox()).width<100);
+  const learn=rail.locator('[data-nav-group=learn] summary');
+  await learn.press('Enter');
+  assert((await rail.boundingBox()).width>170);
+  await rail.locator('[data-nav=vocab]').click();
+  assert.equal(await main.getAttribute('data-n5-page'),'vocab');
+  assert((await rail.boundingBox()).width<100);
+  await main.getByLabel('Lọc kho từ vựng').selectOption('Bài 6C');
+  await page.evaluate(()=>{
+    const main=document.getElementById('mainContainer');
+    const target=main.querySelector('#search-item-v6c_028');
+    const delta=target.getBoundingClientRect().top-main.getBoundingClientRect().top-30;
+    main.scrollTop+=delta;
+    saveLearningPosition();
+  });
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('n5_hub_last_position')));
+  assert.equal(saved.filter,'Bài 6C');
+  assert(saved.itemId.startsWith('v6c_'));
+  await page.reload();
+  await dashboard.getByRole('button',{name:'Mở bài học gần nhất'}).click();
+  assert.equal(await main.getAttribute('data-n5-page'),'vocab');
+  assert.equal(await main.getByLabel('Lọc kho từ vựng').inputValue(),'Bài 6C');
+  const target=main.locator('#search-item-'+saved.itemId);
+  await target.waitFor();
+  await page.waitForFunction(({itemId,offset})=>{
+    const node=document.getElementById('search-item-'+itemId);
+    return node && Math.abs(node.getBoundingClientRect().top-node.closest('main').getBoundingClientRect().top-offset)<5;
+  },saved);
+  const restored=await target.evaluate(node=>node.getBoundingClientRect().top-node.closest('main').getBoundingClientRect().top);
+  assert(Math.abs(restored-saved.offset)<5,JSON.stringify({restored,saved}));
+  await favourite.click();
+  assert.equal(await main.getAttribute('data-n5-page'),'translator');
+});
+
+test('Focus preserves the current flashcard and allows a dialog to close before exiting Focus', {timeout:60_000}, async t => {
+  const {page}=await openApp(t,{viewport:{width:1280,height:800},reducedMotion:'reduce'});
+  await go(page,'flashcard');
+  const stage=page.getByRole('region',{name:'Thẻ ôn tập'});
+  await stage.click();
+  const before=await page.evaluate(()=>({index:state.fcIndex,flipped:state.fcFlipped,deck:state.fcDeckIds}));
+  assert.equal(before.flipped,true);
+  const focus=page.locator('#n5FocusToggle');
+  await focus.click();
+  assert.equal(await focus.getAttribute('aria-pressed'),'true');
+  assert.deepEqual(await page.evaluate(()=>({index:state.fcIndex,flipped:state.fcFlipped,deck:state.fcDeckIds})),before);
+  assert.equal(await stage.locator('.flashcard-front-face').getAttribute('aria-hidden'),'true');
+  await page.keyboard.press('Control+k');
+  const palette=page.getByRole('dialog',{name:'Tra cứu và đi nhanh'});
+  await palette.waitFor();
+  await page.keyboard.press('Escape');
+  await palette.waitFor({state:'hidden'});
+  assert.equal(await focus.getAttribute('aria-pressed'),'true');
+  await page.keyboard.press('Escape');
+  assert.equal(await focus.getAttribute('aria-pressed'),'false');
+  assert.deepEqual(await page.evaluate(()=>({index:state.fcIndex,flipped:state.fcFlipped,deck:state.fcDeckIds})),before);
+});
+
+test('mobile floating tabs ignore small scrolls and clear the keyboard and Focus area', {timeout:60_000}, async t => {
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'});
+  await go(page,'grammar');
+  const tabs=page.locator('#mobileBottomNav');
+  assert(await tabs.isVisible());
+  await page.evaluate(()=>window.scrollTo(0,310));
+  await page.waitForFunction(()=>document.querySelector('#mobileBottomNav').classList.contains('is-scroll-hidden'));
+  await page.evaluate(()=>window.scrollTo(0,300));
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert(await tabs.evaluate(el=>el.classList.contains('is-scroll-hidden')));
+  await page.evaluate(()=>window.scrollTo(0,260));
+  await page.waitForFunction(()=>!document.querySelector('#mobileBottomNav').classList.contains('is-scroll-hidden'));
+  const tabButtons=await tabs.locator('button').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+  assert(tabButtons.every(height=>height>=44));
+  await page.evaluate(()=>document.documentElement.setAttribute('data-n5-keyboard-open',''));
+  await tabs.waitFor({state:'hidden'});
+  await page.evaluate(()=>document.documentElement.removeAttribute('data-n5-keyboard-open'));
+  const focus=page.locator('#n5FocusToggle');
+  await focus.tap();
+  await tabs.waitFor({state:'hidden'});
+  assert(await focus.isVisible());
+  await focus.tap();
+  await tabs.waitFor({state:'visible'});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await go(page,'flashcard');
+  await page.locator('.flashcard-stage').evaluate(stage=>{
+    const start={clientX:245,clientY:180,identifier:1};
+    const finish={clientX:128,clientY:186,identifier:1};
+    for (const [type,touches,changedTouches] of [['touchstart',[start],[]],['touchend',[],[finish]]]) {
+      const event=new Event(type,{bubbles:true,cancelable:true});
+      Object.defineProperties(event,{touches:{value:touches},changedTouches:{value:changedTouches}});
+      stage.dispatchEvent(event);
+    }
+  });
+  await page.waitForFunction(()=>state.fcIndex===1);
+  assert.equal(await page.evaluate(()=>state.fcFlipped),false);
+  assert.equal(await page.locator('body').evaluate(body=>body.classList.contains('sidebar-drawer-open')),false);
 });
