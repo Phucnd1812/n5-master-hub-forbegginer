@@ -1,4 +1,4 @@
-const RELEASE = '5.53';
+const RELEASE = '5.54.1';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -12,8 +12,11 @@ const assets = new Set([
   `assets/smart-study.js?v=${RELEASE}`,
   `assets/tailwind.css?v=${RELEASE}`,
   `assets/ui/premium.css?v=${RELEASE}`,
+  `assets/ui/native.css?v=${RELEASE}`,
   `assets/ui/effects.js?v=${RELEASE}`,
+  `assets/ui/native.js?v=${RELEASE}`,
   'assets/ui/reading.js',
+  'assets/ui/loading.js',
   `assets/ui/handwriting.css?v=${RELEASE}`,
   `assets/ui/handwriting.js?v=${RELEASE}`,
   `assets/learning/builder.css?v=${RELEASE}`,

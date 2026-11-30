@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="application-name" content="N5 Master Hub">
-  <meta name="n5-release" content="5.53">
+  <meta name="n5-release" content="5.54.1">
   <meta name="description" content="Học tiếng Nhật JLPT N5 với từ vựng, Kanji, ngữ pháp và Flashcard ngoại tuyến.">
   <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -15,13 +15,14 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch.png">
-  <title>N5 Master Hub v5.53</title>
+  <title>N5 Master Hub v5.54.1</title>
   <link rel="stylesheet" href="./assets/fonts/v1/fonts.css">
   <script src="./assets/vendor/lucide-1.77.0.min.js" defer></script>
-  <script src="./assets/study-engine.js?v=5.53" defer></script>
-  <script src="./assets/smart-study.js?v=5.53" defer></script>
-  <script src="./assets/ui/effects.js?v=5.53" defer></script>
-  <script src="./pwa.js?v=5.53" defer></script>
+  <script src="./assets/study-engine.js?v=5.54.1" defer></script>
+  <script src="./assets/smart-study.js?v=5.54.1" defer></script>
+  <script src="./assets/ui/effects.js?v=5.54.1" defer></script>
+  <script src="./assets/ui/native.js?v=5.54.1" defer></script>
+  <script src="./pwa.js?v=5.54.1" defer></script>
   <script type="module" src="./assets/ui/reading.js"></script>
   <style>
     :root {
@@ -1897,15 +1898,16 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 .n5-personal-dialog{width:min(100%,550px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:#fff;color:#142437;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 25px 80px #0005;}
 .dark .n5-personal-dialog{background:#142337;color:#e5eef7}.n5-personal-dialog label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.4 system-ui}.n5-personal-dialog input,.n5-personal-dialog select,.n5-personal-dialog textarea,.n5-p-actions select,.n5-p-actions input{width:100%;box-sizing:border-box;border:1px solid #94a3b877;background:#94a3b812;color:inherit;border-radius:12px;padding:10px;font:400 16px/1.4 system-ui;min-width:0}.n5-personal-dialog textarea{resize:vertical}.n5-p-button{padding:10px 13px;border-radius:12px;border:1px solid #94a3b855;background:#94a3b816;color:inherit;font-weight:700;font-size:13px;line-height:1.35;cursor:pointer;min-height:40px}.n5-p-button.primary{background:#0579b5;color:#fff;border-color:transparent}.n5-p-button.retry{background:#fef3c7;color:#92400e;border-color:#fbbf24}.n5-p-button:disabled{opacity:.4;cursor:default}.n5-p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.n5-p-actions select,.n5-p-actions input{flex:1 1 140px;width:auto}.n5-p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #94a3b855;overflow-wrap:anywhere}.n5-p-row>div:first-child{min-width:0;flex:1}.n5-p-study{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:290px;padding:24px;border:1px solid #7dd3fc;border-radius:24px;background:linear-gradient(145deg,#eefaff,#e6fcf4);color:#16344c;text-align:center;overflow-wrap:anywhere;animation:n5PEnter .2s ease-out}.n5-p-study strong{font-size:clamp(24px,6vw,38px);line-height:1.5}.n5-p-study.answer{background:linear-gradient(140deg,#123449,#075b55);color:#fff}.dark .n5-p-study:not(.answer){background:#193347;color:#eff9ff}.n5-p-add{font-size:12px;white-space:nowrap}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto}.n5-smart-row>.n5-p-actions{justify-content:end}.n5-smart-row>.n5-p-add{grid-column:1/-1;justify-self:end}.n5-smart-row>.n5-p-actions .n5-p-add{white-space:normal}@keyframes n5PEnter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.n5-p-study{animation:none}}@media(max-width:600px){.n5-personal-overlay{align-items:flex-end;padding:8px}.n5-personal-dialog{max-height:85dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.n5-smart-row>.n5-p-actions{grid-column:1/-1}.n5-p-row{align-items:flex-start}.n5-p-row .n5-p-actions{flex-direction:column}}
 </style>
-  <link rel="stylesheet" href="./assets/tailwind.css?v=5.53">
-  <link rel="stylesheet" href="./assets/search/lookup.css?v=5.53">
-  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=5.53">
-  <link rel="stylesheet" href="./assets/learning/builder.css?v=5.53">
-  <link rel="stylesheet" href="./assets/learning/checker.css?v=5.53">
-  <link rel="stylesheet" href="./assets/ui/premium.css?v=5.53">
-  <link rel="stylesheet" href="./assets/translation/translation.css?v=5.53">
-  <link rel="stylesheet" href="./assets/search/result.css?v=5.53">
-  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=5.53">
+  <link rel="stylesheet" href="./assets/tailwind.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/search/lookup.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/learning/builder.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/learning/checker.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/ui/premium.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/ui/native.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/translation/translation.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/search/result.css?v=5.54.1">
+  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=5.54.1">
 </head>
 <body class="h-full bg-slate-50 dark:bg-jpdark-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
   <div id="app" class="flex h-screen overflow-hidden">
@@ -1916,7 +1918,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       <div class="h-16 flex items-center justify-between px-5 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('dashboard')">
           <img src="./assets/icons/brand.png" alt="N5 Master Hub" width="36" height="36" decoding="async" draggable="false" class="w-9 h-9 rounded-xl object-cover shadow-md shadow-sakura-500/30 border border-white/20">
-          <div>
+          <div class="n5-sidebar-brand-text">
             <h1 class="font-bold text-base leading-tight tracking-tight text-slate-900 dark:text-white">N5 Master Hub</h1>
             <p class="text-xs text-sakura-500 dark:text-sakura-400 font-medium">Giáo trình Dũng Mori</p>
           </div>
@@ -1926,51 +1928,60 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         </button>
       </div>
 
-      <!-- Navigation Menu: grouped to keep the sidebar compact -->
       <nav class="flex-1 px-3 py-4 space-y-3 overflow-y-auto" aria-label="Điều hướng chính">
-        <button type="button" onclick="navigateTo('dashboard')" data-nav="dashboard" aria-current="page" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="house" class="w-5 h-5 mr-3" aria-hidden="true"></i><span>Tổng quan</span></button>
+        <button type="button" title="Tổng quan" aria-label="Tổng quan" onclick="navigateTo('dashboard')" data-nav="dashboard" aria-current="page" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="house" class="w-5 h-5 mr-3" aria-hidden="true"></i><span>Tổng quan</span></button>
         <details class="nav-group" data-nav-group="learn">
-          <summary class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 cursor-pointer select-none">Học kiến thức</summary>
+          <summary class="n5-sidebar-heading" data-n5-nav-heading title="Học kiến thức" aria-label="Học kiến thức"><i data-lucide="book-open" aria-hidden="true"></i><span>Học kiến thức</span></summary>
           <div class="space-y-1 mt-1">
-            <button onclick="navigateTo('grammar')" data-nav="grammar" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i><span>Ngữ pháp</span></button>
             <button onclick="navigateTo('vocab')" data-nav="vocab" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Từ vựng</span></button>
+            <button onclick="navigateTo('grammar')" data-nav="grammar" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i><span>Ngữ pháp</span></button>
             <button onclick="navigateTo('kanji')" data-nav="kanji" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="type" class="w-5 h-5 mr-3"></i><span>Chữ Hán & Luyện viết</span></button>
-            <button onclick="navigateTo('formPractice')" data-nav="formPractice" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="repeat-2" class="w-5 h-5 mr-3"></i><span>Luyện chia thể tổng hợp</span></button>
             <button onclick="navigateTo('numberGuide')" data-nav="numberGuide" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i><span>Số đếm & Cách đếm</span></button>
           </div>
         </details>
-        <details class="nav-group" data-nav-group="practice">
-          <summary class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 cursor-pointer select-none">Luyện tập</summary>
+        <details class="nav-group" data-nav-group="tools">
+          <summary class="n5-sidebar-heading" data-n5-nav-heading title="Tra cứu" aria-label="Tra cứu"><i data-lucide="search" aria-hidden="true"></i><span>Tra cứu</span></summary>
           <div class="space-y-1 mt-1">
-            <button onclick="navigateTo('srs')" data-nav="srs" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="calendar-clock" class="w-5 h-5 mr-3"></i><span>Ôn tập đến hạn (SRS)</span></button>
-            <button onclick="navigateTo('flashcard')" data-nav="flashcard" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="layers" class="w-5 h-5 mr-3"></i><span>Flashcard</span></button>
+            <button onclick="navigateTo('translator')" data-nav="translator" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Google Dịch Nhật – Việt</span></button>
+            <button onclick="openGeminiProWindow()" title="Mở ứng dụng Gemini bằng tài khoản Google của bạn" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-xl transition-all"><i data-lucide="sparkles" class="w-5 h-5 mr-3 text-violet-500"></i><span>Gemini Pro (ứng dụng)</span><i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto opacity-60"></i></button>
+            <button type="button" class="nav-item" data-n5-tool="handwriting"><i data-lucide="pen-line" aria-hidden="true"></i><span>Viết tay Kanji</span></button>
+          </div>
+        </details>
+        <details class="nav-group" data-nav-group="practice">
+          <summary class="n5-sidebar-heading" data-n5-nav-heading title="Luyện tập" aria-label="Luyện tập"><i data-lucide="pencil-line" aria-hidden="true"></i><span>Luyện tập</span></summary>
+          <div class="space-y-1 mt-1">
+            <button onclick="navigateTo('formPractice')" data-nav="formPractice" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="repeat-2" class="w-5 h-5 mr-3"></i><span>Luyện chia thể tổng hợp</span></button>
             <button onclick="navigateTo('conjugation')" data-nav="conjugation" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="replace" class="w-5 h-5 mr-3"></i><span>Luyện chia động từ</span></button>
             <button type="button" onclick="n5OpenLearningTool('builder',this)" data-nav="sentenceBuilder" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="pencil-line" class="w-5 h-5 mr-3"></i><span>Luyện đặt câu</span></button>
             <button type="button" onclick="n5OpenLearningTool('checker',this)" data-nav="grammarChecker" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="spell-check" class="w-5 h-5 mr-3"></i><span>Kiểm tra câu</span></button>
             <button onclick="navigateTo('reading')" data-nav="reading" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open-text" class="w-5 h-5 mr-3"></i><span>Đọc hiểu N5</span></button>
             <button onclick="navigateTo('listening')" data-nav="listening" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="headphones" class="w-5 h-5 mr-3"></i><span>Nghe hiểu N5</span></button>
+            <button onclick="navigateTo('shadowing')" data-nav="shadowing" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="mic" class="w-5 h-5 mr-3"></i><span>Nghe & Shadowing</span></button>
             <button onclick="navigateTo('quiz')" data-nav="quiz" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="brain-circuit" class="w-5 h-5 mr-3"></i><span>Kiểm tra</span></button>
             <button onclick="navigateTo('mockExam')" data-nav="mockExam" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i><span>Thi thử JLPT N5</span></button>
-            <button onclick="navigateTo('review')" data-nav="review" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="repeat" class="w-5 h-5 mr-3"></i><span>Nội dung chưa nhớ</span></button>
-            <button onclick="navigateTo('shadowing')" data-nav="shadowing" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="mic" class="w-5 h-5 mr-3"></i><span>Nghe & Shadowing</span></button>
           </div>
         </details>
-        <details class="nav-group" data-nav-group="tools">
-          <summary class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 cursor-pointer select-none">Công cụ hỗ trợ</summary>
+        <details class="nav-group" data-nav-group="review">
+          <summary class="n5-sidebar-heading" data-n5-nav-heading title="Ôn tập" aria-label="Ôn tập"><i data-lucide="layers" aria-hidden="true"></i><span>Ôn tập</span></summary>
           <div class="space-y-1 mt-1">
-            <button onclick="navigateTo('translator')" data-nav="translator" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Google Dịch Nhật – Việt</span></button>
-            <button onclick="openGeminiProWindow()" title="Mở ứng dụng Gemini bằng tài khoản Google của bạn" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-xl transition-all"><i data-lucide="sparkles" class="w-5 h-5 mr-3 text-violet-500"></i><span>Gemini Pro (ứng dụng)</span><i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto opacity-60"></i></button>
+            <button onclick="navigateTo('srs')" data-nav="srs" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="calendar-clock" class="w-5 h-5 mr-3"></i><span>Ôn tập đến hạn (SRS)</span></button>
+            <button onclick="navigateTo('flashcard')" data-nav="flashcard" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="layers" class="w-5 h-5 mr-3"></i><span>Flashcard</span></button>
+            <button onclick="navigateTo('review')" data-nav="review" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="repeat" class="w-5 h-5 mr-3"></i><span>Nội dung chưa nhớ</span></button>
+            <button onclick="navigateTo('bookmarks')" data-nav="bookmarks" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="bookmark" class="w-5 h-5 mr-3"></i><span>Đã đánh dấu</span></button>
+            <button onclick="navigateTo('mistakes')" data-nav="mistakes" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="alert-circle" class="w-5 h-5 mr-3"></i><span>Sổ tay câu sai</span></button>
           </div>
         </details>
         <details class="nav-group" data-nav-group="personal">
-          <summary class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 cursor-pointer select-none">Cá nhân & Dữ liệu</summary>
+          <summary class="n5-sidebar-heading" data-n5-nav-heading title="Cài đặt" aria-label="Cài đặt"><i data-lucide="settings" aria-hidden="true"></i><span>Cài đặt</span></summary>
           <div class="space-y-1 mt-1">
-            <button onclick="navigateTo('bookmarks')" data-nav="bookmarks" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="bookmark" class="w-5 h-5 mr-3"></i><span>Đã đánh dấu</span></button>
-            <button onclick="navigateTo('mistakes')" data-nav="mistakes" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="alert-circle" class="w-5 h-5 mr-3"></i><span>Sổ tay câu sai</span></button>
             <button onclick="navigateTo('analytics')" data-nav="analytics" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="chart-no-axes-combined" class="w-5 h-5 mr-3"></i><span>Thống kê</span></button>
             <button onclick="navigateTo('backup')" data-nav="backup" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="database" class="w-5 h-5 mr-3"></i><span>Sao lưu dữ liệu</span></button>
           </div>
         </details>
+        <section class="n5-pinned" aria-label="Công cụ đã ghim" data-n5-pinned hidden>
+          <h2>Đã ghim</h2>
+          <div data-n5-pinned-list></div>
+        </section>
       </nav>
 
       <!-- Bottom Audio Settings & Info -->
@@ -2037,8 +2048,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
         <!-- Right Action Controls -->
         <div class="flex items-center space-x-3">
+          <button type="button" id="n5FocusToggle" class="n5-native-action" aria-label="Chế độ tập trung" aria-pressed="false" hidden>
+            <i data-lucide="scan" aria-hidden="true"></i><span class="n5-focus-enter">Tập trung</span><span class="n5-focus-exit">Thoát tập trung</span>
+          </button>
           <!-- Overall Mastery Progress Mini Indicator -->
-          <div class="hidden lg:flex items-center space-x-3 px-3 py-1.5 bg-slate-100 dark:bg-jpdark-800 rounded-xl">
+          <div data-n5-progress-summary class="hidden lg:flex items-center space-x-3 px-3 py-1.5 bg-slate-100 dark:bg-jpdark-800 rounded-xl">
             <i data-lucide="award" class="w-4 h-4 text-sakura-500"></i>
             <div class="text-xs">
               <span class="text-slate-500 dark:text-slate-400">Tiến độ N5:</span>
@@ -2093,7 +2107,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
   </div>
 
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+  <div id="toastContainer" role="status" aria-live="polite" aria-atomic="false" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <section id="n5-update" hidden aria-label="Cập nhật ứng dụng"
     class="fixed z-50 inset-x-3 top-[calc(4.75rem+env(safe-area-inset-top,0px))] sm:inset-x-auto sm:right-5 w-auto sm:max-w-sm p-3 rounded-2xl border border-sky-200 dark:border-sky-800 shadow-lg bg-white dark:bg-slate-900">
@@ -2488,6 +2502,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5SmartSearch(query, submitted=false) {
       const q = String(query ?? '').trim().slice(0,320);
       if (!q) return;
+      saveLearningPosition();
       cancelScheduledGlobalSearchRender();
       n5LiveLookupQuery = '';
       n5LookupUI?.cancelPreview();
@@ -2699,7 +2714,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function n5LoadLookup() {
-      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=5.53'),n5EnsurePack()]).then(([{createLookupUI}]) => {
+      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=5.54.1'),n5EnsurePack()]).then(([{createLookupUI}]) => {
         n5LookupUI = createLookupUI({
           sources: () => ({vocab:N5_ALL_VOCAB,kanji:N5_ALL_KANJI,grammar:GRAMMAR_DATA,imported:n5PackRows}),
           dictionaryRevision: () => n5PackRevision,
@@ -2869,7 +2884,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       panel.showModal();
       document.getElementById('handwritingSearchToggle').setAttribute('aria-expanded','true');
       handwritingControls();
-      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=5.53').then(({createHandwritingCanvas}) => {
+      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=5.54.1').then(({createHandwritingCanvas}) => {
         handwritingCanvas = createHandwritingCanvas(document.getElementById('handwritingSearchCanvas'), {
           getStrokes:() => handwritingStrokes,
           start(stroke) {
@@ -3368,7 +3383,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
     function openGrammarStructureFromSearch(id) {
       const origin = document.activeElement;
-      n5LoadLookup().then(lookup => lookup.openDetail('grammar',id,origin))
+      n5LoadLookup().then(lookup => {
+        const item=GRAMMAR_DATA.find(entry=>entry.id===id);
+        if (item?.formula) n5RememberLookup(item.formula.replace(/<[^>]*>/g,''));
+        lookup.openDetail('grammar',id,origin);
+      })
         .catch(() => showToast('Chưa mở được phần tra cứu ngữ pháp.'));
     }
 
@@ -3511,7 +3530,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       }
       saveState();
       if (state.currentView === 'vocab' && !state.globalSearchActive && refreshVocabRow(itemId)) return;
-      renderCurrentView();
+      renderCurrentView(true);
     }
 
     function toggleCompleted(itemId) {
@@ -3524,7 +3543,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       }
       saveState();
       if (state.currentView === 'vocab' && !state.globalSearchActive && refreshVocabRow(itemId)) return;
-      renderCurrentView();
+      renderCurrentView(true);
     }
 
     /* ==========================================================================
@@ -3573,7 +3592,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     /* ==========================================================================
        4. NAVIGATION & VIEW RENDERER
        ========================================================================== */
-    function navigateTo(view, preserveFlashcardMode = false) {
+    function navigateTo(view, preserveFlashcardMode = false, resumeReadingId) {
+      if (state.currentView !== view) saveLearningPosition();
       cancelScheduledGlobalSearchRender();
       clearTimeout(n5LookupRecentTimer);
       n5HideLookupRecent();
@@ -3596,7 +3616,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       }
       if (state.currentView !== view) { if (window.__n5ExpandedPanels) window.__n5ExpandedPanels.clear(); if (window.__n5CollapsedPanels) window.__n5CollapsedPanels.clear(); }
       // Clicking a practice menu item always starts a fresh randomized round.
-      if (view === 'reading') { readingIndex = 0; readingOrder = shuffleStudy(READING_PRACTICE_SET.map((_,i)=>i)); readingAnswered = false; window.__readingSelected = -1; }
+      if (view === 'reading' && (!resumeReadingId || !readingOrder.length || currentReadingPassage()?.id!==resumeReadingId)) {
+        readingOrder=shuffleStudy(READING_PRACTICE_SET.map((_,index)=>index));
+        readingIndex=Math.max(0,readingOrder.findIndex(index=>READING_PRACTICE_SET[index].id===resumeReadingId));
+        readingAnswered=false;
+        window.__readingSelected=-1;
+      }
       if (view === 'listening') { listeningIndex = 0; listeningOrder = shuffleStudy(LISTENING_PRACTICE_SET.map((_,i)=>i)); listeningAnswered = false; listeningTranscriptVisible = false; window.__listeningSelected = -1; }
       if (view === 'vocab' && state.currentView !== view && window.__vocabStart) window.__vocabKey = null;
       state.currentView = view;
@@ -4465,6 +4490,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       main.dataset.n5Page = (state.globalSearchActive && state.searchQuery.trim()) ? 'global-search' : (state.currentView || 'dashboard');
       n5SyncSidebarCurrent();
       syncMobileBottomNav();
+      window.n5Workspace?.show(main.dataset.n5Page);
       window.n5SmartStudy?.setView(main.dataset.n5Page);
       const mobileScrollY = preserveScroll && window.matchMedia('(max-width: 767px)').matches ? window.scrollY : 0;
       const mainScrollTop = preserveScroll ? main.scrollTop : 0;
@@ -4505,6 +4531,10 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         default: renderDashboard(main); break;
       }
       lucide.createIcons();
+      if (preserveScroll) requestAnimationFrame(() => {
+        if (matchMedia('(max-width: 767px)').matches) window.scrollTo(0,mobileScrollY);
+        else main.scrollTop=mainScrollTop;
+      });
     }
 
     /* ==========================================================================\n       GEMINI AI CHAT — personal Japanese study assistant\n       ========================================================================== */
@@ -4612,98 +4642,101 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function renderDashboard(container) {
-      const totalItems = GRAMMAR_DATA.length + VOCAB_DATA.length + KANJI_DATA.length;
-      const completedCount = n5CoreCompletedCount();
-      const progress = Math.max(0, Math.min(100, Math.round((completedCount / totalItems) * 100) || 0));
-      const savedProgress = container.querySelector('.dashboard-progress-rail')?.getAttribute('aria-valuenow');
-      const stats = [
-        ['sky', 'book-open', 'Ngữ pháp N5', GRAMMAR_DATA.length, 'mẫu'],
-        ['emerald', 'languages', 'Từ vựng', VOCAB_DATA.length, 'từ'],
-        ['iris', 'type', 'Kanji', KANJI_DATA.length, 'chữ'],
-        ['amber', 'check-circle-2', 'Đã làm chủ', completedCount, 'mục'],
+      const total = N5_CORE_PROGRESS_IDS.size;
+      const completed = n5CoreCompletedCount();
+      const progress = Math.round(completed * 100 / total);
+      const due = Object.keys(state.reviewData).length ? getSrsQueueData().due.length : 0;
+      const recent = n5LookupRecent().slice(0,2);
+      const position = state.lastPosition;
+      const previous = position && Object.hasOwn(n5LearningViews,position.view) && n5LearningViews[position.view];
+      const item = previous && position.itemId ? previous.items().find(entry=>entry.id===position.itemId) : null;
+      const title = item && (item.kanji || String(item.title || '').replace(/<[^>]*>/g,''));
+      const lastLesson = item?.lesson || item?.group || (position?.filter !== 'ALL' ? position?.filter : '');
+      const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+      const go = (view,label,symbol) => `<button class="n5-native-action" type="button" onclick="navigateTo('${view}')">${icon(symbol)} ${label}</button>`;
+      const toolList = [
+        ['formPractice','repeat-2','Luyện chia thể'],['translator','languages','Dịch Nhật – Việt'],
+        ['grammarChecker','spell-check','Kiểm tra câu'],['handwriting','pen-line','Viết tay Kanji'],
       ];
-      const sections = [
-        ['vocab', 'emerald', 'languages', '語', 'Từ vựng', 'Cách đọc, trọng âm và nghĩa theo bài học.'],
-        ['grammar', 'sky', 'book-open', '文', 'Ngữ pháp', 'Công thức, ngữ cảnh và ví dụ đi kèm.'],
-        ['kanji', 'iris', 'type', '字', 'Kanji', 'Âm đọc, từ ghép và luyện viết theo nét.'],
-      ];
-
       container.innerHTML = `
-        <div id="dashboardPage" class="dashboard-page premium-overview">
-          <section class="dashboard-hero" aria-labelledby="dashboardTitle">
-            <div class="dashboard-hero-content">
-              <p class="dashboard-course-label">JLPT N5 · DŨNG MORI</p>
-              <h1 id="dashboardTitle">Học tiếng Nhật,<br>vững từng bước.</h1>
-              <p>Theo giáo trình từ Bài 1A đến 14C. Tra cứu từ mới, hiểu cấu trúc và ôn lại kiến thức đã học.</p>
-              <div class="dashboard-hero-actions">
-                <button type="button" onclick="navigateTo('vocab')" class="dashboard-action-primary">
-                  <i data-lucide="arrow-right" aria-hidden="true"></i> Học từ vựng
-                </button>
-                <button type="button" onclick="navigateTo('flashcard')">
-                  <i data-lucide="layers" aria-hidden="true"></i> Ôn Flashcard
-                </button>
-              </div>
-            </div>
-            <div class="dashboard-hero-art" aria-hidden="true">
-              <div class="dashboard-orbit"></div>
-              <span class="dashboard-kanji-tile" lang="ja">日</span>
-              <span class="dashboard-kanji-tile" lang="ja">語</span>
-              <span class="dashboard-kanji-tile" lang="ja">文</span>
+        <div id="dashboardPage" class="n5-bento">
+          <header class="n5-bento-heading">
+            <div><h1 id="dashboardTitle">Tổng quan</h1><p>JLPT N5 · Giáo trình Dũng Mori</p></div>
+            <button type="button" class="n5-native-action n5-command-trigger" data-n5-palette>
+              ${icon('command')} Lối tắt <kbd>Ctrl K</kbd>
+            </button>
+          </header>
+
+          <section class="dashboard-hero n5-bento-primary" aria-labelledby="n5DashboardLookup">
+            <div class="n5-bento-hero-icon">${icon('search')}</div>
+            <h2 id="n5DashboardLookup">Tra cứu tiếng Nhật</h2>
+            <p>Tìm từ, Kanji, ngữ pháp hoặc dịch cả câu.</p>
+            <button type="button" class="n5-bento-search" onclick="focusN5Search()">
+              ${icon('search')} <span>Từ, Kanji hoặc câu cần tra…</span> ${icon('arrow-up-right')}
+            </button>
+            <div class="n5-bento-categories">
+              <button class="dashboard-feature-card" type="button" data-n5-tilt onclick="navigateTo('vocab')">${icon('languages')} Từ vựng</button>
+              <button class="dashboard-feature-card" type="button" data-n5-tilt onclick="navigateTo('kanji')">${icon('type')} Kanji</button>
+              <button class="dashboard-feature-card" type="button" data-n5-tilt onclick="navigateTo('grammar')">${icon('book-open')} Ngữ pháp</button>
             </div>
           </section>
 
-          <div class="dashboard-stats-grid">
-            ${stats.map(([tone, icon, label, number, unit]) => `
-              <div class="dashboard-stat-card" data-n5-tone="${tone}" data-n5-tilt>
-                <span class="dashboard-stat-icon"><i data-lucide="${icon}" aria-hidden="true"></i></span>
-                <div class="dashboard-stat-copy">
-                  <p class="dashboard-stat-label">${label}</p>
-                  <p class="dashboard-stat-value">${number} <small>${unit}</small></p>
-                </div>
+          <section class="n5-bento-card n5-bento-continue" aria-labelledby="n5DashboardContinue">
+            <h2 id="n5DashboardContinue">${icon('book-open-check')} Tiếp tục học</h2>
+            ${previous ? `<div class="n5-resume-card">
+                <p class="n5-bento-meta">${studyEscape(previous.label)}${lastLesson?' · '+studyEscape(lastLesson):''}</p>
+                ${title?`<p lang="ja" class="n5-resume-title">${studyEscape(title)}</p>`:''}
+                <button class="n5-native-action" type="button" onclick="resumeLearningPosition()">Mở bài học gần nhất ${icon('arrow-right')}</button>
+              </div>` :
+              `<div class="n5-resume-card"><p>Vị trí học sẽ được lưu khi bạn mở bài.</p>${go('vocab','Học từ vựng','arrow-right')}</div>`}
+            ${window.n5SmartStudy?.homeHtml() || ''}
+          </section>
+
+          <section class="n5-bento-card n5-bento-review" aria-labelledby="n5DashboardReview">
+            <h2 id="n5DashboardReview">${icon('layers')} Ôn tập</h2>
+            <button class="dashboard-stat-card n5-due-summary" type="button" data-n5-tilt onclick="navigateTo('srs')">
+              <strong>${due}</strong><span>Mục đến hạn</span>${icon('arrow-up-right')}
+            </button>
+            <div class="n5-bento-links">
+              ${go('review','Nội dung chưa nhớ','repeat')}
+              ${go('flashcard','Flashcards','layers')}
+              ${go('bookmarks','Đã đánh dấu','bookmark')}
+            </div>
+          </section>
+
+          <section class="n5-bento-card n5-bento-recent" aria-labelledby="n5DashboardRecent">
+            <h2 id="n5DashboardRecent">${icon('history')} Tra cứu gần đây</h2>
+            ${recent.length ? recent.map(query=>`<button class="n5-recent-line" type="button"
+              onclick="n5SmartSearch(${studyEscape(studyJsStringArg(query))})">${studyEscape(query)} ${icon('arrow-up-right')}</button>`).join('') :
+              '<p class="n5-bento-meta" data-n5-recent-empty>Từ và câu đã tra sẽ xuất hiện ở đây.</p>'}
+            <div data-n5-recent-translations hidden><h3>Bản dịch gần đây</h3></div>
+          </section>
+
+          <section class="n5-bento-card n5-bento-tools" aria-labelledby="n5DashboardTools">
+            <h2 id="n5DashboardTools">${icon('layout-grid')} Công cụ nhanh</h2>
+            <div class="n5-tool-list">
+              ${toolList.map(([id,symbol,label])=>`<div class="n5-tool-row">
+                <button type="button" class="n5-native-action" data-n5-tool="${id}">${icon(symbol)} ${label}</button>
+                <button type="button" class="n5-tool-pin" data-n5-pin="${id}" aria-label="Ghim ${label}" aria-pressed="false">${icon('pin')}</button>
               </div>`).join('')}
-          </div>
-
-          <section class="dashboard-feature-section" aria-labelledby="dashboardFeatures">
-            <h2 id="dashboardFeatures">Chuyên mục chính</h2>
-            <div class="dashboard-feature-grid">
-              ${sections.map(([view, tone, icon, glyph, title, description]) => `
-                <button type="button" class="dashboard-feature-card" data-n5-tone="${tone}"
-                    data-n5-tilt onclick="navigateTo('${view}')">
-                  <span class="dashboard-feature-glyph" lang="ja" aria-hidden="true">${glyph}</span>
-                  <span class="dashboard-feature-icon"><i data-lucide="${icon}" aria-hidden="true"></i></span>
-                  <span class="dashboard-feature-title">${title}</span>
-                  <span class="dashboard-feature-copy">${description}</span>
-                  <i class="dashboard-feature-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </button>`).join('')}
             </div>
           </section>
 
-          <div class="dashboard-end">
-            <section class="dashboard-progress">
-              <div class="dashboard-progress-header">
-                <div class="dashboard-progress-copy">
-                  <h2 id="n5DashboardProgressTitle">Tiến độ giáo trình</h2>
-                  <p>${completedCount} / ${totalItems} mục đã làm chủ</p>
-                </div>
-                <span class="dashboard-progress-value" aria-hidden="true">${progress}%</span>
-              </div>
+          <section class="n5-bento-card n5-bento-progress">
+            <div><h2 id="n5DashboardProgressTitle">${icon('chart-no-axes-combined')} Tiến độ giáo trình</h2>
+              <p class="n5-bento-meta">${completed} / ${total} mục đã làm chủ</p></div>
+            <div class="n5-bento-progress-track">
               <div class="dashboard-progress-rail" role="progressbar" aria-labelledby="n5DashboardProgressTitle"
                   aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100">
                 <div class="dashboard-progress-fill" style="--n5-progress:${progress / 100}"></div>
               </div>
-            </section>
-            ${window.n5SmartStudy?.homeHtml() || ''}
-          </div>
-        </div>
-      `;
-      if (savedProgress != null && Number(savedProgress) !== progress &&
-          window.n5Effects?.getEffectiveMode() !== 'performance' &&
-          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        container.querySelector('.dashboard-progress-fill').animate?.([
-          {transform: 'scaleX(' + Number(savedProgress) / 100 + ')'},
-          {transform: 'scaleX(' + progress / 100 + ')'},
-        ], {duration:280, easing:'cubic-bezier(.22,.82,.25,1)'});
-      }
+              <strong aria-hidden="true">${progress}%</strong>
+            </div>
+            ${go('analytics','Thống kê','arrow-up-right')}
+          </section>
+        </div>`;
+      window.n5Workspace?.renderPins();
+      window.n5Workspace?.renderRecentTranslations(container.querySelector('[data-n5-recent-translations]'));
     }
 
     function buildGrammarExtra(item) {
@@ -4819,31 +4852,29 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               const isDone = state.completedItems.includes(item.id);
 
               return `
-                <div id="search-item-${item.id}" class="grammar-card bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-6 transition-all shadow-sm hover:shadow-md">
+                <div id="search-item-${item.id}" data-n5-study-card="grammar" class="grammar-card" bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-6 transition-all shadow-sm hover:shadow-md">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4 mb-4 gap-2">
                     <div class="flex items-center space-x-3 min-w-0 flex-wrap">
                       <span class="px-2.5 py-1 bg-sakura-100 dark:bg-sakura-950/60 text-sakura-600 dark:text-sakura-400 text-xs font-bold rounded-lg">${item.lesson}</span>
                       <h3 class="grammar-card-title text-lg font-extrabold text-slate-900 dark:text-white font-jp">${item.title}</h3>
                     </div>
                     <div class="flex items-center space-x-2">
-                      <button onclick="toggleCompleted('${item.id}')" title="Đã thuộc mẫu này" class="p-2 rounded-xl ${isDone ? 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800'}">
+                      <button onclick="toggleCompleted('${item.id}')" title="Đã thuộc mẫu này" aria-label="Đã thuộc mẫu này" aria-pressed="${isDone}" class="p-2 rounded-xl ${isDone ? 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800'}">
                         <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-5 h-5"></i>
                       </button>
-                      <button onclick="toggleBookmark('${item.id}')" title="Lưu mẫu ngữ pháp" class="p-2 rounded-xl ${isBookmarked ? 'text-amber-500 bg-amber-50 dark:bg-amber-950/40' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800'}">
+                      <button onclick="toggleBookmark('${item.id}')" title="Lưu mẫu ngữ pháp" aria-label="Lưu mẫu ngữ pháp" aria-pressed="${isBookmarked}" class="p-2 rounded-xl ${isBookmarked ? 'text-amber-500 bg-amber-50 dark:bg-amber-950/40' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800'}">
                         <i data-lucide="bookmark" class="w-5 h-5 ${isBookmarked ? 'fill-current' : ''}"></i>
                       </button>
                     </div>
                   </div>
 
-                  <!-- Formula Box -->
-                  <div class="grammar-formula bg-slate-50 dark:bg-jpdark-800 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60 mb-4 font-mono text-sm text-sakura-600 dark:text-sakura-400 font-semibold">
-                    💡 Cấu trúc: ${item.formula}
+                  <p class="n5-grammar-meaning"><strong>Ý nghĩa</strong> ${item.meaning}</p>
+                  <div class="grammar-formula n5-study-formula" lang="ja">
+                    <span lang="vi">Công thức</span>
+                    <div>${item.formula}</div>
                   </div>
-
-                  <!-- Usage Explanation -->
                   <div class="space-y-2 mb-5 text-sm">
-                    <p class="text-slate-800 dark:text-slate-200"><strong class="text-slate-900 dark:text-white">Ý nghĩa:</strong> ${item.meaning}</p>
-                    <p class="text-slate-600 dark:text-slate-400 expl-text"><strong class="text-slate-800 dark:text-slate-300">Giải thích:</strong><br>${item.explanation}</p>
+                    <p class="text-slate-600 dark:text-slate-400 expl-text"><strong class="text-slate-800 dark:text-slate-300">Cách dùng</strong><br>${item.explanation}</p>
                     ${item.notes ? `<p class="text-amber-600 dark:text-amber-400 text-xs bg-amber-50 dark:bg-amber-950/20 p-2 rounded-lg block expl-text">⚠️ ${item.notes}</p>` : ''}
                   </div>
 
@@ -5323,22 +5354,22 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const isBookmarked = state.bookmarks.includes(v.id);
       const isDone = state.completedItems.includes(v.id);
       return `
-        <tr id="search-item-${v.id}" class="hover:bg-slate-50/80 dark:hover:bg-jpdark-800/40 transition-colors ${isDone ? 'bg-emerald-50/20' : ''}">
+        <tr id="search-item-${v.id}" data-n5-study-card="vocab" class="hover:bg-slate-50/80 dark:hover:bg-jpdark-800/40 transition-colors ${isDone ? 'bg-emerald-50/20' : ''}">
           <td class="py-3.5 px-4">
             <span class="px-2 py-0.5 bg-slate-100 dark:bg-jpdark-800 text-slate-600 dark:text-slate-400 text-xs font-semibold rounded">${v.lesson}</span>
           </td>
-          <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white font-jp text-base"><span class="inline-flex flex-wrap items-center gap-x-0.5">${renderKanjiClickableText(v.kanji, v.id)}</span></td>
-          <td class="py-3.5 px-4 font-jp text-sakura-600 dark:text-sakura-400 font-semibold">${v.kana}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white font-jp text-base"><span lang="ja" class="n5-study-word inline-flex flex-wrap items-center gap-x-0.5">${renderKanjiClickableText(v.kanji, v.id)}</span></td>
+          <td lang="ja" class="py-3.5 px-4 font-jp text-sakura-600 dark:text-sakura-400 font-semibold">${v.kana}</td>
           <td class="py-3.5 px-4 text-xs text-slate-400 max-w-[220px]">${v.accent || ''}</td>
           <td class="py-3.5 px-4 text-xs">
             <span class="px-2 py-0.5 bg-slate-100 dark:bg-jpdark-800 text-slate-600 dark:text-slate-400 rounded-md">${v.pos}</span>
           </td>
-          <td class="py-3.5 px-4 font-medium text-slate-700 dark:text-slate-300">${v.vi}</td>
+          <td class="n5-study-definition py-3.5 px-4 font-medium text-slate-700 dark:text-slate-300">${v.vi}</td>
           <td class="py-3.5 px-4 text-right">
             <div class="flex items-center justify-end space-x-1">
-              <button onclick="playAudio('${v.audio}')" class="p-1.5 text-slate-500 hover:text-sakura-500 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-lg">${n5Icon('volume')}</button>
-              <button onclick="toggleCompleted('${v.id}')" class="p-1.5 ${isDone ? 'text-emerald-500' : 'text-slate-400 hover:text-slate-600'} rounded-lg">${n5Icon(isDone ? 'check' : 'circle')}</button>
-              <button onclick="toggleBookmark('${v.id}')" title="Lưu từ" class="p-1.5 ${isBookmarked ? 'text-amber-500' : 'text-slate-400 hover:text-slate-600'} rounded-lg">${n5Icon('bookmark', isBookmarked)}</button>
+              <button onclick="playAudio('${v.audio}')" aria-label="Phát âm" title="Phát âm" class="p-1.5 text-slate-500 hover:text-sakura-500 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-lg">${n5Icon('volume')}</button>
+              <button onclick="toggleCompleted('${v.id}')" aria-label="Đã thuộc từ này" aria-pressed="${isDone}" class="p-1.5 ${isDone ? 'text-emerald-500' : 'text-slate-400 hover:text-slate-600'} rounded-lg">${n5Icon(isDone ? 'check' : 'circle')}</button>
+              <button onclick="toggleBookmark('${v.id}')" title="Lưu từ" aria-label="Lưu từ" aria-pressed="${isBookmarked}" class="p-1.5 ${isBookmarked ? 'text-amber-500' : 'text-slate-400 hover:text-slate-600'} rounded-lg">${n5Icon('bookmark', isBookmarked)}</button>
               <button type="button" onclick="studyVocabInFlashcards('${v.id}')" class="n5-vocab-study-btn" title="Ôn từ này bằng Flashcard">Ôn thẻ</button><button type="button" onclick="n5PFromVocab('${v.id}')" class="n5-vocab-study-btn">＋ Thẻ riêng</button>
             </div>
           </td>
@@ -5540,7 +5571,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <div>
               <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Chữ Hán Kanji N5</h1>
               <p class="text-xs text-slate-500 dark:text-slate-400">${state.selectedKanjiGroup === 'Kanji mở rộng' ? 'Chữ Hán bổ sung để tra cứu và xem nét viết; không làm thay đổi chương trình gốc.' : 'Các nhóm Kanji từ 1.1 đến 14.3 theo giáo trình'}</p>
-              <p class="text-xs text-sky-600 dark:text-sky-300 mt-1">✍ Nhấn vào chữ Kanji bất kỳ để xem ngay cách viết (hoạt ảnh thứ tự nét).</p>
+              <p class="text-xs text-sky-600 dark:text-sky-300 mt-1">Nhấn vào chữ Kanji bất kỳ để xem ngay cách viết (hoạt ảnh thứ tự nét).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="navigateTo('kanjiWrite')" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-emerald-500"><i data-lucide="pencil" class="w-4 h-4 inline mr-1"></i>Luyện viết Kanji</button>
@@ -5563,16 +5594,16 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               const isDone = state.completedItems.includes(k.id);
 
               return `
-                <div id="search-item-${k.id}" class="grammar-card bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                <div id="search-item-${k.id}" data-n5-study-card="kanji" class="grammar-card" bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
                   <div>
                     <!-- Top bar -->
                     <div class="flex items-center justify-between mb-4">
                       <span class="px-2 py-0.5 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 text-xs font-bold rounded-md">${k.group}</span>
                       <div class="flex items-center space-x-1">
-                        <button onclick="toggleCompleted('${k.id}')" class="p-1.5 ${isDone ? 'text-emerald-500' : 'text-slate-400'} hover:text-slate-600 rounded-lg">
+                        <button onclick="toggleCompleted('${k.id}')" aria-label="Đã thuộc chữ này" aria-pressed="${isDone}" class="p-1.5 ${isDone ? 'text-emerald-500' : 'text-slate-400'} hover:text-slate-600 rounded-lg">
                           <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="toggleBookmark('${k.id}')" class="p-1.5 ${isBookmarked ? 'text-amber-500' : 'text-slate-400'} hover:text-slate-600 rounded-lg">
+                        <button onclick="toggleBookmark('${k.id}')" aria-label="Lưu chữ Kanji" aria-pressed="${isBookmarked}" class="p-1.5 ${isBookmarked ? 'text-amber-500' : 'text-slate-400'} hover:text-slate-600 rounded-lg">
                           <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-current' : ''}"></i>
                         </button>
                       </div>
@@ -5580,9 +5611,9 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
                     <!-- Main Kanji Display Grid Box -->
                     <div class="flex items-center space-x-4 mb-4">
-                      <button type="button" onclick="openKanjiWrite('${k.kanji}')" title="Nhấn để xem cách viết chữ ${k.kanji}" aria-label="Xem cách viết chữ ${k.kanji}" class="group relative w-20 h-20 shrink-0 kanji-stroke-box border border-slate-300 dark:border-slate-700 rounded-xl flex items-center justify-center font-jp font-bold text-4xl text-slate-900 dark:text-white shadow-inner cursor-pointer hover:ring-2 hover:ring-sky-400 active:scale-95 transition">
+                      <button type="button" onclick="openKanjiWrite('${k.kanji}')" title="Nhấn để xem cách viết chữ ${k.kanji}" aria-label="Xem cách viết chữ ${k.kanji}" lang="ja" class="group relative w-20 h-20 shrink-0 kanji-stroke-box border border-slate-300 dark:border-slate-700 rounded-xl flex items-center justify-center font-jp font-bold text-4xl text-slate-900 dark:text-white shadow-inner cursor-pointer hover:ring-2 hover:ring-sky-400 active:scale-95 transition">
                         ${k.kanji}
-                        <span class="pointer-events-none absolute bottom-1 right-1 text-[11px] opacity-0 group-hover:opacity-70 transition-opacity">✍</span>
+                        <i data-lucide="pen-line" aria-hidden="true" class="n5-kanji-write-icon"></i>
                       </button>
                       <div class="space-y-1">
                         <h3 class="text-lg font-bold text-sakura-500 dark:text-sakura-400">${k.hanviet}</h3>
@@ -5604,7 +5635,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
                       </div>
                     </div>
 
-                    <button type="button" class="n5-kanji-profile-btn" onclick="openKanjiFromVocab(${studyJsStringArg(k.kanji)})" aria-label="Xem nghĩa, âm On Kun và ví dụ chữ ${k.kanji}">Xem hồ sơ chữ Hán · Âm On/Kun · Từ ghép →</button>
+                    <button type="button" class="n5-kanji-profile-btn" onclick="openKanjiFromVocab(${studyJsStringArg(k.kanji)})" aria-label="Xem nghĩa, âm On Kun và ví dụ chữ ${k.kanji}">Hồ sơ chữ Hán</button>
                     <!-- Compound Words -->
                     <div>
                       <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Từ ghép tiêu biểu:</h4>
@@ -5867,17 +5898,21 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <span>${focusedReviewMode ? 'Chỉ gồm mục bạn đã đánh dấu Chưa nhớ' : `${state.fcShuffle ? 'Thứ tự ngẫu nhiên' : 'Thứ tự giáo trình'} · <strong class="text-slate-800 dark:text-slate-200">${state.fcFilterLesson === 'ALL' ? 'Tất cả chương' : state.fcFilterLesson}</strong>`}</span>
           </div>
 
+          <div class="n5-fc-track" role="progressbar" aria-label="Vị trí thẻ ôn"
+              aria-valuenow="${state.fcIndex+1}" aria-valuemin="0" aria-valuemax="${chapterCount}">
+            <span style="--n5-fc-position:${(state.fcIndex+1)/Math.max(1,chapterCount)}"></span>
+          </div>
           <!-- 3D FLIP CONTAINER -->
-          <div class="perspective-1000 flashcard-stage w-full cursor-pointer select-none" onclick="toggleCardFlip()">
+          <div class="perspective-1000 flashcard-stage w-full cursor-pointer select-none" tabindex="0" role="region" aria-label="Thẻ ôn tập" onclick="toggleCardFlip()">
             <div id="flashcardElement" class="relative w-full h-full duration-500 transform-style-3d ${state.fcFlipped ? 'rotate-y-180' : ''}">
               <!-- FRONT FACE -->
-              <div class="flashcard-face flashcard-front-face absolute inset-0 w-full h-full bg-white dark:bg-jpdark-900 border-2 border-sky-200 dark:border-slate-700 rounded-3xl p-5 sm:p-8 flex flex-col items-center shadow-xl backface-hidden">
+              <div aria-hidden="${state.fcFlipped}" ${state.fcFlipped?"inert":""} class="flashcard-face flashcard-front-face absolute inset-0 w-full h-full bg-white dark:bg-jpdark-900 border-2 border-sky-200 dark:border-slate-700 rounded-3xl p-5 sm:p-8 flex flex-col items-center shadow-xl backface-hidden">
                 <div class="flashcard-face-header w-full flex justify-between items-center text-xs text-slate-400 font-semibold">
                   <span class="px-2.5 py-1 bg-sky-50 dark:bg-sky-950/40 rounded-lg text-sky-700 dark:text-sky-300">${card.lesson || card.group}</span>
-                  <span>Chạm hoặc Space để lật 🔄</span>
+                  <span>Chạm hoặc Space để lật</span>
                 </div>
                 <div class="flashcard-face-content flashcard-front-content text-center">
-                  <h2 class="flashcard-front-title font-black text-slate-900 dark:text-white font-jp ${String(fcFront).length > 22 ? 'long' : ''}">${studyEscape(fcFront)}</h2>
+                  <h2 lang="ja" class="flashcard-front-title font-semibold text-slate-900 dark:text-white font-jp ${String(fcFront).length > 22 ? 'long' : ''}">${studyEscape(fcFront)}</h2>
                   ${fcReading && fcReading !== fcFront ? `<p class="text-lg font-semibold text-sky-500 font-jp shrink-0">${studyEscape(fcReading)}</p>` : ''}
                 </div>
                 <button onclick="event.stopPropagation(); playAudio('${card.audio || card.kanji || card.title}')" class="flashcard-face-footer p-3 bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-300 rounded-2xl hover:scale-110 transition-transform">
@@ -5886,7 +5921,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               </div>
 
               <!-- BACK FACE -->
-              <div class="flashcard-face flashcard-back-face absolute inset-0 w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-8 flex flex-col items-center shadow-xl backface-hidden">
+              <div aria-hidden="${!state.fcFlipped}" ${state.fcFlipped?"":"inert"} class="flashcard-face flashcard-back-face absolute inset-0 w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-8 flex flex-col items-center shadow-xl backface-hidden">
                 <div class="flashcard-face-header w-full flex justify-between items-center text-xs text-slate-400 font-semibold">
                   <span>Ý Nghĩa / Chi Tiết</span>
                   <span>Chạm để lật lại 🔄</span>
@@ -5933,8 +5968,16 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       state.fcFlipped = !state.fcFlipped;
       const el = document.getElementById('flashcardElement');
       if (el) {
-        if (state.fcFlipped) el.classList.add('rotate-y-180');
-        else el.classList.remove('rotate-y-180');
+        el.classList.toggle('rotate-y-180',state.fcFlipped);
+        const back=el.querySelector('.flashcard-back-face');
+        const front=el.querySelector('.flashcard-front-face');
+        const hidden=state.fcFlipped?front:back;
+        const visible=state.fcFlipped?back:front;
+        if (hidden.contains(document.activeElement)) el.closest('.flashcard-stage')?.focus({preventScroll:true});
+        hidden.setAttribute('aria-hidden','true');
+        hidden.inert=true;
+        visible.setAttribute('aria-hidden','false');
+        visible.inert=false;
       }
     }
 
@@ -6222,22 +6265,67 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     /* ==========================================================================
        12. HELPER FUNCTIONS & LISTENERS
        ========================================================================== */
-    // Study continuity: remember exact document scroll position for each learning view.
-    function saveLearningPosition() {
-      if ((state.globalSearchActive && state.searchQuery.trim()) || !['grammar','vocab','kanji'].includes(state.currentView)) return;
-      const main = document.getElementById('mainContainer');
-      const pos = { view: state.currentView, scrollTop: (window.matchMedia('(max-width: 767px)').matches ? window.scrollY : (main ? main.scrollTop : window.scrollY)), savedAt: Date.now() };
-      if (state.lastPosition?.view === pos.view && state.lastPosition.scrollTop === pos.scrollTop) return;
-      state.lastPosition = pos;
-      try { localStorage.setItem('n5_hub_last_position', JSON.stringify(pos)); } catch(e) {}
+    const n5LearningViews = {
+      vocab:{label:'Từ vựng',items:()=>N5_ALL_VOCAB},
+      kanji:{label:'Kanji',items:()=>N5_ALL_KANJI},
+      grammar:{label:'Ngữ pháp',items:()=>GRAMMAR_DATA},
+      reading:{label:'Đọc hiểu',items:()=>READING_PRACTICE_SET},
+    };
+
+    function n5LearningViewport(main) {
+      const mobile = matchMedia('(max-width: 767px)').matches;
+      return {
+        scroller:mobile ? window : main,
+        scrollTop:mobile ? Math.max(0,window.scrollY) : main.scrollTop,
+        readingTop:mobile ? Math.max(0,document.querySelector('#mainLayout > header').getBoundingClientRect().bottom) :
+          main.getBoundingClientRect().top,
+      };
     }
+
+    function saveLearningPosition() {
+      const view = state.currentView;
+      if (state.globalSearchActive || !Object.hasOwn(n5LearningViews,view)) return;
+      const main = document.getElementById('mainContainer');
+      if (main.dataset.n5Page!==view) return;
+      const {scrollTop,readingTop} = n5LearningViewport(main);
+      const filter = view==='kanji' ? state.selectedKanjiGroup : view==='reading' ? undefined : state.selectedLesson;
+      const current = view==='reading' ? null : [...main.querySelectorAll('[id^="search-item-"]')]
+        .find(element=>element.getBoundingClientRect().bottom>readingTop+8);
+      const itemId = view==='reading' ? currentReadingPassage()?.id : current?.id.slice('search-item-'.length);
+      const offset = current ? Math.round(current.getBoundingClientRect().top-readingTop) : undefined;
+      const old = state.lastPosition;
+      if (old && old.view===view && old.filter===filter && old.itemId===itemId && old.offset===offset &&
+          Math.abs(old.scrollTop-scrollTop)<1) return;
+      const position = {view,scrollTop,filter,itemId,offset,savedAt:Date.now()};
+      state.lastPosition=position;
+      try {localStorage.setItem('n5_hub_last_position',JSON.stringify(position));} catch {}
+    }
+
     function resumeLearningPosition() {
-      let pos = state.lastPosition;
-      try { pos = n5ReadSavedJson('n5_hub_last_position',null,'object') || pos; } catch(e) {}
-      if (!pos || !['grammar','vocab','kanji'].includes(pos.view)) { showToast('Chưa có vị trí học được lưu'); return; }
-      navigateTo(pos.view);
-      requestAnimationFrame(() => { const main=document.getElementById('mainContainer'); if(window.matchMedia('(max-width: 767px)').matches) window.scrollTo({top:pos.scrollTop||0,behavior:'smooth'}); else if(main) main.scrollTo({top:pos.scrollTop||0,behavior:'smooth'}); });
-      showToast('Đã quay lại vị trí học gần nhất');
+      const p = state.lastPosition;
+      if (!p || !Object.hasOwn(n5LearningViews,p.view)) return;
+      const item = n5LearningViews[p.view].items().find(entry=>entry.id===p.itemId);
+      if (p.view==='kanji' && ['ALL','CORE','Kanji mở rộng',...KANJI_DATA.map(entry=>entry.group)].includes(p.filter)) {
+        state.selectedKanjiGroup=p.filter;
+      }
+      if (['vocab','grammar'].includes(p.view) &&
+          ['ALL',...N5_LESSONS,...(p.view==='vocab'?['CORE','SUPPLEMENT']:[])].includes(p.filter)) {
+        state.selectedLesson=p.filter;
+      }
+      if (item && p.view!=='reading') window.__n5PendingSearchTarget=item.id;
+      navigateTo(p.view,false,p.view==='reading'?item?.id:undefined);
+      if (item && window.__n5PendingSearchTarget===item.id) window.__n5PendingSearchTarget=null;
+      requestAnimationFrame(()=>{
+        if (state.currentView!==p.view || state.globalSearchActive) return;
+        const main = document.getElementById('mainContainer');
+        const target = item && document.getElementById('search-item-'+item.id);
+        const {scroller,scrollTop,readingTop} = n5LearningViewport(main);
+        const top = target && Number.isFinite(p.offset) ?
+          scrollTop+target.getBoundingClientRect().top-readingTop-p.offset :
+          Number.isFinite(p.scrollTop)?Math.max(0,p.scrollTop):0;
+        scroller.scrollTo({top,behavior:'instant'});
+        saveLearningPosition();
+      });
     }
     function recordStudySession() {
       const now=Date.now(),previous=window.__n5LastStudyTick||window.__n5SessionStart||now;
@@ -6374,7 +6462,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5BackupPayload(){
       const smartStudy = window.n5SmartStudy?.snapshot();
       const uiEffects = n5SavedEffects();
-      return {version:'N5Hub-5.53',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
+      return {version:'N5Hub-5.54.1',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
         completedItems:[...state.completedItems],ttsRate:state.ttsRate,reviewData:state.reviewData,
         mistakes:state.mistakes,studyLog:state.studyLog,lastPosition:state.lastPosition,
         ...(uiEffects === undefined ? {} : {uiEffects}),
@@ -6544,21 +6632,13 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function showToast(message) {
+      const toast = document.createElement('p');
+      toast.className = 'n5-feedback-toast';
+      toast.textContent = message;
       const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = "bg-slate-900 text-white text-xs px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0 flex items-center space-x-2";
-      toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-sakura-500"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      lucide.createIcons();
-
-      setTimeout(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      }, 10);
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 2500);
+      container.append(toast);
+      while (container.childElementCount>3) container.firstElementChild.remove();
+      setTimeout(()=>toast.remove(),2800);
     }
 
     function updateHeaderProgress() {
@@ -7386,25 +7466,6 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const mainScroll = document.getElementById('mainContainer');
       const mobileViewport = window.matchMedia('(max-width: 767px)');
       const isMobileViewport = () => mobileViewport.matches;
-      // v5.30: mobile bottom navigation hides on downward scroll and returns on upward scroll.
-      const mobileBottomNav = document.getElementById('mobileBottomNav');
-      let lastMobileScrollY = window.scrollY || 0;
-      let mobileScrollTicking = false;
-      const updateMobileNavByScroll = () => {
-        if (!mobileBottomNav || !isMobileViewport()) { mobileBottomNav?.classList.remove('is-scroll-hidden'); lastMobileScrollY = window.scrollY || 0; mobileScrollTicking = false; return; }
-        const currentY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-        document.documentElement.toggleAttribute('data-n5-result-scrolled',currentY>=80);
-        const delta = currentY - lastMobileScrollY;
-        if (currentY < 48) mobileBottomNav.classList.remove('is-scroll-hidden');
-        else if (delta > 7) mobileBottomNav.classList.add('is-scroll-hidden');
-        else if (delta < -7) mobileBottomNav.classList.remove('is-scroll-hidden');
-        lastMobileScrollY = currentY; mobileScrollTicking = false;
-      };
-      window.addEventListener('scroll', () => { if (!mobileScrollTicking) { mobileScrollTicking = true; requestAnimationFrame(updateMobileNavByScroll); } }, { passive:true });
-      window.addEventListener('resize', () => { if (!isMobileViewport()) mobileBottomNav?.classList.remove('is-scroll-hidden'); lastMobileScrollY = window.scrollY || 0; }, { passive:true });
-
-      // Desktop sidebar visibility remains manually controlled.
-      // The result surface hides the mobile button until the reader scrolls.
       document.getElementById('backToTopBtn').addEventListener('click', () => {
         if (isMobileViewport()) window.scrollTo({ top: 0, behavior: 'smooth' });
         else mainScroll.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7421,6 +7482,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         }
       }, { passive: true });
 
+      window.addEventListener('pagehide',saveLearningPosition);
       window.__n5SessionStart=Date.now(); window.__n5LastActive=Date.now(); ['pointerdown','keydown','touchstart','wheel'].forEach(type=>window.addEventListener(type,()=>{window.__n5LastActive=Date.now();},{passive:true})); setInterval(recordStudySession,60000);
       // Theme Toggle Listener
       const syncN5ThemeColor = () => {
@@ -7511,7 +7573,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const history=p.searchHistory===undefined?[]:p.searchHistory;
       if(!Array.isArray(history)||history.length>15||history.some(x=>typeof x!=='string'||x.length>2000))throw Error('Lịch sử tìm kiếm không hợp lệ.');
       if(JSON.stringify(p).length>5*1024*1024)throw Error('Bản đồng bộ vượt giới hạn 5 MB.');
-      return {version:'N5Hub-5.53',...validated,searchHistory:history};
+      return {version:'N5Hub-5.54.1',...validated,searchHistory:history};
     }
     function n5CloudRememberBase(row,p){
       n5CloudBase={uid:n5CloudSession.user.id,revision:Number(row.revision),sig:n5CloudSignature(p),updated:row.updated_at||new Date().toISOString(),auto:n5CloudEnabled};
@@ -7724,7 +7786,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5CloudPanel(){
       const esc=studyEscape,button='rounded-xl px-4 py-3 text-sm font-bold';
       return `<section id="n5-cloud-panel" class="rounded-3xl border border-sky-200 dark:border-sky-800 bg-white/80 dark:bg-slate-900/80 p-4 sm:p-5 space-y-3">
-        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v5.53</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
+        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v5.54.1</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
         <p id="n5-cloud-status" role="status" class="rounded-xl bg-sky-50 dark:bg-sky-950/30 p-3 text-sm leading-relaxed">${esc(n5CloudText)}</p>
         ${n5CloudSession?`<p class="text-sm break-all">Đăng nhập: <b>${esc(n5CloudSession.user.email||'Tài khoản của bạn')}</b></p>
         <button type="button" onclick="n5CloudSync()" class="w-full ${button} bg-sky-600 text-white">Đồng bộ ngay</button>

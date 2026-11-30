@@ -4,6 +4,7 @@ import {directionFor,localTranslation,looksLikeSentence} from '../translation/ru
 import {acceptsAutomatic,splitDocument} from '../translation/document.js';
 import {escapeResult as esc, sentenceHeader, sentenceReading, readingDifferences} from './result-ui.js';
 import {readAnnotations,saveAnnotations} from '../ui/reading.js';
+import {loadingMarkup} from '../ui/loading.js';
 
 const TYPES = {vocab:'Từ vựng', kanji:'Kanji', grammar:'Ngữ pháp', lesson:'Giáo trình'};
 const MATCH_LABELS = {
@@ -63,7 +64,7 @@ function tokenClass(part) {
 function pendingLookup(query) {
   return `<div class="n5-lookup">
     <h1>Kết quả cho “${esc(query)}”</h1>
-    <p class="n5-lookup-status" role="status">Đang tra cứu…</p>
+    ${loadingMarkup('Đang tra cứu…')}
   </div>`;
 }
 
@@ -838,7 +839,7 @@ export function createLookupUI(app) {
       return;
     } else if (frame.type === 'dialog-search') {
       title.textContent = 'Tra cứu';
-      body.innerHTML = '<p role="status">Đang tra cứu…</p>';
+      body.innerHTML = loadingMarkup('Đang tra cứu…');
       body.scrollTop = 0;
       try {
         frame.controller=new AbortController();
@@ -856,7 +857,7 @@ export function createLookupUI(app) {
     } else if (frame.type === 'builder' || frame.type === 'checker') {
       const building = frame.type === 'builder';
       title.textContent = building ? 'Luyện đặt câu' : 'Kiểm tra câu';
-      body.innerHTML = '<p role="status">Đang mở công cụ…</p>';
+      body.innerHTML = loadingMarkup('Đang mở công cụ…');
       try {
         const module = building ? await import('../learning/builder.js') : await import('../learning/checker-view.js');
         if (frames.at(-1) !== frame || !dialog.open) return;
@@ -874,7 +875,7 @@ export function createLookupUI(app) {
     } else if (frame.type === 'word-knowledge') {
       const lemma = frame.payload?.lemma;
       title.textContent = 'Sơ đồ kiến thức';
-      body.innerHTML = '<p role="status">Đang mở sơ đồ…</p>';
+      body.innerHTML = loadingMarkup('Đang mở sơ đồ…');
       const [morph] = await Promise.all([import('./morphology.js').catch(() => null),getGuides().catch(() => null)]);
       if (frames.at(-1) !== frame || !dialog.open) return;
       frame.lemma = lemma;
@@ -882,7 +883,7 @@ export function createLookupUI(app) {
     } else if (frame.type === 'grammar' || part && !part.lemma && part.grammar) {
       const id = part?.grammar || frame.id;
       title.textContent = grammarTitle(id);
-      body.innerHTML = '<p role="status">Đang mở ngữ pháp…</p>';
+      body.innerHTML = loadingMarkup('Đang mở ngữ pháp…');
       const view = await getGrammarView().catch(() => null);
       if (frames.at(-1) !== frame || !dialog.open) return;
       title.textContent = grammarTitle(id);
@@ -927,7 +928,7 @@ export function createLookupUI(app) {
       let basicForms = [];
       if (formKey || !lemma && vocab || /^[IV]+$/.test(lemma?.group || '')) {
         title.textContent = plain(vocab?.kanji || vocab?.kana || lemma?.jp);
-        body.innerHTML = '<p role="status">Đang mở chi tiết…</p>';
+        body.innerHTML = loadingMarkup('Đang mở chi tiết…');
         const morph = await import('./morphology.js').catch(() => null);
         if (frames.at(-1) !== frame || !dialog.open) return;
         if (morph) {
