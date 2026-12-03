@@ -13,6 +13,7 @@ const assets = new Set([
   `assets/tailwind.css?v=${RELEASE}`,
   `assets/ui/premium.css?v=${RELEASE}`,
   `assets/ui/native.css?v=${RELEASE}`,
+  `assets/ui/learning.css?v=${RELEASE}`,
   `assets/ui/effects.js?v=${RELEASE}`,
   `assets/ui/native.js?v=${RELEASE}`,
   'assets/ui/reading.js',

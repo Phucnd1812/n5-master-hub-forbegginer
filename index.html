@@ -1905,6 +1905,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
   <link rel="stylesheet" href="./assets/learning/checker.css?v=5.54.2">
   <link rel="stylesheet" href="./assets/ui/premium.css?v=5.54.2">
   <link rel="stylesheet" href="./assets/ui/native.css?v=5.54.2">
+  <link rel="stylesheet" href="./assets/ui/learning.css?v=5.54.2">
   <link rel="stylesheet" href="./assets/translation/translation.css?v=5.54.2">
   <link rel="stylesheet" href="./assets/search/result.css?v=5.54.2">
   <link rel="stylesheet" href="./assets/ui/handwriting.css?v=5.54.2">
@@ -1936,12 +1937,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <button onclick="navigateTo('vocab')" data-nav="vocab" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Từ vựng</span></button>
             <button onclick="navigateTo('grammar')" data-nav="grammar" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i><span>Ngữ pháp</span></button>
             <button onclick="navigateTo('kanji')" data-nav="kanji" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="type" class="w-5 h-5 mr-3"></i><span>Chữ Hán & Luyện viết</span></button>
+            <button type="button" onclick="setFormPanel('knowledge',true)" class="nav-item"><i data-lucide="book-copy" aria-hidden="true"></i><span>Quy tắc chia thể</span></button>
             <button onclick="navigateTo('numberGuide')" data-nav="numberGuide" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i><span>Số đếm & Cách đếm</span></button>
           </div>
         </details>
         <details class="nav-group" data-nav-group="tools">
           <summary class="n5-sidebar-heading" data-n5-nav-heading title="Tra cứu" aria-label="Tra cứu"><i data-lucide="search" aria-hidden="true"></i><span>Tra cứu</span></summary>
           <div class="space-y-1 mt-1">
+            <button type="button" onclick="document.getElementById('closeSidebarBtn').click(); focusN5Search()" class="nav-item"><i data-lucide="search" aria-hidden="true"></i><span>Tra từ và câu</span></button>
             <button onclick="navigateTo('translator')" data-nav="translator" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="languages" class="w-5 h-5 mr-3"></i><span>Dịch Nhật – Việt</span></button>
             <button onclick="openGeminiProWindow()" title="Mở ứng dụng Gemini bằng tài khoản Google của bạn" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-xl transition-all"><i data-lucide="sparkles" class="w-5 h-5 mr-3 text-violet-500"></i><span>Gemini Pro (ứng dụng)</span><i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto opacity-60"></i></button>
             <button type="button" class="nav-item" data-n5-tool="handwriting"><i data-lucide="pen-line" aria-hidden="true"></i><span>Viết tay Kanji</span></button>
@@ -1964,6 +1967,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         <details class="nav-group" data-nav-group="review">
           <summary class="n5-sidebar-heading" data-n5-nav-heading title="Ôn tập" aria-label="Ôn tập"><i data-lucide="layers" aria-hidden="true"></i><span>Ôn tập</span></summary>
           <div class="space-y-1 mt-1">
+            <button onclick="navigateTo('smartStudy')" data-nav="smartStudy" class="nav-item"><i data-lucide="route" aria-hidden="true"></i><span>Smart Study</span></button>
             <button onclick="navigateTo('srs')" data-nav="srs" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="calendar-clock" class="w-5 h-5 mr-3"></i><span>Ôn tập đến hạn (SRS)</span></button>
             <button onclick="navigateTo('flashcard')" data-nav="flashcard" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="layers" class="w-5 h-5 mr-3"></i><span>Flashcard</span></button>
             <button onclick="navigateTo('review')" data-nav="review" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="repeat" class="w-5 h-5 mr-3"></i><span>Nội dung chưa nhớ</span></button>
@@ -2064,6 +2068,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           </div>
 
           <!-- Dark/Light Theme Toggle -->
+          <button type="button" id="n5LearningSettings" onclick="navigateTo('backup')" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings" aria-hidden="true"></i></button>
           <button id="themeToggleBtn" aria-label="Bật/tắt chế độ sáng tối" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-xl transition-colors" title="Đổi giao diện">
             <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
             <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
@@ -2091,11 +2096,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
   <button type="button" class="mobile-tab" data-mobile-tab="learn" onclick="openMobileNavGroup('learn')" aria-label="Học kiến thức">
     <i data-lucide="book-open"></i><span>Học</span>
   </button>
-  <button type="button" class="mobile-tab" data-mobile-tab="review" onclick="navigateTo('flashcard')" aria-label="Ôn tập flashcard">
-    <i data-lucide="layers"></i><span>Ôn tập</span>
+  <button type="button" class="mobile-tab" data-mobile-tab="practice" onclick="openMobileNavGroup('practice')" aria-label="Luyện tập">
+    <i data-lucide="pencil-line" aria-hidden="true"></i><span>Luyện</span>
   </button>
-  <button type="button" class="mobile-tab" data-mobile-tab="more" onclick="openMobileNavGroup('more')" aria-label="Các chức năng khác">
-    <i data-lucide="grid-2x2"></i><span>Khác</span>
+  <button type="button" class="mobile-tab" data-mobile-tab="review" onclick="openMobileNavGroup('review')" aria-label="Ôn tập">
+    <i data-lucide="layers" aria-hidden="true"></i><span>Ôn tập</span>
   </button>
 </nav>
 
@@ -3616,13 +3621,13 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       }
       if (state.currentView !== view) { if (window.__n5ExpandedPanels) window.__n5ExpandedPanels.clear(); if (window.__n5CollapsedPanels) window.__n5CollapsedPanels.clear(); }
       // Clicking a practice menu item always starts a fresh randomized round.
-      if (view === 'reading' && (!resumeReadingId || !readingOrder.length || currentReadingPassage()?.id!==resumeReadingId)) {
+      if (view === 'reading' && (!readingOrder.length || resumeReadingId && currentReadingPassage()?.id!==resumeReadingId)) {
         readingOrder=shuffleStudy(READING_PRACTICE_SET.map((_,index)=>index));
         readingIndex=Math.max(0,readingOrder.findIndex(index=>READING_PRACTICE_SET[index].id===resumeReadingId));
         readingAnswered=false;
         window.__readingSelected=-1;
       }
-      if (view === 'listening') { listeningIndex = 0; listeningOrder = shuffleStudy(LISTENING_PRACTICE_SET.map((_,i)=>i)); listeningAnswered = false; listeningTranscriptVisible = false; window.__listeningSelected = -1; }
+      if (view === 'listening' && !listeningOrder.length) { listeningIndex = 0; listeningOrder = shuffleStudy(LISTENING_PRACTICE_SET.map((_,i)=>i)); listeningAnswered = false; listeningTranscriptVisible = false; window.__listeningSelected = -1; }
       if (view === 'vocab' && state.currentView !== view && window.__vocabStart) window.__vocabKey = null;
       state.currentView = view;
       if(view==='grammar'&&!['ALL',...N5_LESSONS].includes(state.selectedLesson))state.selectedLesson='ALL';
@@ -3669,12 +3674,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
     function syncMobileBottomNav(forcedTab) {
       const view = (typeof state !== 'undefined' && state) ? state.currentView : 'dashboard';
-      let tab = forcedTab || 'more';
+      let tab = forcedTab || '';
       if (!forcedTab) {
         if (state.globalSearchActive) tab = 'search';
         else if (view === 'dashboard') tab = 'home';
-        else if (['grammar','vocab','kanji','formPractice','numberGuide'].includes(view)) tab = 'learn';
-        else if (['flashcard','review','srs'].includes(view)) tab = 'review';
+        else if (['grammar','vocab','kanji','kanjiWrite','numberGuide'].includes(view) || view==='formPractice' && formPanel==='knowledge') tab = 'learn';
+        else if (view==='translator') tab = 'search';
+        else if (['flashcard','review','srs','mistakes','smartStudy','bookmarks'].includes(view)) tab = 'review';
+        else if (['formPractice','conjugation','reading','listening','shadowing','quiz','mockExam'].includes(view)) tab = 'practice';
       }
       document.querySelectorAll('#mobileBottomNav [data-mobile-tab]').forEach(button => {
         const active = button.getAttribute('data-mobile-tab') === tab;
@@ -4214,7 +4221,6 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         tip:'Đây là cách nói mạnh. Trong hội thoại lịch sự, ưu tiên ～てください và ～ないでください. Đừng nhầm mệnh lệnh dạng mạnh (書け) với lời nhờ lịch sự (書いてください).'
       }
     ];
-    let formPracticeState={lesson:'verb',index:0,answered:false};
     function renderVerbPolitePlainGuide(){
       const table=(headers,rows)=>`<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700"><table class="w-full text-sm"><thead><tr class="bg-slate-50 dark:bg-jpdark-800">${headers.map(h=>`<th class="p-3 text-left font-bold">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr class="border-t border-slate-100 dark:border-slate-800">${row.map((cell,i)=>`<td class="p-3 ${i===0?'font-semibold':''} ${i===row.length-1?'font-jp':''}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       const block=(number,title,description,body)=>`<section class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 space-y-3"><div class="flex gap-3 items-start"><span class="shrink-0 w-8 h-8 rounded-full bg-violet-600 text-white grid place-items-center font-extrabold">${number}</span><div><h4 class="font-extrabold text-base">${title}</h4><p class="text-sm text-slate-500 mt-1 leading-6">${description}</p></div></div>${body}</section>`;
@@ -4334,29 +4340,146 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         masu.map(renderTable).join('');
     }
 
-    function renderFormPracticeHub(container){
-      const lesson=FORM_LESSONS.find(x=>x.id===formPracticeState.lesson)||FORM_LESSONS[0];
-      const row=lesson.rows[formPracticeState.index%lesson.rows.length];
-      const renderRuleTable=(rule)=>`<section class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden"><h3 class="font-bold text-sm p-3 bg-slate-50 dark:bg-jpdark-800">${studyEscape(rule.title)}</h3><div class="overflow-x-auto"><table class="w-full text-sm"><tbody>${rule.rows.map(r=>`<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-3 font-semibold font-jp min-w-36">${studyEscape(r[0])}</td><td class="p-3 min-w-52">${studyEscape(r[1])}</td>${r[2]?`<td class="p-3 text-slate-500 min-w-44">${studyEscape(r[2])}</td>`:''}</tr>`).join('')}</tbody></table></div></section>`;
-      container.innerHTML=`<div class="max-w-4xl mx-auto space-y-5"><header><p class="text-xs uppercase tracking-wider font-bold text-violet-600">活用 · 文型変化</p><h1 class="text-2xl font-extrabold">Luyện chia thể tổng hợp</h1><p class="text-sm text-slate-500 mt-1">Mỗi bài học đi theo trình tự: cách dùng, khi nào dùng, công thức chia đầy đủ theo từng nhóm/đuôi, ví dụ rồi mới đến phần luyện tập.</p></header>
-      <section class="n5-form-lesson-picker p-3 rounded-2xl border border-violet-200 dark:border-violet-900/50 bg-violet-50/80 dark:bg-violet-950/20">
-        <div class="flex items-center justify-between gap-2 mb-2"><label for="formLessonSelect" class="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">👉 Chọn thể bạn muốn học</label><span class="text-[11px] text-slate-500">${FORM_LESSONS.findIndex(x=>x.id===lesson.id)+1}/${FORM_LESSONS.length}</span></div>
-        <select id="formLessonSelect" class="n5-form-lesson-select w-full p-3 rounded-xl border border-violet-200 dark:border-violet-900 bg-white dark:bg-jpdark-900 text-sm font-bold" onchange="selectFormLesson(this.value)">
-          ${FORM_LESSONS.map(x=>`<option value="${x.id}" ${x.id===lesson.id?'selected':''}>${studyEscape(x.name)} · ${studyEscape(x.level||'Bài học')}</option>`).join('')}
-        </select>
-        <div class="n5-pick-banner"><span class="n5-pick-dot"></span>Đang học: <b>${studyEscape(lesson.name)}</b></div>
-        <div class="n5-form-lesson-desktop grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">${FORM_LESSONS.map(x=>`<button onclick="selectFormLesson('${x.id}')" class="p-3 rounded-xl border-2 text-left ${x.id===lesson.id?'is-active':'bg-white dark:bg-jpdark-900 border-slate-200 dark:border-slate-700'}"><b class="block text-sm">${studyEscape(x.name)}</b><span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${x.id===lesson.id?'bg-white/20 text-white':(x.level==='Mở rộng'?'bg-amber-100 text-amber-800':'bg-sky-100 text-sky-800')} ">${studyEscape(x.level||'Bài học')}</span><span class="block text-xs opacity-75 mt-1">${x.rows.length} câu luyện</span>${x.id===lesson.id?'<span class="block text-[10px] font-extrabold mt-1.5 tracking-wider">● ĐANG HỌC</span>':''}</button>`).join('')}</div>
-      </section><div class="rounded-xl border border-sky-200 dark:border-sky-900/50 bg-sky-50/75 dark:bg-sky-950/25 p-3 text-sm leading-6"><b>Thứ tự nên học:</b> thể từ điển / ない / た → て → たい. Các mục có nhãn <b>Mở rộng</b> là bước tiếp theo để mở rộng khả năng diễn đạt. Bị động (受身), sai khiến (使役) và sai khiến-bị động (使役受身) là nhóm nâng cao hơn, chưa trộn vào lộ trình nền tảng này.</div>
-      <section class="p-5 rounded-2xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 space-y-4"><div><span class="text-xs font-bold text-violet-600">BÀI HỌC</span><h2 class="text-xl font-extrabold mt-1">${studyEscape(lesson.name)}</h2><p class="text-sm text-slate-500 mt-1">${studyEscape(lesson.desc)}</p></div>
-      <div class="grid md:grid-cols-2 gap-3"><div class="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/20"><h3 class="font-bold text-sky-800 dark:text-sky-300 mb-2">1. Cách dùng</h3><p class="text-sm leading-7">${studyEscape(lesson.usage)}</p></div><div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/20"><h3 class="font-bold text-emerald-800 dark:text-emerald-300 mb-2">2. Khi nào dùng?</h3><p class="text-sm leading-7">${studyEscape(lesson.when)}</p></div></div>
-      <div class="space-y-3"><div><h3 class="font-bold text-violet-700 dark:text-violet-300">3. Quy tắc chia đầy đủ</h3><p class="text-xs text-slate-500 mt-1">Đọc lần lượt từng nhóm. Ưu tiên nhận diện đuôi trong ます形 (hàng い); các dạng thông thường trong câu vẫn giữ đúng ngữ pháp.</p></div>${lesson.id==='verb'?renderVerbPolitePlainGuide():n5FormRuleTables(lesson,renderRuleTable)}</div>
-      <div class="space-y-3"><h3 class="font-bold text-violet-700 dark:text-violet-300">4. Ví dụ trong câu</h3><div class="grid gap-2">${lesson.examples.map(ex=>`<div class="p-3 rounded-xl bg-slate-50 dark:bg-jpdark-800"><p class="font-jp text-base font-bold">${studyEscape(ex[0])}</p><p class="text-sm text-slate-500 mt-1">${studyEscape(ex[1])}</p></div>`).join('')}</div></div></section>
-      <section id="formPracticeExercise" class="p-5 rounded-2xl bg-violet-50 dark:bg-violet-950/20 border border-violet-100 dark:border-violet-900/40 space-y-3"><div class="flex justify-between items-center"><span class="text-xs font-bold text-violet-700 dark:text-violet-300">5. LUYỆN TẬP · ${studyEscape(lesson.name)}</span><span class="text-xs text-slate-500">${formPracticeState.index+1} / ${lesson.rows.length}</span></div><p class="text-sm">${N5_MASU_BASED_LESSONS.has(lesson.id)?'Hãy chia trực tiếp từ thể ます theo bảng hàng い phía trên; nhóm II và III dùng quy tắc riêng.':studyEscape(lesson.practiceText)}</p><div class="p-3 rounded-xl bg-white/70 dark:bg-jpdark-900/70"><p class="text-xs text-slate-500">${N5_MASU_BASED_LESSONS.has(lesson.id)?(lesson.id==='imperative'&&/cấm đoán|cấm|禁止/i.test(row[0]+' '+(row[2]||''))?'Thể từ điển · riêng cấu trúc cấm đoán':'Động từ thể ます · dạng lịch sự'):studyEscape(lesson.sourceLabel)}</p><p class="font-jp text-xl font-bold mt-1">${studyEscape(n5MasuPracticePrompt(lesson,row))}</p><p class="text-xs text-slate-500 mt-2">Hãy nhập: ${studyEscape(lesson.answerLabel)}</p></div>${!formPracticeState.answered?`<input id="formPracticeAnswer" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-jpdark-900 font-jp" placeholder="Nhập đáp án tiếng Nhật" onkeydown="if(event.key==='Enter')checkFormPractice()"><button onclick="checkFormPractice()" class="w-full p-3 rounded-xl bg-violet-600 text-white font-bold">Kiểm tra</button>`:`<div class="p-3 rounded-xl ${window.__formPracticeCorrect?'bg-emerald-100 dark:bg-emerald-950/40':'bg-rose-100 dark:bg-rose-950/40'}"><b>${window.__formPracticeCorrect?'Chính xác!':'Chưa đúng, hãy ghi nhớ đáp án'}</b><p class="font-jp text-xl font-bold mt-1">${studyEscape(row[1])}</p><p class="text-xs mt-1">${studyEscape(row[2])}</p></div><button onclick="nextFormPractice()" class="w-full p-3 rounded-xl bg-violet-600 text-white font-bold">Câu tiếp theo</button>`}</section></div>`;
-      lucide.createIcons();
+    let formPanel='practice';
+    let formConfig=n5ReadSavedJson('n5_form_practice_setup_v1',{lesson:'verb',count:5,mode:'input'},'object');
+    let formSession=null;
+
+    function setFormPanel(panel, openPage=false) {
+      formPanel=panel;
+      if (openPage) navigateTo('formPractice');
+      else {
+        renderFormPracticeHub(document.getElementById('mainContainer'));
+        syncMobileBottomNav();
+        document.querySelector('[data-form-panel="'+panel+'"]')?.focus();
+      }
     }
-    function selectFormLesson(id){formPracticeState={lesson:id,index:0,answered:false};window.__formPracticeCorrect=false;renderFormPracticeHub(document.getElementById('mainContainer'));}
-    function checkFormPractice(){const input=document.getElementById('formPracticeAnswer');if(!input||!input.value.trim()){showToast('Hãy nhập đáp án');return;}const lesson=FORM_LESSONS.find(x=>x.id===formPracticeState.lesson),row=lesson.rows[formPracticeState.index%lesson.rows.length];const a=normalizeStudyAnswer(input.value),b=normalizeStudyAnswer(row[1]);window.__formPracticeCorrect=a===b;formPracticeState.answered=true;window.n5SmartStudy?.record('form_'+lesson.id+'_'+formPracticeState.index,'form','write',a===b?'correct':'incorrect',lesson.id);renderFormPracticeHub(document.getElementById('mainContainer'));}
-    function nextFormPractice(){const lesson=FORM_LESSONS.find(x=>x.id===formPracticeState.lesson);formPracticeState.index=(formPracticeState.index+1)%lesson.rows.length;formPracticeState.answered=false;window.__formPracticeCorrect=false;renderFormPracticeHub(document.getElementById('mainContainer'));}
+
+    function selectFormLesson(id) {
+      if (!FORM_LESSONS.some(lesson=>lesson.id===id)) return;
+      formConfig={...formConfig,lesson:id};
+      renderFormPracticeHub(document.getElementById('mainContainer'));
+      document.getElementById('formLessonSelect')?.focus();
+    }
+
+    function startFormPractice(form, retry=false) {
+      const prior=formSession;
+      if (retry) {
+        if (!prior) return;
+      } else {
+        const fields=new FormData(form);
+        formConfig={lesson:String(fields.get('lesson')),count:Number(fields.get('count')),mode:String(fields.get('mode'))};
+        try {localStorage.setItem('n5_form_practice_setup_v1',JSON.stringify(formConfig));} catch {}
+      }
+      const lesson=retry ? prior.lesson : FORM_LESSONS.find(item=>item.id===formConfig.lesson) || FORM_LESSONS[0];
+      const items=retry ? prior.results.filter(result=>!result.correct).map(result=>result.row) :
+        shuffleStudy(lesson.rows).slice(0, Math.max(1,formConfig.count || 5));
+      if (!items.length) return;
+      formSession={lesson,items,mode:retry?prior.mode:formConfig.mode,index:0,results:[],choice:null,finished:false};
+      renderFormPracticeHub(document.getElementById('mainContainer'));
+      document.getElementById('formPracticeExercise')?.focus();
+    }
+
+    function renderFormPracticeHub(container) {
+      const session=formSession;
+      const active=formPanel==='practice' && session && !session.finished;
+      const lesson=active ? session.lesson : FORM_LESSONS.find(row=>row.id===formConfig.lesson) || FORM_LESSONS[0];
+      const choices=FORM_LESSONS.map(item=>`<option value="${item.id}" ${lesson.id===item.id?'selected':''}>${studyEscape(item.name)}</option>`).join('');
+      const heading=`<header class="n5-learning-header"><h1>${formPanel==='knowledge'?'Quy tắc chia thể':'Luyện chia thể tổng hợp'}</h1>
+        <div class="n5-learning-controls" role="group" aria-label="Chia thể">
+          <button type="button" data-form-panel="knowledge" aria-pressed="${formPanel==='knowledge'}" onclick="setFormPanel('knowledge')">Quy tắc</button>
+          <button type="button" data-form-panel="practice" aria-pressed="${formPanel==='practice'}" onclick="setFormPanel('practice')">Luyện tập</button>
+        </div></header>`;
+      let body;
+      if (formPanel==='knowledge') {
+        const renderTable=rule=>`<details class="n5-learning-options"><summary>${studyEscape(rule.title)}</summary>
+          <div class="overflow-x-auto"><table class="n5-counter-table"><tbody>${rule.rows.map(row=>`<tr>${row.map(value=>`<td>${studyEscape(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+        const index=FORM_LESSONS.indexOf(lesson);
+        body=`<section class="n5-learning-body" data-form-knowledge>
+          <div class="n5-learning-form"><label>Chọn thể<select id="formLessonSelect" onchange="selectFormLesson(this.value)">${choices}</select></label></div>
+          <h2>${studyEscape(lesson.name)}</h2><p>${studyEscape(lesson.desc)}</p>
+          <p><strong>Cách dùng</strong> ${studyEscape(lesson.usage)}</p>
+          <p><strong>Khi dùng</strong> ${studyEscape(lesson.when)}</p>
+          ${lesson.id==='te'?'<p class="n5-practice-word" lang="ja">飲みます → 飲む → <mark>飲んで</mark></p><p>Nhóm I có đuôi む, ぶ, ぬ ở thể từ điển đổi sang んで. Từ thể ます, nhận diện み, び, に trước ます.</p>':''}
+          <h3>Quy tắc theo nhóm và đuôi</h3>${lesson.id==='verb'?renderVerbPolitePlainGuide():n5FormRuleTables(lesson,renderTable)}
+          <h3>Ví dụ</h3>${lesson.examples.map(([jp,vi])=>`<div class="n5-basic-example">
+            <p lang="ja" data-n5-tappable tabindex="0">${studyEscape(jp)}</p><p>${studyEscape(vi)}</p></div>`).join('')}
+          <div class="n5-learning-controls">
+            <button type="button" ${index===0?'disabled':''} onclick="selectFormLesson('${FORM_LESSONS[index-1]?.id || ''}')">Bài trước</button>
+            <button type="button" ${index===FORM_LESSONS.length-1?'disabled':''} onclick="selectFormLesson('${FORM_LESSONS[index+1]?.id || ''}')">Bài sau</button>
+          </div></section>`;
+      } else if (session?.finished) {
+        const correct=session.results.filter(result=>result.correct).length;
+        body=`<section class="n5-learning-body" aria-label="Tổng kết buổi luyện"><h2>Tổng kết · ${studyEscape(session.lesson.name)}</h2>
+          <p>Hoàn thành ${session.results.length} câu · ${correct} câu đúng</p>
+          ${session.results.length>correct?`<ul>${session.results.filter(result=>!result.correct).map(({row})=>`
+            <li lang="ja">${studyEscape(row[0])} → ${studyEscape(row[1])}</li>`).join('')}</ul>
+            <button type="button" data-primary onclick="startFormPractice(null,true)">Luyện lại câu sai</button>`:''}
+          <div class="n5-learning-controls"><button type="button" onclick="setFormPanel('knowledge')">Xem quy tắc</button>
+            <button type="button" onclick="formSession=null;setFormPanel('practice')">Phiên mới</button></div></section>`;
+      } else if (active) {
+        const row=session.items[session.index];
+        const result=session.results.at(-1);
+        const answered=session.results.length>session.index;
+        const possible=lesson.rows.map(choice=>choice[1]).filter(value=>!formAnswerMatches(value,row[1]));
+        const options=session.mode==='choice' && new Set(possible).size>=2 ?
+          (session.choice ||= buildOptionSet(row[1],possible)) : null;
+        body=`<section class="n5-practice-question" id="formPracticeExercise" tabindex="-1">
+          <p>Câu ${session.index+1} / ${session.items.length} · ${studyEscape(lesson.name)}</p>
+          <h2>${studyEscape(lesson.practiceText)}</h2>
+          <p lang="ja" class="n5-practice-word">${studyEscape(row[0])}</p>
+          ${answered?`<div class="n5-practice-result" data-correct="${result.correct}" role="status">
+            <h3>${result.correct?'Chính xác':'Cần ôn lại'}</h3><p lang="ja">${studyEscape(row[0])} → ${studyEscape(row[1])}</p>
+            <p>${studyEscape(row[2] || lesson.usage)}</p></div>
+            <button type="button" data-primary onclick="nextFormPractice()">${session.index+1===session.items.length?'Xem tổng kết':'Câu tiếp theo'}</button>`:
+          options?`<div class="n5-practice-options">${options.map((value,i)=>`<button type="button" lang="ja" onclick="checkFormPractice(${i})">${studyEscape(value)}</button>`).join('')}</div>`:
+          '<form class="n5-learning-form" onsubmit="event.preventDefault();checkFormPractice()"><label>Đáp án<input id="formPracticeAnswer" lang="ja" autocomplete="off" required></label><button data-primary>Kiểm tra</button></form>'}
+          <details class="n5-learning-options"><summary>Gợi ý</summary><p>${studyEscape(lesson.usage)}</p></details></section>`;
+      } else {
+        body=`<section class="n5-learning-body"><form class="n5-learning-form" onsubmit="event.preventDefault(); startFormPractice(this)">
+          <label>Thể muốn luyện<select name="lesson" id="formLessonSelect" onchange="selectFormLesson(this.value)">${choices}</select></label>
+          <details class="n5-learning-options"><summary>Số câu và cách trả lời</summary>
+            <label>Số câu<select name="count">${[5,10,20].map(count=>`<option value="${count}" ${formConfig.count===count?'selected':''}>Tối đa ${count} câu</option>`).join('')}</select></label>
+            <label>Cách trả lời<select name="mode"><option value="input">Nhập tiếng Nhật hoặc Romaji</option><option value="choice" ${formConfig.mode==='choice'?'selected':''}>Trắc nghiệm</option></select></label>
+          </details><button data-primary>Bắt đầu luyện tập</button>
+          <p>${studyEscape(lesson.name)} · tối đa ${formConfig.count || 5} câu · ${formConfig.mode==='choice'?'trắc nghiệm':'nhập câu trả lời'}</p>
+        </form></section>`;
+      }
+      container.innerHTML=`<div class="n5-learning-page">${heading}${body}</div>`;
+    }
+
+    function formAnswerMatches(entered, expected) {
+      const input=normalizeStudyAnswer(entered);
+      return String(expected).split(/[／/]/u).some(answer=>input===normalizeStudyAnswer(answer) ||
+        /^[ぁ-ゖァ-ヺー]+$/u.test(answer.trim()) && input===normalizeStudyAnswer(kanaToRomaji(answer)));
+    }
+
+    function checkFormPractice(choice) {
+      const session=formSession;
+      if (!session || session.finished || session.results.length>session.index) return;
+      const row=session.items[session.index];
+      const entered=Number.isInteger(choice) ? session.choice?.[choice] : document.getElementById('formPracticeAnswer')?.value.trim();
+      if (!entered) return;
+      const correct=formAnswerMatches(entered,row[1]);
+      session.results.push({row,correct});
+      const originalIndex=session.lesson.rows.indexOf(row);
+      window.n5SmartStudy?.record('form_'+session.lesson.id+'_'+originalIndex,'form',session.choice?'choice':'write',
+        correct?'correct':'incorrect',session.lesson.id);
+      if (!correct) addStudyMistake({id:'form_'+session.lesson.id+'_'+originalIndex,type:'conjugation',question:row[0],
+        chosenAnswer:entered,correctAnswer:row[1],explanation:row[2] || session.lesson.usage});
+      const container=document.getElementById('mainContainer');
+      renderFormPracticeHub(container);
+      container.querySelector('[data-primary]')?.focus();
+    }
+
+    function nextFormPractice() {
+      if (!formSession || formSession.finished || formSession.results.length<=formSession.index) return;
+      if (formSession.index+1===formSession.items.length) formSession.finished=true;
+      else {formSession.index++;formSession.choice=null;}
+      const container=document.getElementById('mainContainer');
+      renderFormPracticeHub(container);
+      document.getElementById('formPracticeExercise')?.focus();
+    }
+
 
     const NUMBER_GUIDE_SECTIONS=[
       {title:'0. Số cơ bản và hàng số',desc:'Nắm số gốc trước khi ghép với trợ số từ.',rows:[['0','れい／ゼロ','không'],['1','いち','một'],['2','に','hai'],['3','さん','ba'],['4','よん／し','bốn'],['5','ご','năm'],['6','ろく','sáu'],['7','なな／しち','bảy'],['8','はち','tám'],['9','きゅう／く','chín'],['10','じゅう','mười'],['100','ひゃく','một trăm'],['300','さんびゃく','ba trăm'],['600','ろっぴゃく','sáu trăm'],['800','はっぴゃく','tám trăm'],['1000','せん','một nghìn'],['3000','さんぜん','ba nghìn'],['8000','はっせん','tám nghìn'],['10000','いちまん','mười nghìn']]},
@@ -4380,8 +4503,42 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       {title:'18. Ngày / khoảng thời gian',desc:'Phân biệt ngày tháng trên lịch với số ngày kéo dài.',rows:[['一日（期間）','いちにち','1 ngày (khoảng thời gian)'],['二日間','ふつかかん','2 ngày'],['三日間','みっかかん','3 ngày'],['一週間','いっしゅうかん','1 tuần'],['二週間','にしゅうかん','2 tuần'],['一か月','いっかげつ','1 tháng (khoảng thời gian)'],['三か月','さんかげつ','3 tháng'],['一年','いちねん','1 năm'],['二年間','にねんかん','2 năm']]},
       {title:'14. Tiền yên · 円',desc:'Đếm tiền dùng số + えん; 300, 600, 800 yên có biến âm.',rows:[['100円','ひゃくえん','100 yên'],['300円','さんびゃくえん','300 yên'],['600円','ろっぴゃくえん','600 yên'],['800円','はっぴゃくえん','800 yên'],['1000円','せんえん','1.000 yên'],['3000円','さんぜんえん','3.000 yên'],['何円','なんえん','bao nhiêu yên?']]}
     ];
-    function renderNumberGuideHub(container){container.innerHTML=`<div class="max-w-4xl mx-auto space-y-5"><header><p class="text-xs uppercase tracking-wider font-bold text-sky-600">数え方 · COUNTERS</p><h1 class="text-2xl font-extrabold">Số đếm & cách đếm trong tiếng Nhật</h1><p class="text-sm text-slate-500 mt-1">Tra cứu và ôn cách đếm ngày, tháng, giờ, phút, người, đồ vật, sách, tuổi, tầng, số lần và nhiều đơn vị thường gặp ở N5.</p></header><div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/20 text-sm leading-6"><b>Nguyên tắc:</b> Tiếng Nhật thường dùng số + trợ số từ (助数詞). Không chỉ đọc số 1, 2, 3; cách đọc có thể đổi theo trợ số từ, ví dụ 1本（いっぽん）, 3本（さんぼん）. Ngày trong tháng và giờ cũng có ngoại lệ riêng.</div>${NUMBER_GUIDE_SECTIONS.map((sec,i)=>`<details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-jpdark-900 overflow-hidden"><summary class="cursor-pointer p-4 font-bold flex justify-between gap-3"><span>${studyEscape(sec.title)}<small class="block font-normal text-xs text-slate-500 mt-1">${studyEscape(sec.desc)}</small></span><span class="text-xs text-sky-600">Mở bảng</span></summary><div class="px-4 pb-4 overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left border-b border-slate-200 dark:border-slate-700"><th class="p-2">Số / Kanji</th><th class="p-2">Cách đọc</th><th class="p-2">Nghĩa</th></tr></thead><tbody>${sec.rows.map(r=>`<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-jp font-bold">${studyEscape(r[0])}</td><td class="p-2 font-jp text-sky-700 dark:text-sky-300">${studyEscape(r[1])}</td><td class="p-2 text-slate-500">${studyEscape(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 text-sm leading-6"><b>Mẹo ghi nhớ:</b> Học theo từng trợ số từ, không học tất cả cách đọc cùng lúc. Ưu tiên thuộc ngày 1–10, 14・20・24; giờ 4・7・9; phút 1・3・4・6・8・10; người 1・2; và biến âm 本・個・冊.</div></div>`;lucide.createIcons();}
-
+    const NUMBER_TOPICS=[
+      ['Số lượng',[0,11]],['Ngày, tháng, năm',[1,2,18,20]],['Giờ và phút',[3,4]],
+      ['Người và tuổi',[5,10]],['Đồ vật',[6,7,8,9,13,16]],['Động vật',[14,15]],['Tiền',[19]],['Tầng và nhà',[12,17]],
+    ];
+    NUMBER_GUIDE_SECTIONS.push({title:'Năm · 年',desc:'Đọc số năm rồi thêm ねん. Hỏi năm nào bằng 何年（なんねん）.',
+      rows:[['2026年','にせんにじゅうろくねん','năm 2026'],['令和元年','れいわがんねん','năm đầu niên hiệu Reiwa'],['何年','なんねん','năm nào?']]});
+    let counterTopic=0;
+    const COUNTER_EXAMPLES={
+      1:['四月八日に会いましょう。','Hẹn gặp ngày 8 tháng 4 nhé.'],
+      3:['四時に電話します。','Tôi sẽ gọi điện lúc bốn giờ.'],
+      5:['二人で行きます。','Hai người chúng tôi sẽ đi cùng nhau.'],
+      6:['りんごを三個買いました。','Tôi đã mua ba quả táo.'],
+      14:['猫が一匹います。','Có một con mèo.'],
+      19:['三百円です。','Giá 300 yên.'],
+    };
+    const COUNTER_EXCEPTIONS=new Map([
+      [1,/^(?:[1-9]|10|14|20|24)日$/u],[2,/^[479]月$/u],[3,/^[479]時$/u],[4,/^(?:1|3|4|6|8|10)分$/u],
+      [5,/^[12]人$/u],[6,/^(?:1|6|8|10)個$/u],[7,/^(?:1|3|6|8|10)本$/u],[8,/^(?:1|8|10)冊$/u],
+      [10,/^(?:1|8|10|20)歳$/u],[12,/^[13]階$/u],[14,/^(?:1|3|6|8|10)匹$/u],[19,/^[368]00円$/u],[20,/元年/u],
+    ]);
+    function renderNumberGuideHub(container) {
+      const topic=NUMBER_TOPICS[counterTopic];
+      container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header"><h1>Số đếm & cách đếm</h1>
+        <div class="n5-learning-form"><label>Tình huống sử dụng<select onchange="counterTopic=Number(this.value);renderNumberGuideHub(document.getElementById('mainContainer'));document.getElementById('counterTopic').focus()" id="counterTopic">
+          ${NUMBER_TOPICS.map(([label],index)=>`<option value="${index}" ${index===counterTopic?'selected':''}>${label}</option>`).join('')}</select></label></div></header>
+        ${topic[1].map(index=>{
+          const {title,desc,rows}=NUMBER_GUIDE_SECTIONS[index];
+          const example=COUNTER_EXAMPLES[index];
+          return `<section class="n5-learning-body"><h2>${studyEscape(title.replace(/^\d+\.\s*/,''))}</h2><p>${studyEscape(desc)}</p>
+            <table class="n5-counter-table"><thead><tr><th>Mục</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead>
+            <tbody>${rows.map(([jp,kana,vi])=>`<tr ${COUNTER_EXCEPTIONS.get(index)?.test(jp)?'data-irregular':''}>
+              <th scope="row" lang="ja">${studyEscape(jp)}</th><td lang="ja"><button type="button" onclick="playAudio(${studyJsStringArg(kana.split('／')[0])})">${studyEscape(kana)}</button></td><td>${studyEscape(vi)}</td>
+            </tr>`).join('')}</tbody></table>${example?`<div class="n5-basic-example"><p lang="ja" data-n5-tappable tabindex="0">${example[0]}</p><p>${example[1]}</p></div>`:''}
+          </section>`;
+        }).join('')}</div>`;
+    }
 
     /* v5.7: page-aware compact panels. Important learning content and exercises
        start open; secondary sections remain collapsible and start closed. */
@@ -4835,11 +4992,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             </div>
           </div>
 
-          <div class="n5-grammar-links" aria-label="Học ngữ pháp theo chuyên đề">
+          <details class="n5-learning-options"><summary>Kho ngữ pháp và so sánh</summary><div class="n5-grammar-links" aria-label="Học ngữ pháp theo chuyên đề">
             <button type="button" onclick="openGrammarStructureFromSearch('library:map')">Sơ đồ kiến thức</button>
             <button type="button" onclick="openGrammarStructureFromSearch('library:compare')">So sánh ngữ pháp</button>
             <button type="button" onclick="openGrammarStructureFromSearch('library:examples')">Kho câu ví dụ</button>
-          </div>
+          </div></details>
           <!-- Grammar List -->
           <div class="space-y-4">
             ${filtered.length === 0 ? `
@@ -4851,8 +5008,9 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               const isBookmarked = state.bookmarks.includes(item.id);
               const isDone = state.completedItems.includes(item.id);
 
+              const example = item.examples.find(row=>row.vi);
               return `
-                <div id="search-item-${item.id}" data-n5-study-card="grammar" class="grammar-card" bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-6 transition-all shadow-sm hover:shadow-md">
+                <div id="search-item-${item.id}" data-n5-study-card="grammar" class="grammar-card bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-6 transition-all shadow-sm hover:shadow-md">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4 mb-4 gap-2">
                     <div class="flex items-center space-x-3 min-w-0 flex-wrap">
                       <span class="px-2.5 py-1 bg-sakura-100 dark:bg-sakura-950/60 text-sakura-600 dark:text-sakura-400 text-xs font-bold rounded-lg">${item.lesson}</span>
@@ -4868,19 +5026,25 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
                     </div>
                   </div>
 
-                  <p class="n5-grammar-meaning"><strong>Ý nghĩa</strong> ${item.meaning}</p>
+                  <p class="n5-grammar-meaning">${item.meaning}</p>
+                  <p class="n5-lesson-usage">${item.brief || item.explanation}</p>
                   <div class="grammar-formula n5-study-formula" lang="ja">
                     <span lang="vi">Công thức</span>
                     <div>${item.formula}</div>
                   </div>
-                  <div class="space-y-2 mb-5 text-sm">
+                  ${example ? `<section class="n5-basic-example" aria-label="Ví dụ cơ bản">
+                    <p lang="ja" data-n5-tappable tabindex="0" class="jp-example">${example.jp}</p>
+                    <p>${example.vi}</p>
+                    <button type="button" onclick="playAudio(${studyJsStringArg(example.audio)})">Nghe câu</button>
+                  </section>` : ''}
+                  <details class="n5-learning-options"><summary>Giải thích thêm</summary><div class="space-y-2 mb-5 text-sm">
                     <p class="text-slate-600 dark:text-slate-400 expl-text"><strong class="text-slate-800 dark:text-slate-300">Cách dùng</strong><br>${item.explanation}</p>
                     ${item.notes ? `<p class="text-amber-600 dark:text-amber-400 text-xs bg-amber-50 dark:bg-amber-950/20 p-2 rounded-lg block expl-text">⚠️ ${item.notes}</p>` : ''}
                   </div>
 
-                  ${buildGrammarExtra(item)}
+                  ${buildGrammarExtra(item)}</details>
                   <div data-course-question-topic="${item.id}"></div>
-                  <button type="button" onclick="openGrammarStructureFromSearch('${item.id}')" class="mb-3 text-sm font-semibold text-sky-600 dark:text-sky-300">Tra cứu mẫu này</button>
+                  <button type="button" onclick="openGrammarStructureFromSearch('${item.id}')" class="mb-3 text-sm font-semibold text-sky-600 dark:text-sky-300">Mở bài ngữ pháp</button>
 
                   <!-- Closed by default, with a native accessible disclosure toggle. -->
                   <details class="n5-grammar-examples">
@@ -5337,7 +5501,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
        7. VOCABULARY HUB VIEW
        ========================================================================== */
     const VOCAB_CHUNK = window.matchMedia?.('(max-width: 767px)').matches ? 28 : 52;
-    window.__n5VocabDisplayMode = (()=>{try{return localStorage.getItem('n5_hub_vocab_mode')==='compact'?'compact':'detail';}catch(e){return 'detail';}})();
+    window.__n5VocabDisplayMode = (()=>{try{return localStorage.getItem('n5_hub_vocab_mode')==='detail'?'detail':'compact';}catch(e){return 'compact';}})();
     let vocabObserver = null;
     const N5_ICON_ATTR = 'xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
     function n5Icon(name, filled) {
@@ -5370,6 +5534,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               <button onclick="playAudio('${v.audio}')" aria-label="Phát âm" title="Phát âm" class="p-1.5 text-slate-500 hover:text-sakura-500 hover:bg-slate-100 dark:hover:bg-jpdark-800 rounded-lg">${n5Icon('volume')}</button>
               <button onclick="toggleCompleted('${v.id}')" aria-label="Đã thuộc từ này" aria-pressed="${isDone}" class="p-1.5 ${isDone ? 'text-emerald-500' : 'text-slate-400 hover:text-slate-600'} rounded-lg">${n5Icon(isDone ? 'check' : 'circle')}</button>
               <button onclick="toggleBookmark('${v.id}')" title="Lưu từ" aria-label="Lưu từ" aria-pressed="${isBookmarked}" class="p-1.5 ${isBookmarked ? 'text-amber-500' : 'text-slate-400 hover:text-slate-600'} rounded-lg">${n5Icon('bookmark', isBookmarked)}</button>
+              <button type="button" class="n5-word-detail" onclick="openVocabularyLookupById('${v.id}')" aria-label="Chi tiết từ" title="Chi tiết từ">Chi tiết</button>
               <button type="button" onclick="studyVocabInFlashcards('${v.id}')" class="n5-vocab-study-btn" title="Ôn từ này bằng Flashcard">Ôn thẻ</button><button type="button" onclick="n5PFromVocab('${v.id}')" class="n5-vocab-study-btn">＋ Thẻ riêng</button>
             </div>
           </td>
@@ -5493,13 +5658,13 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="n5-vocab-mode-switch" role="group" aria-label="Chế độ xem từ vựng">
-                <button type="button" onclick="setVocabDisplayMode('detail')" aria-pressed="${window.__n5VocabDisplayMode==='detail'}" class="${window.__n5VocabDisplayMode==='detail'?'is-active':''}">Thẻ chi tiết</button>
-                <button type="button" onclick="setVocabDisplayMode('compact')" aria-pressed="${window.__n5VocabDisplayMode==='compact'}" class="${window.__n5VocabDisplayMode==='compact'?'is-active':''}">Danh sách gọn</button>
+                <button type="button" onclick="setVocabDisplayMode('detail')" aria-pressed="${window.__n5VocabDisplayMode==='detail'}" class="${window.__n5VocabDisplayMode==='detail'?'is-active':''}">Chi tiết</button>
+                <button type="button" onclick="setVocabDisplayMode('compact')" aria-pressed="${window.__n5VocabDisplayMode==='compact'}" class="${window.__n5VocabDisplayMode==='compact'?'is-active':''}">Danh sách</button>
               </div>
-              <select aria-label="Lọc kho từ vựng" onchange="state.selectedLesson = this.value; renderVocabHub(document.getElementById('mainContainer'));"
+              <details class="n5-learning-options" ${state.selectedLesson!=='ALL'?'open':''}><summary>Bộ lọc</summary><select aria-label="Lọc kho từ vựng" onchange="state.selectedLesson = this.value; renderVocabHub(document.getElementById('mainContainer'));"
                       class="bg-white dark:bg-jpdark-900 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-sm rounded-xl px-3 py-2 outline-none focus:border-sakura-500">
                 ${lessonOptions}
-              </select>
+              </select></details>
             </div>
           </div>
 
@@ -5594,7 +5759,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               const isDone = state.completedItems.includes(k.id);
 
               return `
-                <div id="search-item-${k.id}" data-n5-study-card="kanji" class="grammar-card" bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                <div id="search-item-${k.id}" data-n5-study-card="kanji" class="grammar-card bg-white dark:bg-jpdark-900 border ${isDone ? 'border-emerald-500/40 bg-emerald-50/10' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
                   <div>
                     <!-- Top bar -->
                     <div class="flex items-center justify-between mb-4">
@@ -5636,9 +5801,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
                     </div>
 
                     <button type="button" class="n5-kanji-profile-btn" onclick="openKanjiFromVocab(${studyJsStringArg(k.kanji)})" aria-label="Xem nghĩa, âm On Kun và ví dụ chữ ${k.kanji}">Hồ sơ chữ Hán</button>
-                    <!-- Compound Words -->
-                    <div>
-                      <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Từ ghép tiêu biểu:</h4>
+                    <details class="n5-learning-options">
+                      <summary>Từ ghép tiêu biểu (${k.compounds.length})</summary>
                       <div class="space-y-1.5">
                         ${k.compounds.map(cp => `
                           <div class="flex items-center justify-between text-xs p-1.5 bg-slate-50/50 dark:bg-jpdark-800/40 rounded-lg">
@@ -5647,7 +5811,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
                           </div>
                         `).join('')}
                       </div>
-                    </div>
+                    </details>
                   </div>
                 </div>
               `;
@@ -7063,19 +7227,75 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
     function renderReadingHub(container) {
       const p=currentReadingPassage();
-      container.innerHTML=`<div class="max-w-3xl mx-auto space-y-5"><div><p class="text-xs uppercase tracking-wider font-bold text-violet-600">読解 · N5</p><h1 class="text-2xl font-extrabold">Luyện đọc hiểu N5</h1><p class="text-sm text-slate-500 mt-1">Đọc đoạn văn, chọn đáp án, sau đó xem bản dịch và giải thích.</p></div><div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">Bài ${readingIndex+1} / ${READING_PRACTICE_SET.length}</span><span class="text-xs px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/30 text-violet-700 dark:text-violet-300">${studyEscape(p.level)}</span></div><article class="p-5 sm:p-7 rounded-3xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 space-y-4"><h2 class="font-bold text-lg">${studyEscape(p.title)}</h2><p lang="ja" data-n5-tappable tabindex="0" class="text-xl sm:text-2xl leading-relaxed font-jp whitespace-pre-line">${studyEscape(p.jp)}</p><div class="flex flex-wrap gap-2"><button onclick="playAudio(${studyJsStringArg(p.jp)})" class="px-3 py-2 rounded-xl bg-sky-100 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300 text-sm font-semibold">Nghe đoạn văn</button></div><div class="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-3"><h3 class="font-bold">${studyEscape(p.question)}</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${p.options.map((opt,i)=>`<button ${readingAnswered?'disabled':''} onclick="answerReading(${i})" class="p-3 rounded-xl border text-left ${readingAnswered && i===p.correct?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20':readingAnswered && i===window.__readingSelected?'border-rose-400 bg-rose-50 dark:bg-rose-950/20':'border-slate-200 dark:border-slate-700 hover:border-violet-400'}">${String.fromCharCode(65+i)}. ${studyEscape(opt)}</button>`).join('')}</div></div>${readingAnswered?`<div class="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/20 space-y-2"><p class="font-bold ${window.__readingLastCorrect?'text-emerald-700':'text-rose-600'}">${window.__readingLastCorrect?'Chính xác!':'Chưa đúng. Đáp án đúng: '+studyEscape(p.options[p.correct])}</p><p class="text-sm">${studyEscape(p.explanation)}</p><p class="text-sm text-slate-600 dark:text-slate-300">${studyEscape(p.vi)}</p><p class="text-xs text-slate-500">${studyEscape(p.vocab)}</p></div><button onclick="nextReadingPassage()" class="w-full p-3 rounded-xl bg-violet-600 text-white font-bold">Đoạn tiếp theo</button>`:''}</article></div>`;
+      container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header">
+        <h1>Đọc hiểu N5</h1><p>Bài ${readingIndex+1} / ${READING_PRACTICE_SET.length} · ${studyEscape(p.level)}</p>
+        </header><article class="n5-learning-body"><h2>${studyEscape(p.title)}</h2>
+          <p lang="ja" data-n5-tappable tabindex="0" class="n5-reading-copy">${studyEscape(p.jp)}</p>
+          <div class="n5-learning-controls"><button type="button" onclick="playAudio(${studyJsStringArg(p.jp)})">Nghe đoạn văn</button></div>
+          <div class="n5-reading-stack">
+            <details class="n5-learning-options" ontoggle="if(this.open)showPassageReading(this)"><summary>Xem cách đọc Kana</summary><p lang="ja" data-passage-reading>${'Đang tra cách đọc…'}</p></details>
+            <details class="n5-learning-options"><summary>Xem bản dịch</summary><p>${studyEscape(p.vi)}</p><p>${studyEscape(p.vocab)}</p></details>
+          </div></article>
+        ${renderPassageQuestion(p,readingAnswered,window.__readingSelected,'answerReading','nextReadingPassage','Đoạn tiếp theo')}
+      </div>`;
       lucide.createIcons();
+    }
+
+    async function showPassageReading(panel) {
+      const target=panel.querySelector('[data-passage-reading]');
+      if (!target || target.dataset.ready) return;
+      target.dataset.ready='pending';
+      const p=currentReadingPassage();
+      try {
+        const lookup=await n5LoadLookup();
+        const model=await lookup.readingMatch(p.jp);
+        if (!panel.isConnected || currentReadingPassage()?.id!==p.id) return;
+        target.textContent=model?.analysis?.readings || 'Chưa đủ dữ liệu để xác định cách đọc.';
+        if (model?.analysis?.coverage<1) target.textContent+=' […] là phần chưa xác định.';
+        target.dataset.ready='yes';
+      } catch {
+        target.textContent='Chưa tải được cách đọc.';
+        delete target.dataset.ready;
+      }
+    }
+
+    function renderPassageQuestion(p,answered,selected,grade,advance,label) {
+      const correct=answered && selected===p.correct;
+      return `<section class="n5-practice-question"><h2>${studyEscape(p.question)}</h2>
+        <div class="n5-practice-options">${p.options.map((option,index)=>`<button type="button" ${answered?'disabled':''}
+          ${answered && selected===index?'aria-pressed="true"':''} onclick="${grade}(${index})">${studyEscape(option)}</button>`).join('')}</div>
+        ${answered?`<div class="n5-practice-result" data-correct="${correct}" role="status">
+          <h3>${correct?'Chính xác':'Cần ôn lại'}</h3><p>Đáp án · ${studyEscape(p.options[p.correct])}</p><p>${studyEscape(p.explanation)}</p>
+          </div><button type="button" data-primary onclick="${advance}()">${label}</button>`:''}</section>`;
     }
     function answerReading(index){if(readingAnswered)return;const p=currentReadingPassage();readingAnswered=true;window.__readingSelected=index;window.__readingLastCorrect=index===p.correct;window.n5SmartStudy?.record(p.id,'reading','choice',index===p.correct?'correct':'incorrect');if(index!==p.correct)addStudyMistake({id:'reading_'+p.id,type:'reading',question:p.jp+' | '+p.question,chosenAnswer:p.options[index],correctAnswer:p.options[p.correct],explanation:p.explanation});renderReadingHub(document.getElementById('mainContainer'));}
     function nextReadingPassage(){readingIndex++;if(readingIndex>=READING_PRACTICE_SET.length){readingIndex=0;readingOrder=shuffleStudy(READING_PRACTICE_SET.map((_,i)=>i));}readingAnswered=false;window.__readingSelected=-1;renderReadingHub(document.getElementById('mainContainer'));}
 
-    function renderListeningHub(container){
+    function renderListeningHub(container) {
       const p=currentListeningPassage();
-      const transcriptVisible=listeningTranscriptVisible||listeningAnswered;
-      container.innerHTML=`<div class="max-w-3xl mx-auto space-y-5"><div><p class="text-xs uppercase tracking-wider font-bold text-sky-600">聴解 · N5</p><h1 class="text-2xl font-extrabold">Luyện nghe JLPT N5</h1><p class="text-sm text-slate-500 mt-1">Nghe hội thoại, trả lời câu hỏi khi chưa xem phụ đề. Âm thanh hiện được tạo bằng TTS tiếng Nhật trên trình duyệt, không phải audio đề thi chính thức.</p></div><div class="p-5 sm:p-7 rounded-3xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 space-y-4"><div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">Bài ${listeningIndex+1} / ${LISTENING_PRACTICE_SET.length}</span><span class="text-xs px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/30 text-sky-700">${studyEscape(p.level)}</span></div><h2 class="font-bold text-lg">${studyEscape(p.title)}</h2><div class="p-6 rounded-2xl bg-slate-50 dark:bg-jpdark-800 text-center space-y-3"><i data-lucide="headphones" class="w-10 h-10 mx-auto text-sky-500"></i><button onclick="playAudio(${studyJsStringArg(p.audio)})" class="px-5 py-3 rounded-xl bg-sky-600 text-white font-bold">▶ Phát hội thoại</button><p class="text-xs text-slate-500">Có thể nghe lại nhiều lần. Điều chỉnh tốc độ ở thanh bên.</p></div><div class="flex flex-wrap gap-2"><button onclick="toggleListeningTranscript()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">${transcriptVisible?'Ẩn phụ đề':'Hiện phụ đề'}</button></div>${transcriptVisible?`<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/20 text-sm"><p class="font-semibold" lang="ja" data-n5-tappable tabindex="0">${studyEscape(p.audio)}</p><p class="text-slate-600 dark:text-slate-300 mt-2">${studyEscape(p.transcript)}</p></div>`:''}<div class="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-3"><h3 class="font-bold">${studyEscape(p.question)}</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${p.options.map((opt,i)=>`<button ${listeningAnswered?'disabled':''} onclick="answerListening(${i})" class="p-3 rounded-xl border text-left ${listeningAnswered && i===p.correct?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20':listeningAnswered && i===window.__listeningSelected?'border-rose-400 bg-rose-50 dark:bg-rose-950/20':'border-slate-200 dark:border-slate-700 hover:border-sky-400'}">${String.fromCharCode(65+i)}. ${studyEscape(opt)}</button>`).join('')}</div></div>${listeningAnswered?`<div class="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/20"><p class="font-bold ${window.__listeningLastCorrect?'text-emerald-700':'text-rose-600'}">${window.__listeningLastCorrect?'Chính xác!':'Chưa đúng. Đáp án: '+studyEscape(p.options[p.correct])}</p><p class="text-sm mt-1">${studyEscape(p.explanation)}</p></div><button onclick="nextListeningPassage()" class="w-full p-3 rounded-xl bg-sky-600 text-white font-bold">Bài nghe tiếp theo</button>`:''}</div></div>`;
+      container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header">
+        <h1>Nghe hiểu N5</h1><p>Bài ${listeningIndex+1} / ${LISTENING_PRACTICE_SET.length} · ${studyEscape(p.level)}</p>
+        </header><article class="n5-learning-body"><h2>${studyEscape(p.title)}</h2>
+          <div class="n5-learning-controls" aria-label="Điều khiển nghe">
+            <button type="button" data-primary onclick="playAudio(${studyJsStringArg(p.audio)})">Phát / Nghe lại</button>
+            ${typeof window.speechSynthesis?.pause==='function'?'<button type="button" onclick="speechSynthesis.pause()">Tạm dừng</button><button type="button" onclick="speechSynthesis.resume()">Nghe tiếp</button>':''}
+            <label>Tốc độ <select onchange="changeListeningSpeed(this.value)">${[0.6,0.8,1,1.2].concat([state.ttsRate]).filter((rate,index,all)=>all.indexOf(rate)===index).sort((a,b)=>a-b)
+              .map(rate=>`<option value="${rate}" ${state.ttsRate===rate?'selected':''}>${rate}×</option>`).join('')}</select></label>
+          </div><p>Giọng đọc tổng hợp (TTS) tiếng Nhật của thiết bị.</p>
+          <div class="n5-reading-stack">
+            <details class="n5-learning-options" ${listeningTranscriptVisible?'open':''} ontoggle="listeningTranscriptVisible=this.open"><summary>Phụ đề tiếng Nhật</summary>
+              <p lang="ja" data-n5-tappable tabindex="0" class="n5-reading-copy">${studyEscape(p.audio)}</p></details>
+            <details class="n5-learning-options"><summary>Bản dịch tiếng Việt</summary><p>${studyEscape(p.transcript)}</p></details>
+          </div></article>
+        ${renderPassageQuestion(p,listeningAnswered,window.__listeningSelected,'answerListening','nextListeningPassage','Bài nghe tiếp theo')}
+      </div>`;
       lucide.createIcons();
     }
-    function toggleListeningTranscript(){listeningTranscriptVisible=!listeningTranscriptVisible;renderListeningHub(document.getElementById('mainContainer'));}
+    function changeListeningSpeed(value) {
+      const slider=document.getElementById('ttsRateSlider');
+      slider.value=value;
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    }
     function answerListening(index){if(listeningAnswered)return;const p=currentListeningPassage();listeningAnswered=true;window.__listeningSelected=index;window.__listeningLastCorrect=index===p.correct;window.n5SmartStudy?.record(p.id,'listening','choice',index===p.correct?'correct':'incorrect');if(index!==p.correct)addStudyMistake({id:'listening_'+p.id,type:'listening',question:p.audio+' | '+p.question,chosenAnswer:p.options[index],correctAnswer:p.options[p.correct],explanation:p.explanation});renderListeningHub(document.getElementById('mainContainer'));}
     function nextListeningPassage(){listeningIndex++;if(listeningIndex>=LISTENING_PRACTICE_SET.length){listeningIndex=0;listeningOrder=shuffleStudy(LISTENING_PRACTICE_SET.map((_,i)=>i));}listeningAnswered=false;listeningTranscriptVisible=false;window.__listeningSelected=-1;renderListeningHub(document.getElementById('mainContainer'));}
 
@@ -7101,17 +7321,154 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       shuffleStudy(LISTENING_PRACTICE_SET).slice(0,5).forEach(p=>{q.push({type:'listening',typeLabel:'Nghe hiểu',question:p.question,audio:p.audio,options:[...p.options],correct:p.correct,explanation:p.explanation,sourceId:p.id});});
       return shuffleStudy(q);
     }
-    function renderMockExamHub(container){
-      if(mockExamSession && mockExamSession.finished){renderMockExamResult(container);return;}
-      if(!mockExamSession||!mockExamSession.active){container.innerHTML=`<div class="max-w-3xl mx-auto space-y-5"><div><p class="text-xs uppercase tracking-wider font-bold text-rose-600">模擬試験 · N5</p><h1 class="text-2xl font-extrabold">Thi thử JLPT N5</h1><p class="text-sm text-slate-500 mt-1">Bài thi mô phỏng 20 câu, kết hợp bốn kỹ năng. Nội dung đọc và nghe là bộ luyện tập tự soạn theo mức N5, không phải đề thi chính thức.</p></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${[['Từ vựng','5 câu'],['Ngữ pháp','5 câu'],['Đọc hiểu','5 câu'],['Nghe hiểu','5 câu']].map(([a,b])=>`<div class="p-4 rounded-2xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800"><b>${b}</b><p class="text-xs text-slate-500">${a}</p></div>`).join('')}</div><div class="p-5 rounded-2xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 space-y-2"><p class="text-sm">Bạn sẽ có 20 câu hỏi, đồng hồ tính thời gian và kết quả phân tích theo từng kỹ năng. Câu nghe dùng giọng TTS từ trình duyệt; bạn có thể phát lại trước khi chọn đáp án.</p><p class="text-xs text-slate-400">Khuyến nghị: làm bài không tra từ điển để đánh giá đúng năng lực hiện tại.</p><button onclick="startMockExam()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Bắt đầu thi thử</button></div></div>`;lucide.createIcons();return;}
+    const MOCK_EXAM_SECONDS=25*60;
+    function renderMockExamHub(container) {
+      const session=mockExamSession;
+      if (session?.finished) {renderMockExamResult(container); return;}
+      if (!session?.active) {
+        container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header"><h1>JLPT N5</h1>
+          <p>Đề mô phỏng 20 câu từ vựng, ngữ pháp, đọc và nghe. Phần nghe dùng giọng TTS của thiết bị.</p></header>
+          <section class="n5-learning-body"><h2>Chọn cách làm</h2>
+            <button type="button" data-primary onclick="startMockExam('exam')">Thi thử · 25 phút</button>
+            <p>Xem lại và đổi câu trước khi nộp. Đáp án hiện ở phần tổng kết.</p>
+            <button type="button" onclick="startMockExam('practice')">Luyện tập có giải thích</button>
+            <p>Kiểm tra từng câu và đọc giải thích trước khi tiếp tục.</p>
+          </section></div>`;
+        return;
+      }
+      if (session.mode==='exam' && session.deadline<=Date.now()) {submitMockExam(false);return;}
       ensureMockExamTimer();
-      const i=mockExamSession.index,q=mockExamSession.questions[i];
-      container.innerHTML=`<div class="max-w-3xl mx-auto space-y-4"><div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800"><div><p class="text-xs text-slate-500">Câu ${i+1} / ${mockExamSession.questions.length}</p><b>${studyEscape(q.typeLabel)}</b></div><div class="font-mono font-bold text-sky-600" id="mockExamTimer">${formatTime(mockExamSession.seconds)}</div></div>${q.type==='listening'?`<div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/20 text-center"><button onclick="playAudio(${studyJsStringArg(q.audio)})" class="px-5 py-3 rounded-xl bg-sky-600 text-white font-bold">▶ Nghe hội thoại</button><p class="text-xs text-slate-500 mt-2">Phụ đề đang ẩn trong khi thi.</p></div>`:''}<div class="p-5 sm:p-7 rounded-2xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800"><p class="text-base sm:text-lg font-semibold whitespace-pre-line leading-relaxed">${studyEscape(q.question)}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o,j)=>`<button onclick="answerMockExam(${j})" class="p-4 text-left rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-jpdark-900 hover:border-rose-400">${String.fromCharCode(65+j)}. ${studyEscape(o)}</button>`).join('')}</div></div>`;lucide.createIcons();
+      const i=session.index;
+      const q=session.questions[i];
+      const choice=session.selected[i];
+      const graded=session.mode==='practice' && session.checked.has(i);
+      const count=session.selected.filter(Number.isInteger).length;
+      container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header">
+        <h1>${session.mode==='exam'?'Thi thử JLPT N5':'Luyện tập JLPT N5'}</h1>
+        <p>Đã chọn ${count} / ${session.questions.length} câu ${session.mode==='exam'?'· Còn <span id="mockExamTimer">'+formatTime(mockSecondsRemaining())+'</span>':''}</p>
+        </header><section class="n5-practice-question" id="mockQuestion" tabindex="-1">
+          <p>Câu ${i+1} / ${session.questions.length} · ${studyEscape(q.typeLabel)}</p>
+          <h2 class="n5-practice-prompt">${studyEscape(plainSearchText(q.question))}</h2>
+          ${q.audio?`<button type="button" onclick="playAudio(${studyJsStringArg(q.audio)})">Phát / Nghe lại</button>`:''}
+          <div class="n5-practice-options">${q.options.map((value,index)=>`<button type="button" onclick="answerMockExam(${index})"
+            aria-pressed="${choice===index}" ${graded?'disabled':''}>${studyEscape(plainSearchText(value))}</button>`).join('')}</div>
+          ${graded?mockAnswerFeedback(q,choice):''}
+          <div class="n5-learning-controls">
+            ${session.mode==='exam'?`
+              <button type="button" onclick="moveMockExam(${i-1})" ${i===0?'disabled':''}>Câu trước</button>
+              <button type="button" onclick="markMockExam()" aria-pressed="${session.marked.has(i)}">Đánh dấu xem lại</button>
+              <button type="button" data-primary onclick="moveMockExam(${i+1})" ${i+1===session.questions.length?'disabled':''}>Câu sau</button>`:
+              graded?`<button type="button" data-primary onclick="nextMockPractice()">${i+1===session.questions.length?'Tổng kết':'Câu tiếp theo'}</button>`:
+              `<button type="button" data-primary onclick="checkMockPractice()" ${Number.isInteger(choice)?'':'disabled'}>Kiểm tra</button>`}
+          </div></section>
+        ${session.mode==='exam'?`<details class="n5-learning-options" ontoggle="if(this.isConnected && mockExamSession)mockExamSession.showMap=this.open" ${session.showMap?'open':''}><summary>Danh sách câu</summary>
+          <nav class="n5-mock-grid" aria-label="Danh sách câu thi">${session.questions.map((_,index)=>`<button type="button" aria-current="${i===index}"
+            ${session.marked.has(index)?'data-marked':''} ${Number.isInteger(session.selected[index])?'data-answered':''}
+            aria-label="Câu ${index+1}${session.marked.has(index)?', đã đánh dấu':''}${Number.isInteger(session.selected[index])?', đã trả lời':''}"
+            onclick="moveMockExam(${index})">${index+1}</button>`).join('')}</nav></details>
+          <div class="n5-learning-controls"><button type="button" onclick="submitMockExam(true)">Nộp bài</button></div>`:''}</div>`;
     }
-    function ensureMockExamTimer(){if(mockExamTimerHandle||!mockExamSession||!mockExamSession.active)return;mockExamTimerHandle=setInterval(()=>{if(!mockExamSession||!mockExamSession.active||mockExamSession.finished)return;mockExamSession.seconds++;const el=document.getElementById('mockExamTimer');if(el)el.textContent=formatTime(mockExamSession.seconds);},1000);}
-    function startMockExam(){mockExamSession={active:true,finished:false,questions:buildMockExamQuestions(),index:0,answers:[],seconds:0};if(mockExamTimerHandle)clearInterval(mockExamTimerHandle);mockExamTimerHandle=null;ensureMockExamTimer();renderMockExamHub(document.getElementById('mainContainer'));}
-    function answerMockExam(index){if(!mockExamSession||mockExamSession.finished)return;const q=mockExamSession.questions[mockExamSession.index],correct=index===q.correct;mockExamSession.answers.push({question:q,chosen:index,correct});window.n5SmartStudy?.record(q.sourceId,'jlpt','quiz',correct?'correct':'incorrect');if(!correct)addStudyMistake({id:'mock_'+q.type+'_'+q.sourceId+'_'+Date.now(),type:q.type,question:q.question,chosenAnswer:q.options[index],correctAnswer:q.options[q.correct],explanation:q.explanation});mockExamSession.index++;if(mockExamSession.index>=mockExamSession.questions.length){mockExamSession.finished=true;mockExamSession.active=false;if(mockExamTimerHandle)clearInterval(mockExamTimerHandle);}renderMockExamHub(document.getElementById('mainContainer'));}
-    function renderMockExamResult(container){const total=mockExamSession.answers.length,correct=mockExamSession.answers.filter(x=>x.correct).length,byType=['vocab','grammar','reading','listening'].map(type=>{const rows=mockExamSession.answers.filter(x=>x.question.type===type);return {type,correct:rows.filter(x=>x.correct).length,total:rows.length,label:({vocab:'Từ vựng',grammar:'Ngữ pháp',reading:'Đọc hiểu',listening:'Nghe hiểu'})[type]};});container.innerHTML=`<div class="max-w-3xl mx-auto space-y-5"><div class="p-7 rounded-3xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 text-center"><p class="text-xs uppercase font-bold tracking-wider text-rose-600">Kết quả thi thử</p><div class="text-6xl font-black text-rose-500 my-3">${Math.round(correct/Math.max(1,total)*100)}%</div><p class="text-sm text-slate-500">Đúng ${correct}/${total} câu · Thời gian ${formatTime(mockExamSession.seconds)}</p></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${byType.map(x=>`<div class="p-4 rounded-xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800"><b class="text-xl">${x.correct}/${x.total}</b><p class="text-xs text-slate-500">${x.label}</p></div>`).join('')}</div><div class="space-y-3"><h2 class="font-bold">Đáp án và giải thích</h2>${mockExamSession.answers.map((x,i)=>`<div class="p-4 rounded-xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-400">Câu ${i+1} · ${studyEscape(x.question.typeLabel)}</p><p class="font-semibold mt-1 whitespace-pre-line">${studyEscape(x.question.question)}</p><p class="text-sm mt-2 ${x.correct?'text-emerald-600':'text-rose-600'}">Bạn chọn: ${studyEscape(x.question.options[x.chosen])}</p><p class="text-sm text-emerald-600">Đáp án: ${studyEscape(x.question.options[x.question.correct])}</p><p class="text-sm text-slate-500 mt-1">${studyEscape(x.question.explanation)}</p></div>`).join('')}</div><button onclick="mockExamSession=null;renderMockExamHub(document.getElementById('mainContainer'))" class="w-full p-3 rounded-xl bg-rose-600 text-white font-bold">Về trang thi thử</button></div>`;lucide.createIcons();}
+    function mockAnswerFeedback(question,selected) {
+      const correct=selected===question.correct;
+      return `<div class="n5-practice-result" data-correct="${correct}" role="status">
+        <h3>${correct?'Chính xác':Number.isInteger(selected)?'Cần ôn lại':'Chưa trả lời'}</h3>
+        <p>Đáp án · ${studyEscape(plainSearchText(question.options[question.correct]))}</p>
+        <p>${studyEscape(plainSearchText(question.explanation))}</p></div>`;
+    }
+    function mockSecondsRemaining() {
+      return Math.max(0,Math.ceil((mockExamSession.deadline-Date.now())/1000));
+    }
+    function ensureMockExamTimer() {
+      if (mockExamTimerHandle || mockExamSession.mode!=='exam') return;
+      mockExamTimerHandle=setInterval(()=>{
+        const remaining=mockSecondsRemaining();
+        const timer=document.getElementById('mockExamTimer');
+        if (timer) timer.textContent=formatTime(remaining);
+        if (!remaining) submitMockExam(false);
+      },1000);
+    }
+    function startMockExam(mode='exam',retry=false) {
+      const questions=retry ? mockExamSession.answers.filter(row=>!row.correct).map(row=>row.question) : buildMockExamQuestions();
+      if (!questions.length) return;
+      clearInterval(mockExamTimerHandle);
+      mockExamTimerHandle=null;
+      const started=Date.now();
+      mockExamSession={mode,active:true,index:0,questions,selected:[],checked:new Set(),marked:new Set(),
+        deadline:started+MOCK_EXAM_SECONDS*1000,started};
+      renderMockExamHub(document.getElementById('mainContainer'));
+      document.getElementById('mockQuestion')?.focus();
+    }
+    function moveMockExam(index) {
+      if (!mockExamSession?.questions[index] || mockExamSession.finished) return;
+      mockExamSession.index=index;
+      renderMockExamHub(document.getElementById('mainContainer'));
+      document.getElementById('mockQuestion')?.focus();
+    }
+    function markMockExam() {
+      const {index,marked}=mockExamSession;
+      if (marked.has(index)) marked.delete(index); else marked.add(index);
+      renderMockExamHub(document.getElementById('mainContainer'));
+      document.querySelector('#mockQuestion button[aria-pressed][onclick="markMockExam()"]')?.focus();
+    }
+    function answerMockExam(option) {
+      const session=mockExamSession;
+      if (!session || session.finished || session.checked.has(session.index) || !session.questions[session.index].options[option]) return;
+      session.selected[session.index]=option;
+      renderMockExamHub(document.getElementById('mainContainer'));
+      document.querySelector('#mockQuestion .n5-practice-options button[aria-pressed=true]')?.focus();
+    }
+    function checkMockPractice() {
+      const session=mockExamSession;
+      if (session?.mode!=='practice' || session.finished || !Number.isInteger(session.selected[session.index])) return;
+      session.checked.add(session.index);
+      renderMockExamHub(document.getElementById('mainContainer'));
+      document.querySelector('#mockQuestion button[onclick="nextMockPractice()"]')?.focus();
+    }
+    function nextMockPractice() {
+      if (!mockExamSession.checked.has(mockExamSession.index)) return;
+      if (mockExamSession.index+1===mockExamSession.questions.length) submitMockExam(false);
+      else moveMockExam(mockExamSession.index+1);
+    }
+    function submitMockExam(ask) {
+      const session=mockExamSession;
+      if (!session?.active || session.finished) return;
+      const unanswered=session.questions.length-session.selected.filter(Number.isInteger).length;
+      if (ask && unanswered && !confirm('Còn '+unanswered+' câu chưa trả lời. Nộp bài ngay?')) return;
+      session.finished=true;
+      clearInterval(mockExamTimerHandle);
+      mockExamTimerHandle=null;
+      session.answers=session.questions.map((question,index)=>{
+        const chosen=session.selected[index];
+        const correct=chosen===question.correct;
+        if (Number.isInteger(chosen)) {
+          window.n5SmartStudy?.record(question.sourceId,'jlpt','quiz',correct?'correct':'incorrect');
+          if (!correct) addStudyMistake({id:'mock_'+question.type+'_'+question.sourceId+'_'+Date.now(),
+            type:question.type,question:question.question,chosenAnswer:question.options[chosen],
+            correctAnswer:question.options[question.correct],explanation:question.explanation});
+        }
+        return {question,chosen,correct};
+      });
+      renderMockExamResult(document.getElementById('mainContainer'));
+    }
+    function renderMockExamResult(container) {
+      const {answers}=mockExamSession;
+      const correct=answers.filter(row=>row.correct).length;
+      const answered=answers.filter(row=>Number.isInteger(row.chosen)).length;
+      const categories=[...new Set(answers.map(row=>row.question.typeLabel))];
+      container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header"><h1>Tổng kết JLPT</h1>
+        <p>${correct} / ${answers.length} câu đúng · Đã trả lời ${answered} câu</p></header>
+        <section class="n5-learning-body"><h2>Kết quả theo kỹ năng</h2><ul>${categories.map(label=>{
+          const group=answers.filter(row=>row.question.typeLabel===label);
+          return `<li>${studyEscape(label)} · ${group.filter(row=>row.correct).length} / ${group.length}</li>`;
+        }).join('')}</ul><div class="n5-learning-controls">
+          ${correct<answers.length?'<button type="button" data-primary onclick="startMockExam(\'practice\',true)">Luyện lại câu sai và bỏ qua</button>':''}
+          <button type="button" onclick="mockExamSession=null;renderMockExamHub(document.getElementById('mainContainer'))">Đề khác</button>
+          <button type="button" onclick="navigateTo('mistakes')">Sổ tay câu sai</button></div></section>
+        <section class="n5-learning-body"><h2>Đáp án và giải thích</h2>${answers.map(({question,chosen},index)=>`
+          <details class="n5-learning-options"><summary>Câu ${index+1} · ${studyEscape(question.typeLabel)} · ${question.correct===chosen?'Đúng':Number.isInteger(chosen)?'Sai':'Chưa trả lời'}</summary>
+            <p class="n5-practice-prompt">${studyEscape(plainSearchText(question.question))}</p>${mockAnswerFeedback(question,chosen)}
+          </details>`).join('')}</section></div>`;
+    }
 
     function studyMistakeEntry(entry) {
       const date = entry.date || new Date().toISOString();
