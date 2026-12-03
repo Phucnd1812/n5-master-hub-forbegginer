@@ -4419,7 +4419,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           const target=VERB_CONJUGATION_TARGETS.find(([id])=>id===stored?.targetKey);
           if (!item || !target) return null;
           const forms=makeVerbForms(item);
-          const expected=forms?.[target[0]];
+          const expected=verbPracticeAnswer(forms,target[0]);
           if (!expected) return null;
           return {item,forms,expected,targetKey:target[0],targetLabel:target[1],
             choices:Array.isArray(stored.choices)?stored.choices.filter(v=>typeof v==='string').slice(0,4):null};
@@ -7367,6 +7367,10 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     let verbSetup=n5ReadSavedJson('n5_verb_setup_v1',{group:'ALL',target:'ALL',mode:'input',count:5},'object');
     let verbSession;
 
+    function verbPracticeAnswer(forms,target) {
+      return target==='dictionary'?forms?.dict:forms?.[target];
+    }
+
     function startVerbPractice(form,retry=false) {
       let questions;
       if (retry) {
@@ -7380,7 +7384,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         const pool=conjugationPool().filter(({item})=>group==='ALL'||item.pos.includes(group));
         questions=shuffleStudy(pool).slice(0,verbSetup.count).map(word=>{
           const target=targets[Math.floor(Math.random()*targets.length)];
-          const expected=word.forms[target[0]];
+          const expected=verbPracticeAnswer(word.forms,target[0]);
           const distractors=Object.values(word.forms).filter(value=>typeof value==='string' && /^[ぁ-ゖァ-ヺー]+$/u.test(value));
           return {...word,targetKey:target[0],targetLabel:target[1],expected,
             choices:verbSetup.mode==='choice' ? buildOptionSet(expected,distractors) : null};

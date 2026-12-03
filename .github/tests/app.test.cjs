@@ -2245,8 +2245,10 @@ test('practice restores after reload, close and offline without regrading a form
   assert.deepEqual(await copies(restored),{mistakes:1,events:1});
   await go(restored,'conjugation');
   const verb=restored.locator('#mainContainer');
+  await verb.locator('[name=target]').selectOption('dictionary');
   await verb.getByRole('button',{name:'Bắt đầu luyện tập'}).click();
   const originalVerb=await restored.evaluate(()=>verbSession.questions[0].item.id);
+  assert(await restored.evaluate(()=>verbSession.questions.every(question=>question.expected===question.forms.dict)));
   await verb.getByRole('textbox',{name:'Đáp án'}).fill('sai');
   await verb.getByRole('button',{name:'Kiểm tra đáp án'}).click();
   await verb.getByText('Bạn đã trả lời sai',{exact:true}).waitFor();
