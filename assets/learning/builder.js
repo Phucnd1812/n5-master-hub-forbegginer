@@ -240,11 +240,12 @@ export function mountSentenceBuilder(container, context = {}, hooks = {}) {
   root.setAttribute('data-sentence-builder','');
   root.setAttribute('aria-label','Luyện đặt câu');
   const filterSpec = optionsByType(exercises);
-  root.innerHTML = `<div class="n5-builder-filters" aria-label="Lọc bài luyện đặt câu" role="group">
+  root.innerHTML = `<details class="n5-learning-options"><summary>Bộ lọc bài luyện</summary>
+    <div class="n5-builder-filters" aria-label="Lọc bài luyện đặt câu" role="group">
     ${filterSpec.map(([key,label,items]) =>
       '<label class="n5-builder-field">' + label + '<select data-builder-filter="' + key + '">' +
       asOptions(items,'Tất cả') + '</select></label>').join('')}
-    </div><p data-builder-count class="n5-lookup-meta" aria-live="polite"></p><div data-builder-card></div>
+    </div></details><p data-builder-count class="n5-lookup-meta" aria-live="polite"></p><div data-builder-card></div>
     <nav class="n5-builder-navigation" aria-label="Chuyển bài luyện đặt câu">${toolButton('prev','Bài trước')}${toolButton('next','Bài tiếp')}</nav>`;
   container.replaceChildren(root);
   const get = selector => root.querySelector(selector);

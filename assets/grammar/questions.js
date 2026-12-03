@@ -468,6 +468,20 @@ export const QUESTION_SETS = [
     [['Biết làm','はい、簡単な料理ならできます。','はい、かんたんなりょうりならできます。','Vâng, món đơn giản thì tôi nấu được.'],
      ['Chưa tự tin','まだ一人ではできません。','まだひとりではできません。','Tôi vẫn chưa tự nấu được.']]],
 
+  [['g13b_6'],'Nhờ đồng nghiệp qua một chút','tình huống',
+    ['山田さん、ちょっと来てくれませんか。','やまださん、ちょっときてくれませんか。','Anh/chị Yamada qua đây một chút được không?'],
+    'Vて＋くれませんか nhờ người nghe làm giúp. Người nhận dùng 行きます khi đi từ chỗ mình sang chỗ người gọi.',
+    [['Nhận lời','はい、すぐ行きます。','はい、すぐいきます。','Vâng, tôi qua ngay.'],
+     ['Xin đợi','すみません、少し待っていただけますか。','すみません、すこしまっていただけますか。','Xin lỗi, anh/chị chờ tôi một chút được không?']]],
+  [['g7a_1','g5b_6'],'Hỏi danh tính người hiện diện','mở',
+    ['誰がいますか。','だれがいますか。','Ai đang ở đó?'],
+    '誰が hỏi tên hoặc vai trò của người có mặt. 誰かいますか chỉ hỏi có ai đó hay không.',
+    [['Nêu người','田中さんがいます。','たなかさんがいます。','Có anh/chị Tanaka.']]],
+  [['g4a_1'],'Diễn đạt lịch sự khi hỏi tên đồ vật','mở',
+    ['これは何ですか。','これはなんですか。','Đây là gì ạ?'],
+    'Thay 何 bằng tên vật. Với người quen có thể hỏi これ、何？ và đọc なに.',
+    [['Nêu tên vật','これは定期券です。','これはていきけんです。','Đây là vé tháng.']]],
+
 ];
 
 export const QUESTIONS_BY_TOPIC = new Map();

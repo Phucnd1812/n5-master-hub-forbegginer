@@ -1,4 +1,4 @@
-import {fold,hiragana,IS_ROMAN,japaneseKey,oneEdit,romanAliases,romanize,romanKey} from './text.js';
+import {fold,hiragana,IS_ROMAN,japaneseKey,literalSpelling,oneEdit,romanAliases,romanize,romanKey} from './text.js';
 
 export const HAN = /\p{Script=Han}/u;
 const JAPANESE_RUN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}々〆〇ー0-9]+/gu;
@@ -27,11 +27,14 @@ export function nearGloss(meaning,query) {
 }
 export const bucket = character => (character.codePointAt(0) % 256).toString(16).padStart(2,'0');
 export const kanjiKey = character => 'h-' + bucket(character);
+const literalKey = word => 'x-'+bucket(word);
 export const readingKeys = kana => [...new Set(romanAliases(romanize(hiragana(kana))).map(value=>value.slice(0,2)).filter(Boolean))];
 
 export function wordKeys([,title,kana,,meaning,aliases]) {
   const keys = new Set(readingKeys(kana).map(key => 'r-' + key));
   for (const spelling of [title,...aliases]) {
+    const literal=literalSpelling(spelling);
+    if (literal) keys.add(literalKey(literal));
     const number=numberKey(japaneseKey(spelling));
     if (number) keys.add('d-'+number);
   }
@@ -48,6 +51,8 @@ export function queryKeys(text) {
   const latin = isLatin ? fold(normalized).replace(/[^a-z0-9]+/g,' ').trim() : '';
   const singleKanji = runs.length===1 && Array.from(runs[0]).length===1 && HAN.test(runs[0]) ? runs[0] : '';
   const keys = new Set();
+  const literal=literalSpelling(normalized);
+  if (literal) keys.add(literalKey(literal));
   if (roman) keys.add('r-' + roman.slice(0,2));
   for (const key of glossKeys(latin).slice(0,4)) keys.add(key);
   for (const run of runs) {
@@ -56,7 +61,7 @@ export function queryKeys(text) {
     for (const char of run) if (HAN.test(char)) keys.add(kanjiKey(char));
     if (KANA_RUN.test(run)) for (const key of readingKeys(run)) keys.add('r-' + key);
   }
-  return {keys,runs,roman,latin,singleKanji};
+  return {keys,runs,roman,latin,singleKanji,literal};
 }
 
 function stems(value,group) {
@@ -68,8 +73,9 @@ function stems(value,group) {
   return [Array.from(value).slice(0,-1).join('')];
 }
 
-export function wordMatch(row, {runs,roman,latin,singleKanji}) {
+export function wordMatch(row, {runs,roman,latin,singleKanji,literal}) {
   const [,title,kana,group,vi,aliases] = row;
+  if (literal && [title,...aliases].some(spelling=>literalSpelling(spelling)===literal)) return 'head';
   const forms = [title,...aliases,kana].map(japaneseKey);
   if (singleKanji) {
     const contains = forms.slice(0,-1).some(word=>word.includes(singleKanji));

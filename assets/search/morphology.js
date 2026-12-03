@@ -109,6 +109,8 @@ const FORM_LABELS = {
   negativeDe:'Không làm việc trước ～ないで', negativeTe:'Phủ định nối vế ～なくて',
   progressivePlainPast:'～ていた', progressiveNegative:'～ていない', progressiveNegativePast:'～ていなかった',
   progressivePoliteNegative:'～ていません', progressivePoliteNegativePast:'～ていませんでした',
+  progressiveShort:'Tiếp diễn rút gọn ～てる／～でる',
+  favorRequest:'Nhờ người nghe ～てくれない？',
   causativePassiveShort:'Thể sai khiến bị động rút gọn',
   potentialKoto:'Khả năng ～ことができる', potentialKotoPolite:'Khả năng ～ことができます',
   invite:'Lời mời ～ませんか', propose:'Đề nghị ～ましょうか', justPast:'Vừa mới ～たばかり',
@@ -144,6 +146,7 @@ const FORM_GRAMMAR = {
   progressivePast:'progressive', request:'request', negativeRequest:'negative-request',
   progressivePlainPast:'progressive', progressiveNegative:'progressive', progressiveNegativePast:'progressive',
   progressivePoliteNegative:'progressive', progressivePoliteNegativePast:'progressive',
+  progressiveShort:'progressive', favorRequest:'g13b_6',
   dutyNakute:'obligation', dutyNakutePolite:'obligation',
   negativeNakya:'g11b_5', dutyNakya:'g11b_6',
   negativeDe:'compare:negative-connect', negativeTe:'compare:negative-connect', causativePassiveShort:'causative-passive',
@@ -357,6 +360,8 @@ export function generateForms(lemma,{basic=false}={}) {
     ['progressivePoliteNegative','progressive','ません','ていません'],
   ]) replace(key,parent,1,end,'Chia いる sau thể て: bỏ る rồi thêm ' + end + '.',marker);
   replace('progressiveNegativePast','progressiveNegative',2,'なかった','Đổi ない thành なかった.','ていなかった');
+  replace('progressiveShort','progressive',2,'る','Lược い trong ている／でいる khi nói thân mật.');
+  attach('favorRequest','te','くれない','Thêm くれない sau thể て. Khi lên giọng ở cuối, thường là lời nhờ thân mật.');
   attach('progressivePoliteNegativePast','progressivePoliteNegative','でした','Thêm でした sau ません.','ていませんでした');
 
   if (forms.has('causative')) {
@@ -432,6 +437,7 @@ const MEANING_PREFIX = {
   permit:'được phép ', permitShort:'được phép ', permitPolite:'được phép ', permitQuestion:'có được phép ',
   progressive:'đang ', progressivePolite:'đang ', progressivePlainPast:'lúc đó đang ', progressivePast:'lúc đó đang ',
   progressiveNegative:'hiện không ', progressivePoliteNegative:'hiện không ', progressiveNegativePast:'lúc đó không ',
+  progressiveShort:'đang ',
   progressivePoliteNegativePast:'lúc đó không ', passive:'bị/được ', causative:'khiến/cho phép ', causativePassive:'bị bắt ',
   causativePassiveShort:'bị bắt ', ba:'nếu ', tara:'nếu ', volitional:'định ', mashou:'hãy ', imperative:'hãy ',
   causativeNegativeBa:'nếu không khiến/cho ', causativeDuty:'phải khiến/cho ', causativeDutyPolite:'phải khiến/cho ',

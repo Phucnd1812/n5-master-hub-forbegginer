@@ -64,7 +64,7 @@ test('grammar chapters and comparisons retain reading and link directly to pract
     GRAMMAR_GUIDES.map(guide => [guide.id,guide.examples]),
     COMPARISONS.map(row => ['compare:' + row[0],row[5].map(side => side[2])]),
   );
-  assert.equal(topics.length,189);
+  assert.equal(topics.length,191);
   const readings = new Map();
   let examples = 0;
   for (const [id,samples] of topics) {
@@ -83,5 +83,5 @@ test('grammar chapters and comparisons retain reading and link directly to pract
       examples++;
     }
   }
-  assert.equal(examples,383);
+  assert.equal(examples,387);
 });

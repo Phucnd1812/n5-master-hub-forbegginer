@@ -10,7 +10,7 @@ const engine = process.env.N5_TEST_BROWSER || 'chromium';
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2',
   '.webmanifest':'application/manifest+json','.json':'application/json','.bin':'application/octet-stream'};
 const release = root => readFileSync(join(root,'index.html'),'utf8').match(/name="n5-release" content="([^"]+)"/)[1];
-const previousRelease = '5.54.1';
+const previousRelease = '5.54.2';
 const savedMistake = 'Câu sai đã lưu trên v' + previousRelease;
 
 function checkKanjiAssets(baseline) {
@@ -76,7 +76,7 @@ async function checkUpgrade() {
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     assert.equal(await page.title(),'N5 Master Hub v' + previousRelease);
     const shard='assets/dictionary/v1/words/r-sh.json';
-    const previousShard=await page.evaluate(path=>fetch(path).then(response=>response.text()),shard);
+    const previousShard=await page.evaluate(path=>fetch(path+'?v=2').then(response=>response.text()),shard);
     assert(previousShard.includes('週末'));
     networkAvailable = false;
     const baselineOfflineMs = await measureOfflineLookup(page);
@@ -124,7 +124,7 @@ async function checkUpgrade() {
 
     networkAvailable = false;
     const candidateOfflineMs = await measureOfflineLookup(page);
-    const retainedShard=await page.evaluate(path=>fetch(path+'?v=2').then(response=>response.text()),shard);
+    const retainedShard=await page.evaluate(path=>fetch(path+'?v=3').then(response=>response.text()),shard);
     assert.equal(retainedShard,previousShard);
     assert.deepEqual(await snapshot(page),{...before,data:{...before.data,uiEffects:'balanced'}});
     assert.equal(await page.locator('html').getAttribute('data-n5-effect-mode'),'balanced');

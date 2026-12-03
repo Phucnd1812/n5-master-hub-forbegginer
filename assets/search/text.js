@@ -24,6 +24,7 @@ const KANA_ROMAJI = {
 Object.assign(KANA_ROMAJI, {
   'いぇ':'ye', 'うぃ':'wi', 'うぇ':'we', 'うぉ':'wo', 'しぇ':'she', 'じぇ':'je',
   'ちぇ':'che', 'てぃ':'ti', 'でぃ':'di', 'とぅ':'tu', 'どぅ':'du',
+  'てゅ':'tyu', 'でゅ':'dyu', 'すぃ':'si', 'ずぃ':'zi', 'ゔゅ':'vyu',
   'ぢゃ':'ja', 'ぢゅ':'ju', 'ぢょ':'jo',
   'つぁ':'tsa', 'つぃ':'tsi', 'つぇ':'tse', 'つぉ':'tso', 'ふぁ':'fa', 'ふぃ':'fi', 'ふぇ':'fe',
   'ふぉ':'fo', 'ふゅ':'fyu', 'ゔぁ':'va', 'ゔぃ':'vi', 'ゔぇ':'ve', 'ゔぉ':'vo'
@@ -40,6 +41,12 @@ export function hiragana(value) {
 
 export function japaneseKey(value) {
   return hiragana(value).replace(/[\s、。，．！？!?・「」『』（）()[\]［］～~\-]/g, '');
+}
+
+export function literalSpelling(value) {
+  const text=japaneseKey(value).toLowerCase();
+  return /^(?:[a-z][a-z0-9]{0,19}|[\p{Script=Greek}\p{S}&〒〆]{1,6})$/u.test(text) ||
+    HAS_JAPANESE.test(text) && /[a-z]/u.test(text) ? text : '';
 }
 
 export function wordPieces(value) {

@@ -6,6 +6,7 @@ import {escapeResult as esc, sentenceHeader, sentenceReading, readingDifferences
 import {readAnnotations,saveAnnotations} from '../ui/reading.js';
 import {loadingMarkup} from '../ui/loading.js';
 import {getMode} from '../translation/client.js';
+import {readReports,writeReports,buildReport,exportReports,mountQualityReport} from '../ui/quality-report.js';
 
 const TYPES = {vocab:'Từ vựng', kanji:'Kanji', grammar:'Ngữ pháp', lesson:'Giáo trình'};
 const MATCH_LABELS = {
@@ -17,13 +18,6 @@ const CHUNK = 14;
 const DIALOG_RESULTS = 6;
 const LOOKUP_DELAY = 240;
 const RESULT_CAP = 300;
-const DICTIONARY_REVIEW='n5_dictionary_review_v1';
-function reviewFlags() {
-  try {
-    const saved=JSON.parse(localStorage.getItem(DICTIONARY_REVIEW) || '[]');
-    return Array.isArray(saved) ? saved.filter(item=>item && typeof item.id==='string') : [];
-  } catch {return [];}
-}
 const GROUP_LABELS = {
   I:'Động từ nhóm I (godan)', II:'Động từ nhóm II (ichidan)', III:'Động từ nhóm III (bất quy tắc)',
   i:'Tính từ い', na:'Tính từ な',
@@ -961,7 +955,8 @@ export function createLookupUI(app) {
         catalog:lemma.catalog || entry?.catalog,dictionaryLevel:lemma.dictionaryLevel || entry?.dictionaryLevel,
         referenceMeanings:lemma.referenceMeanings || entry?.referenceMeanings} : entry;
       title.textContent = form?.jp || term?.title || part?.jp || 'Chi tiết tra cứu';
-      if (term) body.innerHTML = wordDetail(term,vocab,form,part?.alternatives || [],partIndex,lemma?.group,basicForms);
+      if (term) body.innerHTML = wordDetail(term,vocab,form,part?.alternatives || [],partIndex,lemma?.group,basicForms,
+        option ? null : part?.sense);
       else body.innerHTML = labelLine('',part?.role || part?.vi) || '<p>Chưa có mục từ chi tiết.</p>';
     }
     frame.ready = true;
@@ -1012,7 +1007,7 @@ export function createLookupUI(app) {
     </section>`;
   }
 
-  function wordDetail(term, vocab, form, alternatives, partIndex, group, basicForms) {
+  function wordDetail(term, vocab, form, alternatives, partIndex, group, basicForms, sense) {
     const chars = [...new Set([...term.title].filter(char => HAS_HAN.test(char)))];
     const related = vocab ? app.related(vocab.id, term.reading) : [];
     const guideExamples = guideById?.get(form?.grammar)?.examples || [];
@@ -1022,7 +1017,7 @@ export function createLookupUI(app) {
     const senses = term.description?.split(/[;；]/).map(value => value.trim()).filter(Boolean) || [];
     const readings = [...new Set([term.reading,...(term.readings || [])].filter(Boolean))];
     const source = term.sourceId ? term.source + ' · #' + term.sourceId : term.source || term.location || 'Kho học liệu N5 Master Hub';
-    const flags=reviewFlags();
+    const flags=readReports();
     const flagged=flags.some(item=>item.id===term.id);
     return `<div class="n5-lookup-word">
       ${form ? formSummary(form) : ''}
@@ -1035,6 +1030,9 @@ export function createLookupUI(app) {
         </div>
         ${term.description?`<p class="n5-result-meaning">${esc(senses[0] || term.description)}</p>`:'<p>Chưa có nghĩa tiếng Việt trong mục này.</p>'}
         ${!term.description ? englishReference(term) : ''}
+        ${sense ? `<section class="n5-basic-example" data-context-sense>
+          <p lang="ja">${esc(sense.phrase)}</p><p>${esc(sense.meaning)}</p>
+          <small class="n5-lookup-meta">${esc(sense.source)}</small></section>` : ''}
         ${labelLine('Kho',studyLabel(term))}
       </header>
       ${form ? formSteps(form) +
@@ -1061,7 +1059,9 @@ export function createLookupUI(app) {
           detailButton('translate-word',term.title,'Mở Dịch để hỏi Gemini') : ''}
         ${button('flag-word','',flagged?'Bỏ đánh dấu rà soát':'Đánh dấu để rà soát',
           `class="n5-lookup-chip" aria-pressed="${flagged}" data-review-term="${esc(JSON.stringify(
-            {id:term.id,jp:term.title,kana:term.reading,source,reason:term.description?'Kiểm tra nội dung':'Thiếu nghĩa Việt'}))}"`)}
+            {id:term.id,jp:term.title,kana:term.reading,source,query:frames.at(-1)?.input || term.title,
+             content:term.description || term.referenceMeanings?.join(' · '),reason:term.description?'Kiểm tra nội dung':'Thiếu nghĩa Việt'}))}"`)}
+        ${detailButton('report-word','','Báo lỗi chi tiết')}
         ${flags.length ? detailButton('export-flags','','Tải danh sách rà soát') : ''}
         ${term.description ? button('flashcard','', 'Thêm Flashcard cá nhân',`class="n5-lookup-chip" data-term="${esc(JSON.stringify(term))}"`) : ''}
         ${vocab ? button('bookmark',term.id,app.bookmarked(term.id)?'Bỏ đánh dấu từ':'Đánh dấu từ',
@@ -1069,6 +1069,7 @@ export function createLookupUI(app) {
         ${vocab ? detailButton('review',term.id,app.isDue(term.id) ? 'Đã có trong danh sách ôn' : 'Thêm vào danh sách ôn') : ''}
         ${vocab ? detailButton('course-vocab',term.id,'Mở trong giáo trình') : ''}
       </div>
+      <div data-word-quality></div>
       ${chars.length ? `<section><h3>Kanji cấu thành</h3><div class="n5-lookup-actions">${chars.map(char =>
         detailButton('kanji-char',char,char)).join('')}</div></section>` : ''}
       ${examples.length ? `<section><h3>Ví dụ sử dụng</h3>${examples.map(exampleBlock).join('')}</section>` : ''}
@@ -1291,11 +1292,11 @@ export function createLookupUI(app) {
         break;
       case 'flag-word': {
         const term=JSON.parse(control.dataset.reviewTerm);
-        const flags=reviewFlags();
+        const flags=readReports();
         const next=flags.some(item=>item.id===term.id) ? flags.filter(item=>item.id!==term.id) :
-          [...flags,{...term,at:new Date().toISOString()}];
+          [...flags,buildReport(term.reason==='Thiếu nghĩa Việt'?'Thiếu nghĩa':'Sai nghĩa',term)];
         try {
-          localStorage.setItem(DICTIONARY_REVIEW,JSON.stringify(next));
+          writeReports(next);
           const marked=next.some(item=>item.id===term.id);
           control.setAttribute('aria-pressed',String(marked));
           control.textContent=marked?'Bỏ đánh dấu rà soát':'Đánh dấu để rà soát';
@@ -1306,15 +1307,14 @@ export function createLookupUI(app) {
         } catch {app.message('Không lưu được đánh dấu trên thiết bị này.');}
         break;
       }
-      case 'export-flags': {
-        const url=URL.createObjectURL(new Blob([JSON.stringify(reviewFlags(),null,2)],{type:'application/json'}));
-        const link=document.createElement('a');
-        link.href=url;
-        link.download='n5-dictionary-review.json';
-        link.click();
-        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      case 'report-word': {
+        const word=control.closest('.n5-lookup-word');
+        const term=JSON.parse(word.querySelector('[data-review-term]').dataset.reviewTerm);
+        mountQualityReport(word.querySelector('[data-word-quality]'),{...term,targetId:term.id,
+          category:term.reason==='Thiếu nghĩa Việt'?'Thiếu nghĩa':'Sai nghĩa'},true);
         break;
       }
+      case 'export-flags': exportReports(); break;
       case 'command-module':
         closeDetail();
         app.goModule(value);
