@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="application-name" content="N5 Master Hub">
-  <meta name="n5-release" content="5.55">
+  <meta name="n5-release" content="5.56">
   <meta name="description" content="Học tiếng Nhật JLPT N5 với từ vựng, Kanji, ngữ pháp và Flashcard ngoại tuyến.">
   <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -15,14 +15,16 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch.png">
-  <title>N5 Master Hub v5.55</title>
+  <title>N5 Master Hub v5.56</title>
   <link rel="stylesheet" href="./assets/fonts/v1/fonts.css">
   <script src="./assets/vendor/lucide-1.77.0.min.js" defer></script>
-  <script src="./assets/study-engine.js?v=5.55" defer></script>
-  <script src="./assets/smart-study.js?v=5.55" defer></script>
-  <script src="./assets/ui/effects.js?v=5.55" defer></script>
-  <script src="./assets/ui/native.js?v=5.55" defer></script>
-  <script src="./pwa.js?v=5.55" defer></script>
+  <script src="./assets/study-engine.js?v=5.56" defer></script>
+  <script src="./assets/smart-study.js?v=5.56" defer></script>
+  <script src="./assets/ui/appearance.js?v=5.56" defer></script>
+  <script src="./assets/learning/practice-store.js?v=5.56" defer></script>
+  <script src="./assets/ui/effects.js?v=5.56" defer></script>
+  <script src="./assets/ui/native.js?v=5.56" defer></script>
+  <script src="./pwa.js?v=5.56" defer></script>
   <script type="module" src="./assets/ui/reading.js"></script>
   <style>
     :root {
@@ -1898,17 +1900,18 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 .n5-personal-dialog{width:min(100%,550px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:#fff;color:#142437;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 25px 80px #0005;}
 .dark .n5-personal-dialog{background:#142337;color:#e5eef7}.n5-personal-dialog label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.4 system-ui}.n5-personal-dialog input,.n5-personal-dialog select,.n5-personal-dialog textarea,.n5-p-actions select,.n5-p-actions input{width:100%;box-sizing:border-box;border:1px solid #94a3b877;background:#94a3b812;color:inherit;border-radius:12px;padding:10px;font:400 16px/1.4 system-ui;min-width:0}.n5-personal-dialog textarea{resize:vertical}.n5-p-button{padding:10px 13px;border-radius:12px;border:1px solid #94a3b855;background:#94a3b816;color:inherit;font-weight:700;font-size:13px;line-height:1.35;cursor:pointer;min-height:40px}.n5-p-button.primary{background:#0579b5;color:#fff;border-color:transparent}.n5-p-button.retry{background:#fef3c7;color:#92400e;border-color:#fbbf24}.n5-p-button:disabled{opacity:.4;cursor:default}.n5-p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.n5-p-actions select,.n5-p-actions input{flex:1 1 140px;width:auto}.n5-p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #94a3b855;overflow-wrap:anywhere}.n5-p-row>div:first-child{min-width:0;flex:1}.n5-p-study{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:290px;padding:24px;border:1px solid #7dd3fc;border-radius:24px;background:linear-gradient(145deg,#eefaff,#e6fcf4);color:#16344c;text-align:center;overflow-wrap:anywhere;animation:n5PEnter .2s ease-out}.n5-p-study strong{font-size:clamp(24px,6vw,38px);line-height:1.5}.n5-p-study.answer{background:linear-gradient(140deg,#123449,#075b55);color:#fff}.dark .n5-p-study:not(.answer){background:#193347;color:#eff9ff}.n5-p-add{font-size:12px;white-space:nowrap}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto}.n5-smart-row>.n5-p-actions{justify-content:end}.n5-smart-row>.n5-p-add{grid-column:1/-1;justify-self:end}.n5-smart-row>.n5-p-actions .n5-p-add{white-space:normal}@keyframes n5PEnter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.n5-p-study{animation:none}}@media(max-width:600px){.n5-personal-overlay{align-items:flex-end;padding:8px}.n5-personal-dialog{max-height:85dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.n5-smart-row>.n5-p-actions{grid-column:1/-1}.n5-p-row{align-items:flex-start}.n5-p-row .n5-p-actions{flex-direction:column}}
 </style>
-  <link rel="stylesheet" href="./assets/tailwind.css?v=5.55">
-  <link rel="stylesheet" href="./assets/search/lookup.css?v=5.55">
-  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=5.55">
-  <link rel="stylesheet" href="./assets/learning/builder.css?v=5.55">
-  <link rel="stylesheet" href="./assets/learning/checker.css?v=5.55">
-  <link rel="stylesheet" href="./assets/ui/premium.css?v=5.55">
-  <link rel="stylesheet" href="./assets/ui/native.css?v=5.55">
-  <link rel="stylesheet" href="./assets/ui/learning.css?v=5.55">
-  <link rel="stylesheet" href="./assets/translation/translation.css?v=5.55">
-  <link rel="stylesheet" href="./assets/search/result.css?v=5.55">
-  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=5.55">
+  <link rel="stylesheet" href="./assets/tailwind.css?v=5.56">
+  <link rel="stylesheet" href="./assets/search/lookup.css?v=5.56">
+  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=5.56">
+  <link rel="stylesheet" href="./assets/learning/builder.css?v=5.56">
+  <link rel="stylesheet" href="./assets/learning/checker.css?v=5.56">
+  <link rel="stylesheet" href="./assets/ui/premium.css?v=5.56">
+  <link rel="stylesheet" href="./assets/ui/native.css?v=5.56">
+  <link rel="stylesheet" href="./assets/ui/learning.css?v=5.56">
+  <link rel="stylesheet" href="./assets/translation/translation.css?v=5.56">
+  <link rel="stylesheet" href="./assets/search/result.css?v=5.56">
+  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=5.56">
+  <link rel="stylesheet" href="./assets/ui/identity.css?v=5.56">
 </head>
 <body class="h-full bg-slate-50 dark:bg-jpdark-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
   <div id="app" class="flex h-screen overflow-hidden">
@@ -2719,7 +2722,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function n5LoadLookup() {
-      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=5.55'),n5EnsurePack()]).then(([{createLookupUI}]) => {
+      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=5.56'),n5EnsurePack()]).then(([{createLookupUI}]) => {
         n5LookupUI = createLookupUI({
           sources: () => ({vocab:N5_ALL_VOCAB,kanji:N5_ALL_KANJI,grammar:GRAMMAR_DATA,imported:n5PackRows}),
           dictionaryRevision: () => n5PackRevision,
@@ -2889,7 +2892,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       panel.showModal();
       document.getElementById('handwritingSearchToggle').setAttribute('aria-expanded','true');
       handwritingControls();
-      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=5.55').then(({createHandwritingCanvas}) => {
+      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=5.56').then(({createHandwritingCanvas}) => {
         handwritingCanvas = createHandwritingCanvas(document.getElementById('handwritingSearchCanvas'), {
           getStrokes:() => handwritingStrokes,
           start(stroke) {
@@ -3558,7 +3561,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       playAudioInLanguage(text, 'ja-JP');
     }
 
-    function playAudioInLanguage(text, language) {
+    function playAudioInLanguage(text, language, onPlayback) {
       if (!('speechSynthesis' in window)) {
         showToast('Trình duyệt không hỗ trợ phát âm TTS');
         return;
@@ -3573,7 +3576,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const voices = window.speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(languagePrefix));
       const localVoice = navigator.onLine === false && voices.find(v => v.localService);
       if (localVoice || voices[0]) utterance.voice = localVoice || voices[0];
+      if (onPlayback) {
+        utterance.onstart=utterance.onresume=()=>onPlayback(true);
+        utterance.onend=utterance.onpause=()=>onPlayback(false);
+      }
       utterance.onerror = event => {
+        onPlayback?.(false);
         if (navigator.onLine === false && event.error !== 'canceled' && event.error !== 'interrupted') {
           showToast('Để nghe ngoại tuyến, hãy tải giọng đọc phù hợp trong cài đặt thiết bị.');
         }
@@ -3598,6 +3606,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
        4. NAVIGATION & VIEW RENDERER
        ========================================================================== */
     function navigateTo(view, preserveFlashcardMode = false, resumeReadingId) {
+      window.n5Practice?.setRoute(view);
       if (state.currentView !== view) saveLearningPosition();
       cancelScheduledGlobalSearchRender();
       clearTimeout(n5LookupRecentTimer);
@@ -4365,7 +4374,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function startFormPractice(form, retry=false) {
       const prior=formSession;
       if (retry) {
-        if (!prior) return;
+        if (!practiceCurrent('formPractice',prior)) return;
       } else {
         const fields=new FormData(form);
         formConfig={lesson:String(fields.get('lesson')),count:Number(fields.get('count')),mode:String(fields.get('mode'))};
@@ -4375,9 +4384,129 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const items=retry ? prior.results.filter(result=>!result.correct).map(result=>result.row) :
         shuffleStudy(lesson.rows).slice(0, Math.max(1,formConfig.count || 5));
       if (!items.length) return;
-      formSession={lesson,items,mode:retry?prior.mode:formConfig.mode,index:0,results:[],choice:null,finished:false};
+      formSession={...window.n5Practice.start(),lesson,items,mode:retry?prior.mode:formConfig.mode,index:0,results:[],choice:null,finished:false};
+      savePractice('formPractice',formSession);
       renderFormPracticeHub(document.getElementById('mainContainer'));
       document.getElementById('formPracticeExercise')?.focus();
+    }
+
+    // Save only this device's active practice flows. Progress and cloud snapshots retain their own store.
+    function storedPractice(view) {
+      const data=window.n5Practice.read(view);
+      if (!data) return null;
+      const {index,finished,items,grades}=data;
+      const rowList=Array.isArray(items)&&items.length>0&&items.length<=30;
+      if (!rowList || !Number.isInteger(index) || index<0 || index>=items.length ||
+          typeof finished!=='boolean') return null;
+      const pending=Array.isArray(data.pending)&&data.pending.length<=30 ? data.pending.filter(event=>
+        event && typeof event.key==='string' && event.key.startsWith(data.id+':') && typeof event.id==='string' &&
+        ['form','jlpt'].includes(event.type) && ['write','choice','quiz'].includes(event.drill) &&
+        typeof event.correct==='boolean' && Number.isFinite(event.at)) : [];
+      const common={id:data.id,revision:data.revision,started:data.started,index,finished,pending};
+      const answers=Array.isArray(grades)&&grades.length<=items.length&&grades.every(value=>typeof value==='boolean');
+      if (view==='formPractice') {
+        const lesson=FORM_LESSONS.find(lesson=>lesson.id===data.lesson);
+        const rows=items.map(i=>lesson?.rows[i]);
+        if (!answers || !lesson || !rows.every(Boolean)) return null;
+        return {...common,lesson,items:rows,mode:data.mode==='choice'?'choice':'input',
+          results:grades.map((correct,i)=>({row:rows[i],correct})),choice:Array.isArray(data.choice)?data.choice.filter(v=>typeof v==='string').slice(0,4):null};
+      }
+      if (view==='conjugation') {
+        if (!answers) return null;
+        const questions=items.map(stored=>{
+          const item=VOCAB_DATA.find(row=>row.id===stored?.id);
+          const target=VERB_CONJUGATION_TARGETS.find(([id])=>id===stored?.targetKey);
+          if (!item || !target) return null;
+          const forms=makeVerbForms(item);
+          const expected=forms?.[target[0]];
+          if (!expected) return null;
+          return {item,forms,expected,targetKey:target[0],targetLabel:target[1],
+            choices:Array.isArray(stored.choices)?stored.choices.filter(v=>typeof v==='string').slice(0,4):null};
+        });
+        if (!questions.every(Boolean)) return null;
+        return {...common,questions,results:grades.map((correct,i)=>({question:questions[i],correct}))};
+      }
+      if (!['exam','practice'].includes(data.mode) || !Number.isFinite(data.deadline) ||
+          !items.every(q=>q && ['vocab','grammar','listening','reading'].includes(q.type) &&
+            ['sourceId','question','typeLabel','explanation'].every(k=>typeof q[k]==='string') &&
+            Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&q.options.every(v=>typeof v==='string')&&
+            Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length)) return null;
+      const indexes=value=>new Set(Array.isArray(value)?value.filter(i=>Number.isInteger(i)&&i>=0&&i<items.length):[]);
+      const selected=items.map((q,i)=>Number.isInteger(data.selected?.[i])&&q.options[data.selected[i]]?data.selected[i]:null);
+      return {...common,questions:items,selected,active:true,mode:data.mode,deadline:data.deadline,showMap:data.showMap===true,
+        checked:indexes(data.checked),marked:indexes(data.marked),
+        answers:finished?items.map((question,i)=>({question,chosen:selected[i],correct:selected[i]===question.correct})):undefined};
+    }
+
+    function savePractice(view, session) {
+      if (!session) return;
+      const {id,started,finished,index,pending}=session;
+      let content;
+      if (view==='formPractice') content={lesson:session.lesson.id,mode:session.mode,
+        items:session.items.map(row=>session.lesson.rows.indexOf(row)),grades:session.results.map(row=>row.correct),choice:session.choice};
+      else if (view==='conjugation') content={items:session.questions.map(question=>({id:question.item.id,
+        targetKey:question.targetKey,choices:question.choices})),grades:session.results.map(row=>row.correct)};
+      else content={items:session.questions,mode:session.mode,deadline:session.deadline,selected:session.selected,
+        checked:[...session.checked],marked:[...session.marked],showMap:session.showMap};
+      const revision=session.revision+1;
+      if (window.n5Practice.write(view,{id,started,finished,index,revision,pending,...content})) session.revision=revision;
+      else showToast('Thiết bị không lưu được phiên luyện. Có thể tiếp tục trong tab hiện tại.');
+    }
+
+    function practiceCurrent(view, session) {
+      if (!session) return false;
+      const saved=window.n5Practice.read(view);
+      if (!session.revision || saved?.id===session.id && saved.revision===session.revision) return true;
+      showToast('Phiên luyện vừa thay đổi ở tab khác. Đã mở phiên mới nhất.');
+      if (view==='formPractice') formSession=storedPractice(view);
+      if (view==='conjugation') verbSession=storedPractice(view);
+      if (view==='mockExam') mockExamSession=storedPractice(view);
+      if (state.currentView===view) renderCurrentView(true);
+      return false;
+    }
+
+    function practiceGrade(session,index,id,type,drill,correct,form,mistake) {
+      const at=Date.now(), key=session.id+':'+index;
+      session.pending.push({key,id,type,drill,correct,form,at,mistake:mistake?{...mistake,key,date:new Date(at).toISOString()}:null});
+    }
+
+    async function flushPracticeGrades(view,session) {
+      if (!session?.pending.length) return;
+      try {
+        for (const event of session.pending) {
+          if (event.mistake) {
+            await window.n5SmartStudy.withLock(()=>{
+              const mistakes=n5ReadSavedJson('n5_hub_mistakes',[],'array');
+              if (mistakes.some(row=>row?.key===event.key)) return;
+              const current=n5CoreStored()===n5CoreBaseline;
+              const next=[studyMistakeEntry(event.mistake),...mistakes].slice(0,300);
+              localStorage.setItem('n5_hub_mistakes',JSON.stringify(next));
+              state.mistakes=next;
+              if (current) n5CoreBaseline=n5CoreStored();
+            });
+          }
+          if (!await window.n5SmartStudy.record(event.id,event.type,event.drill,event.correct?'correct':'incorrect',
+            event.form,event.key,event.at)) return;
+        }
+        const current=window.n5Practice.read(view);
+        session.pending=[];
+        if (!session.revision || current?.id===session.id && current.revision===session.revision) savePractice(view,session);
+      } catch { /* Replay pending grades after reload if storage is available again. */ }
+    }
+
+    function clearPractice(view,session) {
+      window.n5Practice.clear(view,session?.id);
+    }
+
+    function restorePracticeSessions() {
+      formSession=storedPractice('formPractice');
+      verbSession=storedPractice('conjugation');
+      mockExamSession=storedPractice('mockExam');
+      for (const [view,session] of [['formPractice',formSession],['conjugation',verbSession],['mockExam',mockExamSession]]) {
+        if (session?.pending.length) void window.n5Practice.lock(()=>{
+          if (practiceCurrent(view,session)) return flushPracticeGrades(view,session);
+        });
+      }
     }
 
     function renderFormPracticeHub(container) {
@@ -4400,7 +4529,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           <h2>${studyEscape(lesson.name)}</h2><p>${studyEscape(lesson.desc)}</p>
           <p><strong>Cách dùng</strong> ${studyEscape(lesson.usage)}</p>
           <p><strong>Khi dùng</strong> ${studyEscape(lesson.when)}</p>
-          ${lesson.id==='teForm'?'<p class="n5-practice-word" lang="ja">飲みます → 飲む → <mark>飲んで</mark></p><p>Nhóm I có đuôi む, ぶ, ぬ ở thể từ điển đổi sang んで. Từ thể ます, nhận diện み, び, に trước ます.</p>':''}
+          ${lesson.id==='teForm'?'<p class="n5-practice-word n5-form-diagram" lang="ja"><span>飲み<mark>ます</mark></span> → <span>飲<mark>む</mark></span> → <span>飲<mark>んで</mark></span></p><p>Nhóm I có đuôi む, ぶ, ぬ ở thể từ điển đổi sang んで. Từ thể ます, nhận diện み, び, に trước ます.</p>':''}
           <h3>Quy tắc theo nhóm và đuôi</h3>${lesson.id==='verb'?renderVerbPolitePlainGuide():n5FormRuleTables(lesson,renderTable)}
           ${lesson.tip?`<p><strong>Mẹo nhớ</strong> ${studyEscape(lesson.tip)}</p>`:''}
           <h3>Ví dụ</h3>${lesson.examples.map(([jp,vi])=>`<div class="n5-basic-example">
@@ -4417,15 +4546,18 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <li lang="ja">${studyEscape(row[0])} → ${studyEscape(row[1])}</li>`).join('')}</ul>
             <button type="button" data-primary onclick="startFormPractice(null,true)">Luyện lại câu sai</button>`:''}
           <div class="n5-learning-controls"><button type="button" onclick="setFormPanel('knowledge')">Xem quy tắc</button>
-            <button type="button" onclick="formSession=null;setFormPanel('practice')">Phiên mới</button></div></section>`;
+            <button type="button" onclick="if(practiceCurrent('formPractice',formSession)){clearPractice('formPractice',formSession);formSession=null;setFormPanel('practice');}">Phiên mới</button></div></section>`;
       } else if (active) {
         const row=session.items[session.index];
         const result=session.results.at(-1);
         const answered=session.results.length>session.index;
         const prompt=n5MasuPracticePrompt(lesson,row);
         const possible=lesson.rows.map(choice=>choice[1]).filter(value=>!formAnswerMatches(value,row[1]));
-        const options=session.mode==='choice' && new Set(possible).size>=2 ?
-          (session.choice ||= buildOptionSet(row[1],possible)) : null;
+        if (session.mode==='choice' && !session.choice && new Set(possible).size>=2) {
+          session.choice=buildOptionSet(row[1],possible);
+          savePractice('formPractice',session);
+        }
+        const options=session.choice;
         body=`<section class="n5-practice-question" id="formPracticeExercise" tabindex="-1">
           <p>Câu ${session.index+1} / ${session.items.length} · ${studyEscape(lesson.name)}</p>
           <h2>${studyEscape(N5_MASU_BASED_LESSONS.has(lesson.id)?'Hãy chia sang '+lesson.answerLabel:lesson.practiceText)}</h2>
@@ -4456,27 +4588,34 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function checkFormPractice(choice) {
-      const session=formSession;
-      if (!session || session.finished || session.results.length>session.index) return;
-      const row=session.items[session.index];
-      const entered=Number.isInteger(choice) ? session.choice?.[choice] : document.getElementById('formPracticeAnswer')?.value.trim();
+      const entered=Number.isInteger(choice) ? formSession?.choice?.[choice] : document.getElementById('formPracticeAnswer')?.value.trim();
+      const requested=formSession;
       if (!entered) return;
+      return window.n5Practice.lock(async()=>{
+      const session=formSession;
+      if (session!==requested || !practiceCurrent('formPractice',session) || session.finished || session.results.length>session.index) return;
+      const row=session.items[session.index];
       const correct=formAnswerMatches(entered,row[1]);
       session.results.push({row,correct});
       const originalIndex=session.lesson.rows.indexOf(row);
-      window.n5SmartStudy?.record('form_'+session.lesson.id+'_'+originalIndex,'form',session.choice?'choice':'write',
-        correct?'correct':'incorrect',session.lesson.id);
-      if (!correct) addStudyMistake({id:'form_'+session.lesson.id+'_'+originalIndex,type:'conjugation',question:n5MasuPracticePrompt(session.lesson,row),
-        chosenAnswer:entered,correctAnswer:row[1],explanation:row[2] || session.lesson.usage});
+      const id='form_'+session.lesson.id+'_'+originalIndex;
+      practiceGrade(session,session.index,id,'form',session.choice?'choice':'write',correct,session.lesson.id,
+        !correct?{id,type:'conjugation',question:n5MasuPracticePrompt(session.lesson,row),
+          chosenAnswer:entered,correctAnswer:row[1],explanation:row[2] || session.lesson.usage}:null);
+      savePractice('formPractice',session);
+      await flushPracticeGrades('formPractice',session);
+      if (state.currentView!=='formPractice' || session!==formSession) return;
       const container=document.getElementById('mainContainer');
       renderFormPracticeHub(container);
       container.querySelector('[data-primary]')?.focus();
+      });
     }
 
     function nextFormPractice() {
-      if (!formSession || formSession.finished || formSession.results.length<=formSession.index) return;
+      if (!practiceCurrent('formPractice',formSession) || formSession.finished || formSession.results.length<=formSession.index) return;
       if (formSession.index+1===formSession.items.length) formSession.finished=true;
       else {formSession.index++;formSession.choice=null;}
+      savePractice('formPractice',formSession);
       const container=document.getElementById('mainContainer');
       renderFormPracticeHub(container);
       document.getElementById('formPracticeExercise')?.focus();
@@ -4827,7 +4966,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           </header>
 
           <section class="dashboard-hero n5-bento-primary" aria-labelledby="n5DashboardLookup">
-            <div class="n5-bento-hero-icon">${icon('search')}</div>
+            <p class="n5-japanese-title" lang="ja">日本語の旅</p>
             <h2 id="n5DashboardLookup">Tra cứu tiếng Nhật</h2>
             <p>Tìm từ, Kanji, ngữ pháp hoặc dịch cả câu.</p>
             <button type="button" class="n5-bento-search" onclick="focusN5Search()">
@@ -4840,7 +4979,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             </div>
           </section>
 
-          <section class="n5-bento-card n5-bento-continue" aria-labelledby="n5DashboardContinue">
+          <section class="n5-bento-card n5-bento-continue" data-n5-widget="continue" aria-labelledby="n5DashboardContinue">
             <h2 id="n5DashboardContinue">${icon('book-open-check')} Tiếp tục học</h2>
             ${previous ? `<div class="n5-resume-card">
                 <p class="n5-bento-meta">${studyEscape(previous.label)}${lastLesson?' · '+studyEscape(lastLesson):''}</p>
@@ -4851,7 +4990,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             ${window.n5SmartStudy?.homeHtml() || ''}
           </section>
 
-          <section class="n5-bento-card n5-bento-review" aria-labelledby="n5DashboardReview">
+          <section class="n5-bento-card n5-bento-review" data-n5-widget="review" aria-labelledby="n5DashboardReview">
             <h2 id="n5DashboardReview">${icon('layers')} Ôn tập</h2>
             <button class="dashboard-stat-card n5-due-summary" type="button" data-n5-tilt onclick="navigateTo('srs')">
               <strong>${due}</strong><span>Mục đến hạn</span>${icon('arrow-up-right')}
@@ -4863,7 +5002,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             </div>
           </section>
 
-          <section class="n5-bento-card n5-bento-recent" aria-labelledby="n5DashboardRecent">
+          <section class="n5-bento-card n5-bento-recent" data-n5-widget="recent" aria-labelledby="n5DashboardRecent">
             <h2 id="n5DashboardRecent">${icon('history')} Tra cứu gần đây</h2>
             ${recent.length ? recent.map(query=>`<button class="n5-recent-line" type="button"
               onclick="n5SmartSearch(${studyEscape(studyJsStringArg(query))})">${studyEscape(query)} ${icon('arrow-up-right')}</button>`).join('') :
@@ -4871,7 +5010,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <div data-n5-recent-translations hidden><h3>Bản dịch gần đây</h3></div>
           </section>
 
-          <section class="n5-bento-card n5-bento-tools" aria-labelledby="n5DashboardTools">
+          <section class="n5-bento-card n5-bento-tools" data-n5-widget="tools" aria-labelledby="n5DashboardTools">
             <h2 id="n5DashboardTools">${icon('layout-grid')} Công cụ nhanh</h2>
             <div class="n5-tool-list">
               ${toolList.map(([id,symbol,label])=>`<div class="n5-tool-row">
@@ -4881,7 +5020,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             </div>
           </section>
 
-          <section class="n5-bento-card n5-bento-progress">
+          <section class="n5-bento-card n5-bento-progress" data-n5-widget="progress">
             <div><h2 id="n5DashboardProgressTitle">${icon('chart-no-axes-combined')} Tiến độ giáo trình</h2>
               <p class="n5-bento-meta">${completed} / ${total} mục đã làm chủ</p></div>
             <div class="n5-bento-progress-track">
@@ -4894,6 +5033,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             ${go('analytics','Thống kê','arrow-up-right')}
           </section>
         </div>`;
+      window.n5Appearance.layout(container.querySelector('#dashboardPage'));
       window.n5Workspace?.renderPins();
       window.n5Workspace?.renderRecentTranslations(container.querySelector('[data-n5-recent-translations]'));
     }
@@ -6561,8 +6701,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       <label class="block p-4 rounded-2xl border border-dashed border-sky-400 text-center cursor-pointer">Chọn file JSON để khôi phục<input type="file" accept="application/json,.json" onchange="importHubData(event)" class="block mt-3 w-full text-sm"></label>
       <p class="text-xs text-amber-700 dark:text-amber-300">Khôi phục sẽ thay thế tiến độ hiện có. Hệ thống yêu cầu xác nhận và kiểm tra file trước khi ghi dữ liệu.</p>
       <p class="text-xs text-slate-500">Mẹo: file sao lưu chứa thông tin cá nhân và lịch học.</p>
-      <div id="n5-pwa-panel"></div><section class="n5-reading-settings" data-n5-reading-settings></section><section data-n5-quality-report></section>${n5CloudPanel()}${n5PackRender()}</div>`;
+      <div id="n5-pwa-panel"></div><section data-n5-appearance-studio></section><section class="n5-reading-settings" data-n5-reading-settings></section><section data-n5-quality-report></section>${n5CloudPanel()}${n5PackRender()}</div>`;
       window.n5Pwa?.mount();
+      const studio=container.querySelector('[data-n5-appearance-studio]');
+      import('./assets/ui/appearance-studio.js').then(({mountAppearanceStudio})=>{
+        if(studio.isConnected)mountAppearanceStudio(studio);
+      }).catch(()=>{if(studio.isConnected)studio.textContent='Chưa mở được phần cá nhân hóa.';});
       import('./assets/ui/quality-report.js').then(({mountQualityReport})=>{
         const slot=container.querySelector('[data-n5-quality-report]');
         if (slot) mountQualityReport(slot);
@@ -6626,25 +6770,26 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5ApplyEffects(mode) {
       if (!window.n5Effects || window.n5Effects.setMode(mode) === false) throw Error('Chưa lưu được chế độ hiệu ứng.');
     }
-    function n5BackupPayload(){
+    function n5BackupPayload(includePersonalization = false){
       const smartStudy = window.n5SmartStudy?.snapshot();
       const uiEffects = n5SavedEffects();
-      return {version:'N5Hub-5.55',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
+      return {version:'N5Hub-5.56',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
         completedItems:[...state.completedItems],ttsRate:state.ttsRate,reviewData:state.reviewData,
         mistakes:state.mistakes,studyLog:state.studyLog,lastPosition:state.lastPosition,
         ...(uiEffects === undefined ? {} : {uiEffects}),
+        ...(includePersonalization ? {personalization:{appearance:window.n5Appearance.snapshot(),reading:window.n5Reading.snapshot()}} : {}),
         ...(smartStudy === undefined ? {} : {smartStudy})};
     }
     function exportHubData(){
       let data;
-      try { data = n5BackupPayload(); }
+      try { data = n5BackupPayload(true); }
       catch (error) { showToast('Không thể sao lưu: ' + error.message); return; }
       const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;
       a.download='N5_Master_Hub_backup_'+n5LocalDateKey(new Date())+'.json';a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('Đã tạo file sao lưu');
     }
-    function n5ValidateBackup(d){
+    function n5ValidateBackup(d, allowPersonalization = true){
       const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
       const ids=x=>Array.isArray(x)&&x.length<30000&&x.every(v=>typeof v==='string'&&v.length<160);
       if(!object(d)||!ids(d.bookmarks)||!ids(d.completedItems))throw Error('Danh sách từ đã lưu không hợp lệ.');
@@ -6656,15 +6801,22 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       if(d.ttsRate!==undefined&&!Number.isFinite(Number(d.ttsRate)))throw Error('Tốc độ nghe không hợp lệ.');
       if(d.uiEffects!==undefined&&!N5_EFFECTS_MODES.has(d.uiEffects))throw Error('Chế độ hiệu ứng không hợp lệ.');
       const smartStudy = d.smartStudy === undefined ? undefined : N5StudyEngine.validate(d.smartStudy);
+      let personalization;
+      if (allowPersonalization && d.personalization!==undefined) {
+        const {appearance,reading}=d.personalization || {};
+        if (!object(appearance) || appearance.schema!==1 || !object(reading)) throw Error('Cài đặt cá nhân hóa không hợp lệ.');
+        personalization={appearance:window.n5Appearance.normalize(appearance),reading};
+      }
       return {personalCards:d.personalCards===undefined?state.personalCards:n5PersonalValidate(d.personalCards),bookmarks:[...new Set(d.bookmarks)],completedItems:[...new Set(d.completedItems)],
         ...(d.uiEffects === undefined ? {} : {uiEffects:d.uiEffects}),
+        ...(personalization === undefined ? {} : {personalization}),
         ...(smartStudy === undefined ? {} : {smartStudy}),
         reviewData:d.reviewData||{},mistakes:(d.mistakes||[]).filter(object),
         studyLog:(d.studyLog||[]).filter(x=>object(x)&&typeof x.date==='string'),
         lastPosition:d.lastPosition||null,ttsRate:Math.max(.5,Math.min(2,Number(d.ttsRate)||1))};
     }
     function n5WriteBackup(backup, searchHistory) {
-      const {smartStudy, uiEffects, ...progress} = backup;
+      const {smartStudy, uiEffects, personalization, ...progress} = backup;
       Object.assign(state, progress);
       if (!saveState() || !n5PersonalCommit(backup.personalCards)) throw Error('Không lưu được tiến độ.');
       localStorage.setItem('n5_hub_last_position',JSON.stringify(state.lastPosition));
@@ -6672,10 +6824,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       // Older files and older cloud snapshots leave local Smart Study data intact.
       if (smartStudy !== undefined) window.n5SmartStudy.restore(smartStudy);
       if (uiEffects !== undefined) n5ApplyEffects(uiEffects);
+      if (personalization) {
+        window.n5Appearance.save(personalization.appearance);
+        window.n5Reading.save(personalization.reading);
+      }
     }
 
     function n5RestoreSnapshot(backup, searchHistory, keepRecovery = false) {
-      const old = n5BackupPayload();
+      const old = n5BackupPayload(backup.personalization!==undefined);
       const oldSmartRaw = localStorage.getItem('n5_smart_study_v1');
       if (keepRecovery && !n5CloudWrite(N5_CLOUD_RECOVERY, old)) {
         throw Error('Không đủ bộ nhớ để tạo bản khôi phục an toàn. Hãy xuất JSON trước.');
@@ -7204,8 +7360,10 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
     function startVerbPractice(form,retry=false) {
       let questions;
-      if (retry) questions=verbSession.results.filter(item=>!item.correct).map(item=>item.question);
-      else {
+      if (retry) {
+        if (!practiceCurrent('conjugation',verbSession)) return;
+        questions=verbSession.results.filter(item=>!item.correct).map(item=>item.question);
+      } else {
         const settings=new FormData(form);
         const group=VERB_GROUPS.includes(settings.get('group'))?settings.get('group'):'ALL';
         const targets=VERB_CONJUGATION_TARGETS.filter(([id])=>settings.get('target')==='ALL'||id===settings.get('target'));
@@ -7221,7 +7379,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         try {localStorage.setItem('n5_verb_setup_v1',JSON.stringify(verbSetup));} catch {}
       }
       if (!questions.length) {showToast('Không có động từ phù hợp với bộ lọc.');return;}
-      verbSession={questions,index:0,results:[],finished:false};
+      verbSession={...window.n5Practice.start(),questions,index:0,results:[],finished:false};
+      savePractice('conjugation',verbSession);
       renderConjugationHub(document.getElementById('mainContainer'));
       document.getElementById('verbPracticeCard')?.focus();
     }
@@ -7245,7 +7404,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           ${correct===session.results.length?'':`<ul>${session.results.filter(row=>!row.correct).map(({question})=>`
             <li lang="ja">${studyEscape(question.forms.dict)} → ${studyEscape(question.expected)} · ${studyEscape(question.targetLabel)}</li>`).join('')}</ul>
             <button type="button" data-primary onclick="startVerbPractice(null,true)">Luyện lại câu sai</button>`}
-          <div class="n5-learning-controls"><button type="button" onclick="verbSession=null;renderConjugationHub(document.getElementById('mainContainer'))">Phiên mới</button>
+          <div class="n5-learning-controls"><button type="button" onclick="if(practiceCurrent('conjugation',verbSession)){clearPractice('conjugation',verbSession);verbSession=null;renderConjugationHub(document.getElementById('mainContainer'));}">Phiên mới</button>
             <button type="button" onclick="setFormPanel('knowledge',true)">Xem quy tắc chia</button></div>
         </section>`;
       } else {
@@ -7270,24 +7429,31 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       return String(value||'').normalize('NFKC').toLowerCase().replace(/[\s　、。．.!！?？]/g,'').trim();
     }
     function checkVerbAnswer(choice) {
-      const session=verbSession;
-      if (!session || session.finished || session.results[session.index]) return;
-      const c=session.questions[session.index];
-      const answer=Number.isInteger(choice) ? c.choices?.[choice] : document.getElementById('verbAnswerInput')?.value.trim();
+      const requested=verbSession;
+      const answer=Number.isInteger(choice) ? requested?.questions[requested.index]?.choices?.[choice] : document.getElementById('verbAnswerInput')?.value.trim();
       if (!answer) return;
+      return window.n5Practice.lock(async()=>{
+      const session=verbSession;
+      if (session!==requested || !practiceCurrent('conjugation',session) || session.finished || session.results[session.index]) return;
+      const c=session.questions[session.index];
       const correct=formAnswerMatches(answer,c.expected)||formAnswerMatches(kanaToRomaji(answer),c.expected);
       session.results.push({question:c,correct});
-      window.n5SmartStudy?.record('verb_'+c.item.id+'_'+c.targetKey,'form',Number.isInteger(choice)?'choice':'write',
-        correct?'correct':'incorrect',c.targetKey);
-      if (!correct) addStudyMistake({id:'verb_'+c.item.id+'_'+c.targetKey,type:'conjugation',question:c.forms.masu+' → '+c.targetLabel,
-        chosenAnswer:answer,correctAnswer:c.expected,explanation:c.forms.explanation});
+      const id='verb_'+c.item.id+'_'+c.targetKey;
+      practiceGrade(session,session.index,id,'form',Number.isInteger(choice)?'choice':'write',correct,c.targetKey,
+        !correct?{id,type:'conjugation',question:c.forms.masu+' → '+c.targetLabel,chosenAnswer:answer,
+          correctAnswer:c.expected,explanation:c.forms.explanation}:null);
+      savePractice('conjugation',session);
+      await flushPracticeGrades('conjugation',session);
+      if (state.currentView!=='conjugation' || session!==verbSession) return;
       renderConjugationHub(document.getElementById('mainContainer'));
       document.querySelector('#verbPracticeCard [data-primary]')?.focus();
+      });
     }
     function nextVerbChallenge() {
-      if (!verbSession || verbSession.finished || !verbSession.results[verbSession.index]) return;
+      if (!practiceCurrent('conjugation',verbSession) || verbSession.finished || !verbSession.results[verbSession.index]) return;
       if (verbSession.index+1===verbSession.questions.length) verbSession.finished=true;
       else verbSession.index++;
+      savePractice('conjugation',verbSession);
       renderConjugationHub(document.getElementById('mainContainer'));
       document.getElementById('verbPracticeCard')?.focus();
     }
@@ -7343,8 +7509,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header">
         <h1>Nghe hiểu N5</h1><p>Bài ${listeningIndex+1} / ${LISTENING_PRACTICE_SET.length} · ${studyEscape(p.level)}</p>
         </header><article class="n5-learning-body"><h2>${studyEscape(p.title)}</h2>
-          <div class="n5-learning-controls" aria-label="Điều khiển nghe">
-            <button type="button" data-primary onclick="playAudio(${studyJsStringArg(p.audio)})">Phát / Nghe lại</button>
+          <div class="n5-learning-controls n5-audio-controls" aria-label="Điều khiển nghe">
+            <button type="button" data-primary onclick="playListeningAudio(this)">Phát / Nghe lại</button>
             ${typeof window.speechSynthesis?.pause==='function'?'<button type="button" onclick="speechSynthesis.pause()">Tạm dừng</button><button type="button" onclick="speechSynthesis.resume()">Nghe tiếp</button>':''}
             <label>Tốc độ <select onchange="changeListeningSpeed(this.value)">${[0.6,0.8,1,1.2].concat([state.ttsRate]).filter((rate,index,all)=>all.indexOf(rate)===index).sort((a,b)=>a-b)
               .map(rate=>`<option value="${rate}" ${state.ttsRate===rate?'selected':''}>${rate}×</option>`).join('')}</select></label>
@@ -7357,6 +7523,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         ${renderPassageQuestion(p,listeningAnswered,window.__listeningSelected,'answerListening','nextListeningPassage','Bài nghe tiếp theo')}
       </div>`;
       lucide.createIcons();
+    }
+    function playListeningAudio(control) {
+      const player=control.closest('.n5-audio-controls');
+      playAudioInLanguage(currentListeningPassage().audio,'ja-JP',playing=>{
+        if (player.isConnected) player.toggleAttribute('data-speaking',playing);
+      });
     }
     function changeListeningSpeed(value) {
       const slider=document.getElementById('ttsRateSlider');
@@ -7428,7 +7600,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
               graded?`<button type="button" data-primary onclick="nextMockPractice()">${i+1===session.questions.length?'Tổng kết':'Câu tiếp theo'}</button>`:
               `<button type="button" data-primary onclick="checkMockPractice()" ${Number.isInteger(choice)?'':'disabled'}>Kiểm tra</button>`}
           </div></section>
-        ${session.mode==='exam'?`<details class="n5-learning-options" ontoggle="if(this.isConnected && mockExamSession)mockExamSession.showMap=this.open" ${session.showMap?'open':''}><summary>Danh sách câu</summary>
+        ${session.mode==='exam'?`<details class="n5-learning-options" ontoggle="if(this.isConnected && mockExamSession && this.open!==!!mockExamSession.showMap && practiceCurrent('mockExam',mockExamSession)){mockExamSession.showMap=this.open;savePractice('mockExam',mockExamSession)}" ${session.showMap?'open':''}><summary>Danh sách câu</summary>
           <nav class="n5-mock-grid" aria-label="Danh sách câu thi">${session.questions.map((_,index)=>`<button type="button" aria-current="${i===index}"
             ${session.marked.has(index)?'data-marked':''} ${Number.isInteger(session.selected[index])?'data-answered':''}
             aria-label="Câu ${index+1}${session.marked.has(index)?', đã đánh dấu':''}${Number.isInteger(session.selected[index])?', đã trả lời':''}"
@@ -7455,39 +7627,46 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       },1000);
     }
     function startMockExam(mode='exam',retry=false) {
+      if (retry && !practiceCurrent('mockExam',mockExamSession)) return;
       const questions=retry ? mockExamSession.answers.filter(row=>!row.correct).map(row=>row.question) : buildMockExamQuestions();
       if (!questions.length) return;
       clearInterval(mockExamTimerHandle);
       mockExamTimerHandle=null;
-      const started=Date.now();
-      mockExamSession={mode,active:true,index:0,questions,selected:[],checked:new Set(),marked:new Set(),
-        deadline:started+MOCK_EXAM_SECONDS*1000,started};
+      const session=window.n5Practice.start();
+      mockExamSession={...session,mode,active:true,index:0,questions,selected:[],checked:new Set(),marked:new Set(),
+        finished:false,deadline:session.started+MOCK_EXAM_SECONDS*1000};
+      savePractice('mockExam',mockExamSession);
       renderMockExamHub(document.getElementById('mainContainer'));
       document.getElementById('mockQuestion')?.focus();
     }
     function moveMockExam(index) {
-      if (!mockExamSession?.questions[index] || mockExamSession.finished) return;
+      if (!practiceCurrent('mockExam',mockExamSession) || !mockExamSession.questions[index] || mockExamSession.finished) return;
       mockExamSession.index=index;
+      savePractice('mockExam',mockExamSession);
       renderMockExamHub(document.getElementById('mainContainer'));
       document.getElementById('mockQuestion')?.focus();
     }
     function markMockExam() {
+      if (!practiceCurrent('mockExam',mockExamSession)) return;
       const {index,marked}=mockExamSession;
       if (marked.has(index)) marked.delete(index); else marked.add(index);
+      savePractice('mockExam',mockExamSession);
       renderMockExamHub(document.getElementById('mainContainer'));
       document.querySelector('#mockQuestion button[aria-pressed][onclick="markMockExam()"]')?.focus();
     }
     function answerMockExam(option) {
       const session=mockExamSession;
-      if (!session || session.finished || session.checked.has(session.index) || !session.questions[session.index].options[option]) return;
+      if (!practiceCurrent('mockExam',session) || session.finished || session.checked.has(session.index) || !session.questions[session.index].options[option]) return;
       session.selected[session.index]=option;
+      savePractice('mockExam',session);
       renderMockExamHub(document.getElementById('mainContainer'));
       document.querySelector('#mockQuestion .n5-practice-options button[aria-pressed=true]')?.focus();
     }
     function checkMockPractice() {
       const session=mockExamSession;
-      if (session?.mode!=='practice' || session.finished || !Number.isInteger(session.selected[session.index])) return;
+      if (!practiceCurrent('mockExam',session) || session.mode!=='practice' || session.finished || !Number.isInteger(session.selected[session.index])) return;
       session.checked.add(session.index);
+      savePractice('mockExam',session);
       renderMockExamHub(document.getElementById('mainContainer'));
       document.querySelector('#mockQuestion button[onclick="nextMockPractice()"]')?.focus();
     }
@@ -7501,6 +7680,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       if (!session?.active || session.finished) return;
       const unanswered=session.questions.length-session.selected.filter(Number.isInteger).length;
       if (ask && unanswered && !confirm('Còn '+unanswered+' câu chưa trả lời. Nộp bài ngay?')) return;
+      return window.n5Practice.lock(async()=>{
+      if (session!==mockExamSession || !practiceCurrent('mockExam',session) || session.finished) return;
       session.finished=true;
       clearInterval(mockExamTimerHandle);
       mockExamTimerHandle=null;
@@ -7508,14 +7689,17 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         const chosen=session.selected[index];
         const correct=chosen===question.correct;
         if (Number.isInteger(chosen)) {
-          window.n5SmartStudy?.record(question.sourceId,'jlpt','quiz',correct?'correct':'incorrect');
-          if (!correct) addStudyMistake({id:'mock_'+question.type+'_'+question.sourceId+'_'+Date.now(),
-            type:question.type,question:question.question,chosenAnswer:question.options[chosen],
-            correctAnswer:question.options[question.correct],explanation:question.explanation});
+          const id='mock_'+question.type+'_'+question.sourceId+'_'+session.started;
+          practiceGrade(session,index,question.sourceId,'jlpt','quiz',correct,undefined,
+            !correct?{id,type:question.type,question:question.question,chosenAnswer:question.options[chosen],
+              correctAnswer:question.options[question.correct],explanation:question.explanation}:null);
         }
         return {question,chosen,correct};
       });
-      renderMockExamResult(document.getElementById('mainContainer'));
+      savePractice('mockExam',session);
+      await flushPracticeGrades('mockExam',session);
+      if (state.currentView==='mockExam' && session===mockExamSession) renderMockExamResult(document.getElementById('mainContainer'));
+      });
     }
     function renderMockExamResult(container) {
       const {answers}=mockExamSession;
@@ -7529,7 +7713,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           return `<li>${studyEscape(label)} · ${group.filter(row=>row.correct).length} / ${group.length}</li>`;
         }).join('')}</ul><div class="n5-learning-controls">
           ${correct<answers.length?'<button type="button" data-primary onclick="startMockExam(\'practice\',true)">Luyện lại câu sai và bỏ qua</button>':''}
-          <button type="button" onclick="mockExamSession=null;renderMockExamHub(document.getElementById('mainContainer'))">Đề khác</button>
+          <button type="button" onclick="if(practiceCurrent('mockExam',mockExamSession)){clearPractice('mockExam',mockExamSession);mockExamSession=null;renderMockExamHub(document.getElementById('mainContainer'));}">Đề khác</button>
           <button type="button" onclick="navigateTo('mistakes')">Sổ tay câu sai</button></div></section>
         <section class="n5-learning-body"><h2>Đáp án và giải thích</h2>${answers.map(({question,chosen},index)=>`
           <details class="n5-learning-options"><summary>Câu ${index+1} · ${studyEscape(question.typeLabel)} · ${question.correct===chosen?'Đúng':Number.isInteger(chosen)?'Sai':'Chưa trả lời'}</summary>
@@ -7905,39 +8089,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
       window.addEventListener('pagehide',saveLearningPosition);
       window.__n5SessionStart=Date.now(); window.__n5LastActive=Date.now(); ['pointerdown','keydown','touchstart','wheel'].forEach(type=>window.addEventListener(type,()=>{window.__n5LastActive=Date.now();},{passive:true})); setInterval(recordStudySession,60000);
-      // Theme Toggle Listener
-      const syncN5ThemeColor = () => {
-        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeColorMeta) themeColorMeta.setAttribute('content', document.documentElement.classList.contains('dark') ? '#071827' : '#e5f4fb');
-      };
-      const themeBtn = document.getElementById('themeToggleBtn');
-      const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const getN5ThemeMode = () => localStorage.getItem('n5_hub_theme') || 'system';
-      const applyN5Theme = () => {
-        const mode = getN5ThemeMode();
-        const dark = mode === 'dark' || (mode === 'system' && systemThemeQuery.matches);
-        document.documentElement.classList.toggle('dark', dark);
-        if (themeBtn) {
-          const label = mode === 'system' ? 'Giao diện tự động theo thiết bị' : (mode === 'light' ? 'Giao diện sáng' : 'Giao diện tối');
-          themeBtn.title = label + ' · Bấm để đổi chế độ';
-          themeBtn.setAttribute('aria-label', label + '. Bấm để đổi chế độ');
-          themeBtn.dataset.themeMode = mode;
-        }
-        syncN5ThemeColor();
-      };
-      if (themeBtn) themeBtn.addEventListener('click', () => {
-        const next = ({system:'light', light:'dark', dark:'system'})[getN5ThemeMode()] || 'system';
-        localStorage.setItem('n5_hub_theme', next);
-        applyN5Theme();
-      });
-      if (systemThemeQuery.addEventListener) systemThemeQuery.addEventListener('change', () => {
-        if (getN5ThemeMode() === 'system') applyN5Theme();
-      });
-      // Existing explicit light/dark preferences are preserved; new installs follow the OS.
-      applyN5Theme();
-
+      restorePracticeSessions();
       updateHeaderProgress();
-      navigateTo('dashboard');
+      const practiceRoute=window.n5Practice.route();
+      const activePractice={formPractice:formSession,conjugation:verbSession,mockExam:mockExamSession};
+      navigateTo(activePractice[practiceRoute]?practiceRoute:'dashboard');
       if(n5CloudEnabled)n5CloudSync('auto');
     }, {once:true});
   
@@ -7990,11 +8146,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
     function n5CloudSafePayload(p){
       if(!p||typeof p!=='object'||!p.personalCards)throw Error('Bản cloud thiếu dữ liệu bắt buộc.');
-      const validated=n5ValidateBackup(p);
+      const validated=n5ValidateBackup(p,false);
       const history=p.searchHistory===undefined?[]:p.searchHistory;
       if(!Array.isArray(history)||history.length>15||history.some(x=>typeof x!=='string'||x.length>2000))throw Error('Lịch sử tìm kiếm không hợp lệ.');
       if(JSON.stringify(p).length>5*1024*1024)throw Error('Bản đồng bộ vượt giới hạn 5 MB.');
-      return {version:'N5Hub-5.55',...validated,searchHistory:history};
+      return {version:'N5Hub-5.56',...validated,searchHistory:history};
     }
     function n5CloudRememberBase(row,p){
       n5CloudBase={uid:n5CloudSession.user.id,revision:Number(row.revision),sig:n5CloudSignature(p),updated:row.updated_at||new Date().toISOString(),auto:n5CloudEnabled};
@@ -8207,7 +8363,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5CloudPanel(){
       const esc=studyEscape,button='rounded-xl px-4 py-3 text-sm font-bold';
       return `<section id="n5-cloud-panel" class="rounded-3xl border border-sky-200 dark:border-sky-800 bg-white/80 dark:bg-slate-900/80 p-4 sm:p-5 space-y-3">
-        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v5.55</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
+        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v5.56</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
         <p id="n5-cloud-status" role="status" class="rounded-xl bg-sky-50 dark:bg-sky-950/30 p-3 text-sm leading-relaxed">${esc(n5CloudText)}</p>
         ${n5CloudSession?`<p class="text-sm break-all">Đăng nhập: <b>${esc(n5CloudSession.user.email||'Tài khoản của bạn')}</b></p>
         <button type="button" onclick="n5CloudSync()" class="w-full ${button} bg-sky-600 text-white">Đồng bộ ngay</button>

@@ -14,12 +14,24 @@ export function readAnnotations() {
   return {roman:saved.roman!==false,furigana:saved.furigana!==false};
 }
 
-function readDimensions() {
-  const saved=read(READING);
+function normalizeDimensions(saved) {
   const value=Object.fromEntries(Object.entries(sizes).map(([key,[min,max]])=>
     [key,Number.isFinite(saved[key])?Math.max(min,Math.min(saved[key],max)):defaults[key]]));
   return {...value,density:Object.hasOwn(density,saved.density)?saved.density:defaults.density};
 }
+
+function readDimensions() {return normalizeDimensions(read(READING));}
+export function readReading() {return {...readDimensions(),...readAnnotations()};}
+export const readingDefaults={...defaults,roman:true,furigana:true};
+export function saveReading(value) {
+  const dimensions=normalizeDimensions(value);
+  const annotations={roman:value.roman!==false,furigana:value.furigana!==false};
+  localStorage.setItem(READING,JSON.stringify(dimensions));
+  localStorage.setItem(DISPLAY,JSON.stringify(annotations));
+  updateAnnotations(annotations);
+  for (const root of document.querySelectorAll('[data-n5-reading-settings]')) root.dispatchEvent(new Event('n5-reading-change'));
+}
+if (typeof window!=='undefined') window.n5Reading={snapshot:readReading,save:saveReading};
 
 function apply(value,annotations) {
   const html=document.documentElement;
@@ -33,6 +45,10 @@ function apply(value,annotations) {
 
 export function saveAnnotations(value) {
   try {localStorage.setItem(DISPLAY,JSON.stringify(value));} catch {}
+  updateAnnotations(value);
+}
+
+function updateAnnotations(value) {
   apply(readDimensions(),value);
   document.dispatchEvent(new CustomEvent('n5-annotations',{detail:value}));
 }
@@ -77,6 +93,11 @@ export function mountReadingPreferences(root) {
     value={...defaults};
     annotations={roman:true,furigana:true};
     update();
+  });
+  root.addEventListener('n5-reading-change',()=>{
+    value=readDimensions();
+    annotations=readAnnotations();
+    refresh();
   });
   refresh();
 }

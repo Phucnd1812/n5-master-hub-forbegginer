@@ -109,6 +109,7 @@
       isSkill(event.skill) && DRILLS.includes(event.drill) && OUTCOMES.includes(event.result) &&
       isTime(event.at) && isDay(event.day) && isInt(event.attempt, 1, Number.MAX_SAFE_INTEGER) &&
       (event.form === undefined || isText(event.form, 120)) &&
+      (event.practiceKey === undefined || isText(event.practiceKey, 90)) &&
       (event.responseMs === undefined || isInt(event.responseMs, 0, 3600000)));
   }
 
@@ -141,6 +142,7 @@
   }
 
   function record(data, activity, timestamp = Date.now()) {
+    if (activity.practiceKey && data.events.some(event=>event.practiceKey===activity.practiceKey)) return;
     const day = dayKey(new Date(timestamp));
     rememberDay(data, day);
     if (!data.settings.tracking) return;
@@ -156,6 +158,7 @@
       attempt: Math.min(Number.MAX_SAFE_INTEGER, (last?.attempt || 0) + 1)
     };
     if (activity.form) event.form = activity.form.slice(0, 120);
+    if (activity.practiceKey) event.practiceKey = activity.practiceKey;
     if (activity.responseMs !== undefined) event.responseMs = activity.responseMs;
     checkEvent(event);
     data.events.push(event);
