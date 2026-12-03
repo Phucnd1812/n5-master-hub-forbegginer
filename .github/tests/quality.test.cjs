@@ -134,7 +134,7 @@ test('translation preserves syntax, politeness, negation, and fallback on indepe
     ['財布を家に忘れてしまいました。',/quên ví.*ở nhà/iu],
     ['せっかく日本に来たのに、富士山が見えませんでした。',/mặc dù.*đến Nhật Bản.*không nhìn thấy.*Phú Sĩ/iu],
     ['先生に作文を直していただきました。',/được thầy\/cô.*sửa.*bài văn/iu],
-    ['電車に乗り遅れないように、早めに家を出ました。',/rời nhà sớm.*không lỡ tàu/iu],
+    ['電車に乗り遅れないように、早めに家を出ました。',/(?:rời nhà|ra khỏi nhà) sớm.*không lỡ tàu/iu],
     ['日本語が話せるようになりたいです。',/muốn.*nói tiếng Nhật/iu],
     ['一緒に昼ご飯を食べませんか。',/ăn cơm trưa.*cùng nhau.*nhé\?/iu],
     ['明日は雨が降るかもしれないので、傘を持っていったほうがいいです。',/có thể mưa.*nên mang theo ô/iu],
@@ -234,4 +234,53 @@ test('flat furigana detection works across headwords with verified readings and 
   }
   assert(recovered>=10_000 && unchanged>=4_000);
   t.diagnostic(recovered+' annotated compounds and '+unchanged+' valid mixed-script headwords');
+});
+
+test('literal spellings, symbols and extended Katakana use exact dictionary routes',async ()=>{
+  for (const [query,expected] of [
+    ['Ｔシャツ','Tシャツ'],['ＡＴＭ','ATM'],['TVゲーム','TVゲーム'],['ＤＶＤプレーヤー','DVDプレーヤー'],
+    ['dyuetto','デュエット'],['dyuo','デュオ'],['purodyuusaa','プロデューサー'],['〒','郵便'],['＆','&'],
+  ]) {
+    const {results}=await engine.search(query);
+    assert(results.some(row=>row.type==='vocab' && row.title===expected && row.match==='exact'),query);
+  }
+  assert.equal(text.romanize('でゅえっと'),'dyuetto');
+});
+
+test('contextual glosses disambiguate かける without replacing an explicit homophone',async ()=>{
+  for (const [query,meaning] of [
+    ['電話をかける','gọi điện thoại'],['眼鏡をかけています。','đeo kính'],
+    ['時間をかける','dành thời gian'],['腰をかける','ngồi xuống'],['迷惑をかける','gây phiền phức'],
+  ]) {
+    const {analysis}=await engine.search(query);
+    assert(analysis.parts.some(part=>part.sense?.meaning===meaning),query);
+    const vi=rules.localTranslation(query,'ja-vi',analysis)?.translatedText || '';
+    assert(vi.toLowerCase().includes(meaning),query+' → '+vi);
+  }
+  const {analysis}=await engine.search('電話を描ける');
+  assert(analysis.parts.some(part=>part.lemma?.jp==='描く' && !part.sense));
+});
+
+test('conversation and causal meaning survive offline, with ambiguous sentences routed to fallback',async ()=>{
+  for (const [jp,expected] of [
+    ['電車が遅れたせいで、約束の時間に間に合いませんでした。',/tàu.*trễ.*không kịp.*giờ hẹn/iu],
+    ['ちょっと待ってくれない？',/chờ.*chút.*\?/iu],
+    ['もう帰っちゃった',/về.*rồi/iu],
+    ['何してるの？',/đang.*làm gì.*\?/iu],
+  ]) {
+    const {analysis}=await engine.search(jp);
+    assert.match(rules.localTranslation(jp,'ja-vi',analysis)?.translatedText || '',expected,jp);
+  }
+  for (const jp of [
+    '雨が降りそうだったので、出かける前に傘を持っていくことにしました。',
+    '昨日先生に勧められた本を読んでみました。',
+    'もっと早く勉強を始めておけばよかったです。',
+    '日本語が上手になったからといって、勉強をやめるわけにはいきません。',
+  ]) {
+    const {analysis}=await engine.search(jp);
+    assert.equal(rules.localTranslation(jp,'ja-vi',analysis),null,jp);
+    assert(documentRules.acceptsAutomatic(jp,analysis),jp);
+  }
+  assert.match(rules.translateVietnamese('xin cho mot chut')?.japaneseText || '',/待って/u);
+  assert.match(rules.translateVietnamese('toi dang deo kinh')?.japaneseText || '',/眼鏡.*かけて/u);
 });

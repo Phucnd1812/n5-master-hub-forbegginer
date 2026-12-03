@@ -1,6 +1,6 @@
 import {loadingMarkup} from '../ui/loading.js';
 import {MAX_TEXT,MAX_TRANSLATION_FIELD,validRequest,validOutput} from './protocol.js';
-import {directionFor} from './rules.js';
+import {directionFor,RULE_VERSION} from './rules.js';
 import {acceptsAutomatic,splitDocument,translateDocument} from './document.js';
 import {findTranslation,history,saveTranslation,setMarked,removeTranslation,clearHistory} from './memory.js';
 import {getMode,setMode,MODES,messages,createTranslationRequests} from './client.js';
@@ -80,7 +80,8 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
       (full?'<div data-translation-facts></div>':'')+
       '<p class="n5-result-note" data-translation-status role="status"></p><div data-n5-translation-loading aria-hidden="true"></div>'+
       '<div class="n5-lookup-actions n5-result-toolbar" aria-label="Thao tác bản dịch">'+
-      (compact?['Dừng lượt dịch|cancel']:['Nghe tiếng Nhật|audio','Sao chép bản dịch|copy','Lưu câu|save','Kiểm tra câu|check','Dịch chuyên sâu bằng AI|ai','Dừng lượt dịch|cancel'])
+      (compact?['Dừng lượt dịch|cancel']:['Nghe tiếng Nhật|audio','Sao chép bản dịch|copy','Lưu câu|save','Kiểm tra câu|check',
+        'Đối chiếu bằng bản ngoại tuyến mới|refresh','Dịch chuyên sâu bằng AI|ai','Dừng lượt dịch|cancel'])
         .map(item=>chip(...item.split('|'))).join('')+'</div>'+
       (compact?'':'<details class="n5-result-options"><summary>Tùy chọn dịch</summary>'+
       '<div class="n5-lookup-actions"><label>Chiều dịch <select data-translation-direction>'+select(modes,mode)+'</select></label>'+
@@ -110,7 +111,8 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
       heading.innerHTML=!compact && inputText?sentenceHeader(presentation,settings,{reverse:result?.direction==='vi-ja'}):'';
       target.innerHTML=result?(compact?'<p class="n5-instant-sentence">'+esc(result.naturalTranslation?.trim() || result.translatedText)+
         '</p><small>'+esc(saved?'Bản dịch đã lưu':labels[result.source])+'</small>':resultContent(result,saved,presentation,settings)):'';
-      for (const [action,visible] of Object.entries({audio:presentation.japaneseText,check:presentation.japaneseText,copy:result,save:result})) {
+      for (const [action,visible] of Object.entries({audio:presentation.japaneseText,check:presentation.japaneseText,
+        copy:result,save:result,refresh:saved && result})) {
         if (tools[action]) tools[action].hidden=!visible;
       }
       if (ai) ai.textContent=result?.source==='ai'?'Dịch lại bằng AI':'Dịch chuyên sâu bằng AI';
@@ -136,7 +138,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
     }
     const live=controller=>root.isConnected && !controller.signal.aborted;
     const resolvedDirection=()=>directionFor(inputText,mode,currentAnalysis);
-    async function run({force=false,retry=false,commit=false,useCurrent=false}={}) {
+    async function run({force=false,retry=false,commit=false,useCurrent=false,refresh=false}={}) {
       clearTimeout(timer);
       if (composing || !root.isConnected) return;
       const controller=begin();
@@ -160,7 +162,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
         }
         const saved=await findTranslation(selected,actual).catch(()=>null);
         if (!live(controller)) return;
-        if (!force && saved) {
+        if (!force && saved && !refresh) {
           show({...saved.result,direction:actual},true);
           status.textContent='Đã sử dụng bản dịch đã lưu.';
           return;
@@ -179,6 +181,16 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
         status.textContent='Đang dịch ngoại tuyến…';
         const {result:local,unresolved,verified}=await translateDocument(selected,actual,currentAnalysis,analyze,controller.signal);
         if (!live(controller)) return;
+        if (refresh) {
+          if (local) {
+            show({...local,direction:actual});
+            status.textContent='Đã đối chiếu ngoại tuyến. Dùng Lưu câu nếu muốn cập nhật bản đã lưu.';
+          } else if (stored?.result) {
+            show({...stored.result,direction:actual},true);
+            status.textContent='Bản ngoại tuyến chưa đủ căn cứ. Bản dịch đã lưu vẫn có sẵn.';
+          }
+          return;
+        }
         if (facts && !local) {
           const rows=(verified || []).map(item=>item.text+' — '+item.result.translatedText);
           const clauses=(currentAnalysis?.clauses || []).map(({label,text})=>label+' · '+text);
@@ -198,7 +210,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
           return;
         }
         const modeAI=getMode();
-        const usesAi=force || automatic && modeAI==='auto' && acceptsAutomatic(selected,currentAnalysis);
+        const usesAi=force || automatic && modeAI==='auto' && (full || acceptsAutomatic(selected,currentAnalysis));
         if (!usesAi || modeAI==='offline') {
           status.textContent=modeAI==='offline' && force?'Đang chọn chế độ Ngoại tuyến.':
             'Chưa đủ căn cứ để dịch '+(unresolved?'toàn bộ đoạn văn.':'trọn câu.')+(compact?'':' Bạn có thể xem phần phân tích hoặc yêu cầu Gemini.');
@@ -236,6 +248,11 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
           chip('Xuất các câu đã đánh dấu','export')+chip('Xóa toàn bộ lịch sử dịch','clear')+'</div>'+
           (rows.length?rows.map((row,index)=>'<article><p>'+esc(row.text)+'</p><p>'+esc(row.result.translatedText)+'</p>'+
             '<p class="n5-lookup-meta">'+esc(labels[row.result.source])+' · '+new Date(row.savedAt).toLocaleDateString('vi')+'</p>'+
+            '<details><summary>Thông tin bản dịch</summary>'+detail('Chiều dịch',row.direction)+detail('Phiên bản',row.result.version)+
+              detail('Đối chiếu',row.verification==='reference'||row.result.source==='verified'?'Câu biên soạn':
+                row.result.source==='rule'?'Theo quy tắc trên thiết bị':'Chờ đối chiếu')+
+              (row.result.source==='rule' && row.result.version?.startsWith('rules-') && row.result.version!==RULE_VERSION?
+                '<p>Có phiên bản quy tắc mới hơn. Mở bản dịch để đối chiếu.</p>':'')+'</details>'+
             '<div class="n5-lookup-actions" data-history-index="'+index+'">'+chip('Mở bản dịch','open-saved')+
             chip(row.marked?'Bỏ đánh dấu':'Đánh dấu','mark')+chip('Xóa','delete')+'</div></article>').join(''):
             '<p>Chưa có bản dịch đã lưu.</p>');
@@ -333,6 +350,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
           return;
         }
         if (action==='ai') {void run({force:true,retry:current?.source==='ai'});return;}
+        if (action==='refresh') {void run({refresh:true,useCurrent:true});return;}
         if (action==='flashcard' && analysis?.translation) {addCard(analysis);return;}
         if (action==='open') {open(inputText,mode);return;}
         if (action==='reverse') {

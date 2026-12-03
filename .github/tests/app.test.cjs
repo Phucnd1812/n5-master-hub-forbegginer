@@ -212,6 +212,7 @@ test('Universal Search connects sentence, dictionary, grammar, Kanji, review and
   assert(review.learned && review.due);
   await dialog.getByRole('button',{name:'～なければならない',exact:true}).click();
   await dialog.getByRole('heading',{name:'Hình thành từng bước'}).waitFor();
+  await dialog.getByRole('button',{name:'Luyện tập',exact:true}).click();
   await dialog.getByRole('button',{name:'行かなければならない',exact:true}).click();
   assert.match(await dialog.getByRole('status').textContent(),/^Đúng/);
   await dialog.getByRole('button',{name:'Quay lại',exact:true}).click();
@@ -292,6 +293,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   await page.locator('[data-result-id="obligation"] button').click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('heading',{name:'～なければならない',exact:true}).waitFor();
+  await dialog.getByText('Hiển thị và mở các phần',{exact:true}).click();
   const romaji = dialog.getByRole('button',{name:'Romaji',exact:true});
   const firstReading = dialog.locator('[data-grammar-reading="roman"]').first();
   await firstReading.waitFor();
@@ -299,6 +301,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   await firstReading.waitFor({state:'hidden'});
   await romaji.click();
   await firstReading.waitFor();
+  await dialog.getByRole('button',{name:'Biến đổi',exact:true}).click();
   const visual = dialog.locator('[data-grammar-visualizer]');
   await visual.getByRole('button',{name:'Xem ví dụ với 飲む'}).click();
   await visual.getByText('飲む → 飲まない → 飲まなければ → 飲まなければならない',{exact:true}).waitFor();
@@ -309,6 +312,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   await visual.getByRole('button',{name:'Xem từng bước'}).click();
   await visual.getByText(/Chưa xác định/).waitFor();
 
+  await dialog.getByRole('button',{name:'Luyện tập',exact:true}).click();
   const exercise = dialog.locator('[data-closed-id="obligation"]');
   await exercise.getByRole('button',{name:'行ってはいけない',exact:true}).click();
   await page.waitForFunction(() => state.mistakes.some(item => item.id === 'obligation' && item.source === 'grammar-review'));
@@ -336,6 +340,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   t.after(() => { networkAvailable = true; });
   await page.reload();
   await go(page,'grammar');
+  await page.getByText('Kho ngữ pháp và so sánh',{exact:true}).click();
   await page.getByRole('button',{name:'Kho câu ví dụ',exact:true}).click();
   await dialog.getByRole('combobox').selectOption('g12a_2');
   await dialog.getByRole('button',{name:'Tra từ và Kanji trong câu'}).first().click();
@@ -344,6 +349,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   await dialog.getByRole('button',{name:'Quay lại',exact:true}).click();
   await dialog.getByRole('button',{name:'Xác định việc làm trước bằng ～てから',exact:true}).click();
   await dialog.getByRole('heading',{name:'Hình thành từng bước'}).waitFor();
+  await dialog.getByRole('button',{name:'Luyện tập',exact:true}).click();
   const sorting = dialog.locator('[data-grammar-sort]');
   for (const part of ['水を','飲んでから、','薬を','飲みます。']) await sorting.getByRole('button',{name:part,exact:true}).click();
   await sorting.getByRole('button',{name:'Đối chiếu thứ tự'}).click();
@@ -359,6 +365,7 @@ test('contextual lookup supports IME and preserves a grammar exercise on return'
   await analysis.getByRole('tab',{name:'Ngữ pháp',exact:true}).click();
   await analysis.locator('[data-lookup="grammar"][data-value="obligation"]').click();
   const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button',{name:'Luyện tập',exact:true}).click();
   const answer = dialog.locator('textarea[lang="vi"]');
   await answer.fill('Bài dịch đang làm.');
   const detail = dialog.locator('.n5-lookup-detail');
@@ -458,7 +465,7 @@ test('new lookup returns to the top and a verb immediately shows its conjugation
 });
 
 async function openPracticeTool(page, view) {
-  const more = page.locator('[data-mobile-tab="more"]');
+  const more = page.locator('[data-mobile-tab="practice"]');
   if (await more.isVisible()) await more.click();
   const group = page.locator('#sidebar details[data-nav-group="practice"]');
   if (!await group.evaluate(element => element.open)) await group.locator('summary').click();
@@ -471,6 +478,7 @@ test('Sentence Builder accepts alternate answers and keeps open answers for self
   const dialog = await openPracticeTool(page,'sentenceBuilder');
   const builder = dialog.locator('[data-sentence-builder]');
   const filter = builder.locator('[data-builder-filter="kind"]');
+  await builder.getByText('Bộ lọc bài luyện',{exact:true}).click();
   await filter.selectOption('particle');
   const existence = builder.locator('[data-exercise="particle-existence"]');
   await existence.getByRole('radio',{name:'で',exact:true}).check();
@@ -570,6 +578,7 @@ test('Spotlight keyboard navigation opens the knowledge map and a contextual con
   await dialog.getByRole('button',{name:'Quay lại',exact:true}).click();
   await knowledge.locator('[data-lookup="word-drill"]').click();
   const builder = dialog.locator('[data-sentence-builder]');
+  await builder.getByText('Bộ lọc bài luyện',{exact:true}).click();
   await builder.locator('[data-builder-filter="form"]').selectOption('te');
   const drill = builder.locator('[data-exercise="lemma-te"]');
   await drill.locator('[name="builder-answer"]').fill('のんで');
@@ -625,7 +634,7 @@ test('effect settings, light and dark surfaces, desktop tilt and Flashcard faces
 
 test('touch layout preserves full depth without pointer tilt or horizontal overflow', {timeout:60_000}, async t => {
   const {page} = await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'light',reducedMotion:'no-preference'});
-  await page.locator('[data-mobile-tab="more"]').tap();
+  await page.locator('[data-mobile-tab="practice"]').tap();
   await page.locator('#n5-effects-select').selectOption('full');
   await page.locator('#sidebarOverlay').tap({position:{x:page.viewportSize().width - 8,y:100}});
   await page.waitForFunction(() => document.documentElement.dataset.n5Effects === 'full');
@@ -649,6 +658,7 @@ test('new comparison headings and verified dictionary links work offline', {time
   const dialog = page.getByRole('dialog');
   const table = dialog.getByRole('table');
   await table.getByRole('rowheader',{name:'までに',exact:true}).waitFor();
+  await dialog.getByText('Phân tích ví dụ',{exact:true}).last().click();
   await dialog.getByRole('button',{name:'Phân tích câu',exact:true}).last().click();
   await dialog.locator('[data-lookup-analysis]').getByText('Hạn cuối',{exact:true}).waitFor();
   await dialog.getByRole('searchbox').fill('申込みました');
@@ -1751,6 +1761,7 @@ test('grammar Q&A and exact expanded stroke data remain available offline once c
   await lookup(page,'shuumatsu');
   assert(await page.locator('[data-lookup-query="shuumatsu"]').getByText('週末',{exact:true}).first().isVisible());
   await page.evaluate(()=>openGrammarStructureFromSearch('g6c_10'));
+  await dialog.locator('[data-grammar-qa] > summary').click();
   const question=dialog.locator('[data-grammar-qa] > .n5-qa-topic').filter({hasText:'どこで日本語を勉強しますか。'});
   await question.getByText('Tự trả lời',{exact:true}).click();
   await question.locator('[data-qa-reply]').fill('図書館で勉強します。');
@@ -1808,21 +1819,26 @@ test('default automatic translation handles paragraphs without Enter and guards 
   await tool.locator('[data-translation-result]').getByText('Bản dịch thử nghiệm toàn đoạn.',{exact:true}).waitFor();
   assert.deepEqual(calls.at(-1),{text:passage,direction:'ja-vi'});
   assert.equal(calls.length,2);
+  const short='お先に';
+  await input.fill(short);
+  await tool.locator('[data-translation-result]').getByText('Bản dịch thử nghiệm toàn đoạn.',{exact:true}).waitFor();
+  assert.deepEqual(calls.at(-1),{text:short,direction:'ja-vi'});
+  assert.equal(calls.length,3);
   await input.fill('日'.repeat(3001));
   await tool.getByText(/3\.000 ký tự/).last().waitFor();
   assert.equal((await input.inputValue()).length,3001);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,3);
   exhausted=true;
   await input.fill('日本語を勉強しているので、毎日日本のニュースを読むようにしています。');
   await tool.getByText(/Đã chạm giới hạn/).waitFor();
   await input.fill('日本へ行ったことはありませんが、いつか行きたいと思っています。');
   await tool.getByText(/Đã chạm giới hạn/).waitFor();
-  assert.equal(calls.length,3);
+  assert.equal(calls.length,4);
   await tool.getByText('Thiết lập AI và lịch sử bản dịch',{exact:true}).click();
   await tool.locator('[data-translation-mode]').selectOption('offline');
   await input.fill('時間があれば、駅の近くにある本屋へ行って、日本語の本を買いたいです。');
   await tool.getByText(/Chưa đủ căn cứ/).waitFor();
-  assert.equal(calls.length,3);
+  assert.equal(calls.length,4);
 });
 
 test('lookup opens from Japanese text and the mobile sheet and reading settings preserve study context', {timeout:120_000}, async t => {
@@ -1920,6 +1936,7 @@ test('Bento reuses local history, pins tools, and restores the study item and fi
   await rail.locator('[data-nav=vocab]').click();
   assert.equal(await main.getAttribute('data-n5-page'),'vocab');
   assert((await rail.boundingBox()).width<100);
+  await main.getByText('Bộ lọc',{exact:true}).click();
   await main.getByLabel('Lọc kho từ vựng').selectOption('Bài 6C');
   await page.evaluate(()=>{
     const main=document.getElementById('mainContainer');
@@ -2031,4 +2048,69 @@ test('a dictionary entry without Vietnamese shows English and can be flagged and
   await head.click();
   await remove.click();
   assert.equal(await flag.getAttribute('aria-pressed'),'false');
+  await dialog.getByRole('button',{name:'Báo lỗi chi tiết'}).click();
+  const report=dialog.locator('[data-word-quality]');
+  assert.equal(await report.getByLabel('Từ, câu hoặc truy vấn').inputValue(),'脇役');
+  await report.getByLabel('Loại lỗi').selectOption('Sai Romaji');
+  await report.getByLabel('Ghi chú').fill('Cần đối chiếu cách đọc.');
+  await report.getByRole('button',{name:'Lưu báo cáo trên thiết bị'}).click();
+  await report.getByText('Đã lưu báo cáo trên thiết bị.',{exact:true}).waitFor();
+  const [saved]=await page.evaluate(()=>JSON.parse(localStorage.getItem('n5_dictionary_review_v1')));
+  assert.equal(saved.category,'Sai Romaji');
+  assert.equal(saved.version,release);
+  assert.equal(saved.query,'脇役');
+  assert.match(saved.targetId,/^jmdict:/u);
+  assert.match(saved.source,/JMdict/u);
+  assert.equal(saved.note,'Cần đối chiếu cách đọc.');
+});
+
+test('form practice separates rules from questions and retries the missed item', {timeout:60_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13']});
+  await go(page,'formPractice');
+  const main=page.locator('#mainContainer');
+  await main.getByRole('button',{name:'Quy tắc',exact:true}).click();
+  await main.locator('#formLessonSelect').selectOption('teForm');
+  await main.getByText('飲みます → 飲む →', {exact:false}).first().waitFor();
+  await main.getByRole('button',{name:'Luyện tập',exact:true}).click();
+  await main.getByText('Số câu và cách trả lời',{exact:true}).click();
+  await main.locator('[name="count"]').selectOption('5');
+  await main.getByRole('button',{name:'Bắt đầu luyện tập'}).click();
+  const rows=await page.evaluate(()=>formSession.items);
+  assert.equal(rows.length,5);
+  for (const [index,[,correct]] of rows.entries()) {
+    await main.getByRole('textbox',{name:'Đáp án'}).fill(index===0?'sai':correct.split(/[／/]/u)[0]);
+    await main.getByRole('button',{name:'Kiểm tra',exact:true}).click();
+    await main.locator('.n5-practice-result[data-correct="'+(index!==0)+'"]').waitFor();
+    await main.getByRole('button',{name:index===4?'Xem tổng kết':'Câu tiếp theo',exact:true}).click();
+  }
+  await main.getByText('Hoàn thành 5 câu · 4 câu đúng',{exact:true}).waitFor();
+  assert(await page.evaluate(()=>state.mistakes.some(row=>row.id.startsWith('form_teForm_'))));
+  await main.getByRole('button',{name:'Luyện lại câu sai'}).click();
+  await main.getByText(/Câu 1 \/ 1/).waitFor();
+  assert.deepEqual(await page.evaluate(()=>formSession.items),[rows[0]]);
+});
+
+test('timed JLPT retains choices and reveals answers at submission', {timeout:60_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13']});
+  await go(page,'mockExam');
+  const main=page.locator('#mainContainer');
+  await main.getByRole('button',{name:'Thi thử · 25 phút'}).click();
+  const options=main.locator('.n5-practice-options button');
+  await options.nth(0).click();
+  assert.equal(await main.locator('.n5-practice-result').count(),0);
+  await main.getByRole('button',{name:'Đánh dấu xem lại'}).click();
+  await main.getByRole('button',{name:'Câu sau'}).click();
+  await main.getByText('Danh sách câu',{exact:true}).click();
+  await main.getByRole('button',{name:'Câu 1, đã đánh dấu, đã trả lời',exact:true}).click();
+  assert.equal(await options.nth(0).getAttribute('aria-pressed'),'true');
+  await options.nth(1).click();
+  assert.equal(await options.nth(0).getAttribute('aria-pressed'),'false');
+  assert.equal(await options.nth(1).getAttribute('aria-pressed'),'true');
+  await main.getByRole('button',{name:'Nộp bài'}).click();
+  await main.getByRole('heading',{name:'Tổng kết JLPT'}).waitFor();
+  await main.getByRole('button',{name:'Luyện lại câu sai và bỏ qua'}).click();
+  await options.first().click();
+  assert.equal(await main.locator('.n5-practice-result').count(),0);
+  await main.getByRole('button',{name:'Kiểm tra',exact:true}).click();
+  await main.locator('.n5-practice-result').waitFor();
 });

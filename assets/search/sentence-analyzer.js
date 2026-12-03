@@ -2,6 +2,7 @@ import {FUNCTION_WORDS, CURATED_SENTENCES} from './lexicon.js';
 import {SEARCH_TOPICS,SEARCH_LESSONS} from '../grammar/search-data.js';
 import {describeForm,formRomaji,formSpellings} from './morphology.js';
 import {collectPhrases} from './syntax.js';
+import {senseAt} from './context-senses.js';
 import {HAS_HAN, HAS_JAPANESE, IS_ROMAN, hiragana, japaneseKey, romanize, romanAliases, romanKey} from './text.js';
 
 const SEPARATOR = /([\s、。，．,.！？!?「」『』（）();；:：…]+)/u;
@@ -89,7 +90,7 @@ function tokenize(source, isRoman, lexicon, lengths, original) {
         const anchoredMarker = CASE_MARKERS.has(token.jp) && previous?.kind === 'word' &&
           !previous.form && PERSONAL_CONTEXT.test(previous.pos);
         const contextualGreeting = !isRoman && end < source.length && /^(?:今日は|今晩は)$/.test(key) && token.jp === key;
-        const connective = token.kind==='function' && /^(?:ように|のに)$/u.test(token.jp);
+        const connective = token.kind==='function' && /^(?:ように|のに|せいで|おかげで)$/u.test(token.jp);
         const followsPredicate=previous?.form || /^[IV]+$/.test(previous?.ref?.lemma.group || '');
         const cost = token.kind === 'function'
           ? (anchoredMarker ? isRoman ? .10 : .25 : connective && followsPredicate ? .25 : i > 0 ? .79 : 2.25)
@@ -293,6 +294,8 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
     const notes = [];
     const publicParts = parts.map((part, i) => {
       if (part.kind === 'punct' || part.kind === 'unknown') return {kind:part.kind, text:part.text};
+      const sense=senseAt(parts,i);
+      if (sense && sense.candidate!==part) part={...sense.candidate,text:part.text,candidates:part.candidates};
       let grammar = part.grammar;
       if (part.jp === 'から' && parts[i - 1]?.form?.key === 'te') grammar = 'te-kara';
       else if (part.jp === 'から' && parts[i - 1]?.ref?.lemma.group) grammar = 'compare:reasons';
@@ -308,11 +311,11 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
       for (const option of options) if (option.form?.grammar) detections.add(option.form.grammar);
       const form = part.form ? describeForm(part.ref.lemma,part.ref.forms,part.form.key) : null;
       return {
-        kind:part.kind, text:part.text, jp:part.jp, kana:part.kana, romaji:part.romaji ?? form?.romaji, vi:part.vi,
+        kind:part.kind, text:part.text, jp:part.jp, kana:part.kana, romaji:part.romaji ?? form?.romaji, vi:sense?.meaning || part.vi,
         pos:part.pos, id:part.id, grammar, ending:part.form?.ending,
         role:part.kind === 'function' ? grammarForPart(part, parts, i) : '',
         lemma:part.ref?.lemma,
-        form,
+        form, ...(sense ? {sense:{phrase:sense.phrase,meaning:sense.meaning,source:sense.source}} : {}),
         alternatives:options.map(candidate => ({
           lemma:candidate.ref.lemma,
           form:candidate.form ? describeForm(candidate.ref.lemma, candidate.ref.forms, candidate.form.key) : null

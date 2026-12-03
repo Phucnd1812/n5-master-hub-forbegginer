@@ -1,4 +1,4 @@
-const RELEASE = '5.54.2';
+const RELEASE = '5.55';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -13,9 +13,11 @@ const assets = new Set([
   `assets/tailwind.css?v=${RELEASE}`,
   `assets/ui/premium.css?v=${RELEASE}`,
   `assets/ui/native.css?v=${RELEASE}`,
+  `assets/ui/learning.css?v=${RELEASE}`,
   `assets/ui/effects.js?v=${RELEASE}`,
   `assets/ui/native.js?v=${RELEASE}`,
   'assets/ui/reading.js',
+  'assets/ui/quality-report.js',
   'assets/ui/loading.js',
   `assets/ui/handwriting.css?v=${RELEASE}`,
   `assets/ui/handwriting.js?v=${RELEASE}`,
@@ -27,6 +29,7 @@ const assets = new Set([
   'assets/search/search-client.js',
   'assets/search/search-engine.js',
   'assets/search/sentence-analyzer.js',
+  'assets/search/context-senses.js',
   'assets/search/syntax.js',
   'assets/search/morphology.js',
   'assets/search/grammar-data.js',
@@ -167,14 +170,20 @@ self.addEventListener('fetch', event => {
     }
 
     if (url.origin===root.origin && url.pathname.startsWith(root.pathname) &&
-        /^words\/(?:h-[a-f0-9]{2}|r-[a-z0-9]{1,2}|v-[a-z0-9]{2}|d-[0-9]{1,2})\.json$/.test(shard) && url.search==='?v=2') {
+        /^words\/(?:[hx]-[a-f0-9]{2}|r-[a-z0-9]{1,2}|v-[a-z0-9]{2}|d-[0-9]{1,2})\.json$/.test(shard) && url.search==='?v=3') {
       event.respondWith((async()=>{
         const response=await cachedOrNetwork(request.url,request,false,dictionaryCache).catch(()=>null);
         if (response?.ok) return response;
         // Keep previously downloaded shards usable after an offline upgrade.
+        const options={cacheName:dictionaryCache};
+        url.search='?v=2';
+        const previous=await caches.match(url.href,options);
         url.search='';
-        return await caches.match(url.href,{cacheName:dictionaryCache}) || response || Response.error();
+        return previous || await caches.match(url.href,options) || response || Response.error();
       })());
+    } else if (url.origin===root.origin && url.pathname.startsWith(root.pathname) && url.search==='?v=2' &&
+        /^words\/(?:h-[a-f0-9]{2}|r-[a-z0-9]{1,2}|v-[a-z0-9]{2}|d-[0-9]{1,2})\.json$/.test(shard)) {
+      event.respondWith(cachedOrNetwork(request.url,request,false,dictionaryCache));
     } else if (url.origin===root.origin && url.pathname.startsWith(root.pathname) && !url.search &&
         /^(?:words\/(?:h-[a-f0-9]{2}|[rv]-[a-z0-9]{2})|(?:kanji|strokes)\/[a-f0-9]{2})\.json$/.test(shard)) {
       event.respondWith(cachedOrNetwork(request.url,request,false,dictionaryCache));

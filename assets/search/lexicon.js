@@ -64,6 +64,8 @@ export const FUNCTION_WORDS = [
   ['でも','demo','','Nhưng hoặc ngay cả, tùy chỗ đứng.'],
   ['ので','node','compare:reasons','Lý do: vì, do.'],
   ['のに','noni','g4b_8','Nối hai vế có kết quả trái kỳ vọng.'],
+  ['せいで','seide','compare:attribution','Quy kết kết quả bất lợi cho một nguyên nhân.'],
+  ['おかげで','okagede','compare:attribution','Nhìn nhận tích cực hoặc bày tỏ biết ơn vì một nguyên nhân.'],
   ['ように','youni','compare:purpose','Mục đích, cách thức hoặc hướng tới một trạng thái, tùy vị ngữ.'],
   ['について','nitsuite','','Về một chủ đề.'],
   ['ために','tameni','','Chỉ mục đích hoặc nguyên nhân.'],

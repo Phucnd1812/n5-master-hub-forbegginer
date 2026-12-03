@@ -1,0 +1,116 @@
+/* Reading and practice surfaces use the existing native theme tokens. */
+#n5LearningSettings {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  color: var(--n5-text);
+  border-radius: var(--n5-control-radius);
+  background: var(--n5-surface-soft);
+}
+#n5LearningSettings svg { width: 18px; height: 18px; }
+.n5-learning-page {
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  color: var(--n5-text);
+}
+.n5-learning-page * { min-width: 0; }
+.n5-learning-header, .n5-learning-body { display: grid; gap: 14px; }
+.n5-learning-header h1 { font-size: clamp(1.38rem, 2.6vw, 1.75rem) !important; letter-spacing: -.024em; }
+.n5-learning-body, .n5-practice-question {
+  background: var(--n5-surface-elevated);
+  padding: clamp(14px, 3vw, 32px);
+  border-radius: var(--n5-card-radius);
+  border: 1px solid var(--n5-border);
+}
+.n5-learning-body p, .n5-practice-question p, .n5-lesson-usage {
+  line-height: var(--n5-reading-line, 1.7);
+  font-size: calc(.96rem * var(--n5-vietnamese-scale, 1));
+}
+.n5-reading-copy {
+  max-width: 38rem;
+  font-family: var(--n5-font-japanese);
+  font-size: calc(clamp(1.12rem, 2.5vw, 1.45rem) * var(--n5-japanese-scale, 1)) !important;
+  line-height: var(--n5-reading-line, 1.8) !important;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.n5-learning-options { margin-block: .45rem; color: var(--n5-text); }
+.n5-learning-options > summary { cursor: pointer; padding: .58rem 0; font-size: .9rem; font-weight: 650; color: var(--n5-accent-strong); }
+.n5-learning-options[open] > summary { margin-bottom: .5rem; }
+.n5-learning-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.n5-learning-controls > * { max-width: 100%; }
+.n5-learning-form { display: grid; gap: 1rem; max-width: 32rem; }
+.n5-learning-form label { display: grid; gap: 5px; font-size: .9rem; font-weight: 650; }
+.n5-learning-form :is(select,input), .n5-learning-options > select {
+  width: 100%;
+  color: var(--n5-text);
+  background: var(--n5-surface);
+  border: 1px solid var(--n5-border);
+  border-radius: var(--n5-control-radius);
+  padding: .65rem .85rem;
+  min-height: 44px;
+}
+.n5-learning-page button, .n5-word-detail, .n5-basic-example button {
+  min-height: 42px;
+  padding: .55rem .85rem;
+  border: 1px solid var(--n5-border);
+  border-radius: var(--n5-control-radius);
+  color: var(--n5-text);
+  background: var(--n5-surface);
+  font-size: .9rem;
+  font-weight: 650;
+}
+.n5-learning-page button[data-primary], .n5-learning-controls button[aria-pressed=true] {
+  color: var(--n5-surface);
+  background: var(--n5-accent-strong);
+  border-color: var(--n5-accent-strong);
+}
+.n5-learning-page button:disabled { opacity: .55; cursor: default; }
+.n5-learning-page :focus-visible, .n5-learning-options > summary:focus-visible, #n5LearningSettings:focus-visible {
+  outline: 2px solid var(--n5-focus); outline-offset: 3px;
+}
+.n5-practice-question { display: grid; gap: 16px; }
+.n5-practice-question h2, .n5-learning-body h2 { font-size: clamp(1.1rem, 2.1vw, 1.26rem); font-weight: 700; }
+.n5-practice-prompt { white-space: pre-line; overflow-wrap: anywhere; }
+.n5-practice-question .n5-practice-word { font-size: calc(clamp(1.65rem, 4vw, 2.25rem) * var(--n5-japanese-scale, 1)); }
+.n5-practice-options { display: grid; gap: 8px; }
+.n5-practice-options button { text-align: start; overflow-wrap: anywhere; }
+.n5-practice-result { border-inline-start: 3px solid var(--n5-accent); padding-inline-start: .85rem; overflow-wrap: anywhere; }
+.n5-practice-result[data-correct=false] { border-color: #d97769; }
+.n5-practice-result[data-correct=true] { border-color: #41a080; }
+.n5-basic-example {
+  padding: .65rem 0;
+  border-block: 1px solid var(--n5-border);
+  margin-block: .8rem;
+}
+.n5-basic-example [lang=ja] { font-size: calc(1.16rem * var(--n5-japanese-scale,1)); line-height: 1.85; }
+.n5-basic-example button { margin-top: .35rem; }
+.n5-basic-example p, .n5-lesson-usage { overflow-wrap: anywhere; }
+.n5-lesson-usage { margin-bottom: .45rem; }
+html:root #mainContainer[data-n5-page] [data-n5-study-card]:is([data-n5-study-card=kanji],[data-n5-study-card=grammar]) { box-shadow: none !important; }
+.n5-grammar-chapter .n5-chapter-title { font: 650 calc(clamp(1.65rem, 5vw, 2.25rem)*var(--n5-japanese-scale,1))/1.55 var(--n5-font-japanese); }
+.n5-grammar-chapter .n5-basic-example .n5-lookup-example { border: 0; padding: 0; background: transparent; box-shadow: none; }
+.n5-reading-stack > details { border-top: 1px solid var(--n5-border); padding-block: 7px; }
+.n5-counter-table { width: 100%; text-align: start; border-collapse: collapse; }
+#mainContainer[data-n5-page=numberGuide] .n5-counter-table { min-width: 0; table-layout: fixed; }
+.n5-counter-table button { max-width: 100%; overflow-wrap: anywhere; }
+.n5-counter-table :is(th,td) { padding: .65rem .35rem; text-align: start; border-block-end: 1px solid var(--n5-border); overflow-wrap: anywhere; }
+.n5-counter-table tr[data-irregular] td:nth-child(2) { color: var(--n5-accent-strong); font-weight: 750; }
+#mainContainer[data-n5-vocab-mode=compact] table :is(th,td):nth-child(4) { display: none; }
+.n5-mock-grid { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .5rem; }
+.n5-mock-grid button { min-width: 42px; padding-inline: .5rem; }
+.n5-mock-grid [aria-current=true] { outline: 2px solid var(--n5-accent); }
+.n5-mock-grid [data-marked] { border-block-end: 3px solid #d19a43; }
+.n5-mock-grid [data-answered] { background: var(--n5-surface-soft); }
+@media (max-width: 767px) {
+  #n5LearningSettings { width: 35px; height: 40px; flex-basis: 35px; }
+  .n5-learning-page button, .n5-learning-options > summary { min-height: 44px; }
+  #mainContainer[data-n5-page=vocab][data-n5-vocab-mode=compact] tbody td:nth-child(7) { max-width: 120px; }
+  #mainContainer[data-n5-page=vocab][data-n5-vocab-mode=compact] tbody td:nth-child(7) > div { flex-wrap: wrap; gap: 3px; }
+  #mainContainer[data-n5-page=vocab][data-n5-vocab-mode=compact] tbody td:nth-child(7) button { min-height: 40px; min-width: 40px; }
+  #mainContainer[data-n5-page=vocab][data-n5-vocab-mode=compact] .n5-vocab-study-btn { display: none; }
+}

@@ -49,7 +49,8 @@ export function saveTranslation(text,direction,result,{mark=false,ifMissing=fals
     if (ifMissing && existing) return false;
     const marked=mark || existing?.marked || false;
     if (marked && !existing?.marked && rows.filter(row=>row.marked).length >= MARK_LIMIT) return false;
-    const saved={id,text,direction,result,marked,savedAt:Date.now()};
+    const saved={id,text,direction,result,marked,savedAt:Date.now(),
+      verification:result.source==='verified'?'reference':result.source==='rule'?'rule':'unreviewed'};
     const old=rows.filter(row=>row.id!==id).sort((a,b)=>a.savedAt-b.savedAt);
     store.put(saved);
     for (let i=0;i<Math.max(0,old.length+1-LIMIT);i++) {

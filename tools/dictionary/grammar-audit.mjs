@@ -24,6 +24,18 @@ for (const item of dataset('GRAMMAR_DATA')) {
 }
 const isQuestion=jp=>/[?？]\s*$|(?:ですか|ますか|ませんか|ましたか|ましょうか|くれるか|かな|のか|だろうか)[。.\s]*$/u.test(jp);
 const normalize=jp=>japaneseKey(jp).replace(/[。.!！？?»]+$/u,'');
+// Older lessons include composite examples with optional particles, placeholders
+// or conversational annotations. Record the edited equivalent shown in Q&A.
+const editedGuides=[
+  ['g4a_1','あの人（は）だれ','あの人は誰？'],
+  ['g4a_1','誕生日（は）いつ','誕生日、いつ？'],
+  ['g4a_1','日本人ですか。日本人','日本人？'],
+  ['g4a_1','明日（は）仕事','明日、仕事？'],
+  ['g4a_1','明後日（は）暇','明後日、暇？'],
+  ['g5b_4','田中さん（は）、いますか','あのう、田中さんはいますか。'],
+  ['g5b_5','Nはどこにいますか','田中さんはどこにいますか。'],
+  ['g13b_7','アパートのお金、少しだけ待って','家賃の支払いを少し待ってくださいませんか。'],
+];
 const grammarRows=[];
 for (const [id,{title,examples}] of topics) {
   const authored=new Set((QUESTIONS_BY_TOPIC.get(id) || []).map(row=>normalize(row.question[0])));
@@ -37,15 +49,16 @@ for (const [id,{title,examples}] of topics) {
       (/^(?:はい|いいえ|ええ|うん|ううん|そうです|いいですよ)/u.test(following[0]) || /câu trả lời/i.test(following[3] || ''));
     const written=normalize(jp);
     const related=[...authored].find(question=>question.length>=6 && written.includes(question));
+    const guide=editedGuides.find(([topic,fragment,answer])=>topic===id && jp.includes(fragment) && authored.has(normalize(answer)))?.[2];
     const state=authored.has(written) ? 'answered' : related ? 'matched-question-in-composite' :
-      adjacent ? 'existing-response-cue' : 'review';
-    grammarRows.push([id,title,jp,state]);
+      guide ? 'reviewed-with-guide' : adjacent ? 'existing-response-cue' : 'review';
+    grammarRows.push([id,title,jp,state,guide]);
     audited.set(id,true);
   }
   if (authored.size && !seen.size) grammarRows.push([id,title,'','authored-topic']);
 }
 const csv=line=>line.map(value=>'"'+String(value ?? '').replaceAll('"','""')+'"').join(',');
-if (process.argv[2]) writeFileSync(process.argv[2],[['topic','title','source_question','coverage'],...grammarRows].map(csv).join('\n')+'\n');
+if (process.argv[2]) writeFileSync(process.argv[2],[['topic','title','source_question','coverage','edited_guide'],...grammarRows].map(csv).join('\n')+'\n');
 
 
 console.log(JSON.stringify({topics:topics.size,topicsWithSourceQuestions:audited.size,
@@ -53,5 +66,6 @@ console.log(JSON.stringify({topics:topics.size,topicsWithSourceQuestions:audited
   answeredExactSource:grammarRows.filter(row=>row[3]==='answered').length,
   earlierAdjacentCue:grammarRows.filter(row=>row[3]==='existing-response-cue').length,
   compositeWithMatchingQuestion:grammarRows.filter(row=>row[3]==='matched-question-in-composite').length,
+  reviewedWithGuide:grammarRows.filter(row=>row[3]==='reviewed-with-guide').length,
   needsReview:grammarRows.filter(row=>row[3]==='review').length,
   authoredTopics:QUESTIONS_BY_TOPIC.size,authoredSets:QUESTION_SETS.length},null,2));

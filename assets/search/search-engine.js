@@ -3,7 +3,7 @@ import {EXTRA_WORDS} from './lexicon.js';
 import {makeLemma, generateForms} from './morphology.js';
 import {createSentenceAnalyzer} from './sentence-analyzer.js';
 import {glossParts,nearGloss} from './catalog-keys.js';
-import {HAS_HAN, HAS_JAPANESE, IS_KANA, IS_ROMAN, fold, hiragana, japaneseKey, oneEdit, plain,
+import {HAS_HAN, HAS_JAPANESE, IS_KANA, IS_ROMAN, fold, hiragana, japaneseKey, literalSpelling, oneEdit, plain,
   romanize, romanAliases, romanKey, suggestKana, wordPieces} from './text.js';
 
 const COURSES = new Map(SEARCH_LESSONS.map(item => [item.id,item]));
@@ -48,9 +48,10 @@ function indexEntry(entry, japanese, readings, vietnamese, roman = [], secondary
   const pronunciation = unique([...sound.map(romanize), ...roman].flatMap(romanAliases));
   const meanings = unique(vietnamese.map(fold));
   const glosses = entry.type==='vocab' ? unique(vietnamese.flatMap(glossParts)) : [];
+  const literals = entry.type==='vocab' ? unique(japanese.map(literalSpelling)) : [];
   const words = new Set(meanings.flatMap(value => value.split(/[^a-z0-9]+/g).filter(Boolean)));
   const context = unique(secondary.map(value => HAS_JAPANESE.test(value) ? japaneseKey(value) : fold(value)));
-  return {entry, forms:unique([...forms, ...sound]), pronunciation, meanings, glosses,
+  return {entry, forms:unique([...forms, ...sound]), pronunciation, meanings, glosses, literals,
     foldedGlosses:unique(glosses.map(fold)), words, context,
     primaryWritten:entry.type === 'vocab' ? japaneseKey(entry.title) : '',
     primaryReading:entry.type === 'vocab' ? japaneseKey(entry.reading) : '', primaryRoman:romanKey(entry.romaji),
@@ -130,6 +131,9 @@ function scoreKeys(keys, query, exact, prefix, substring) {
 
 function rank(profile, query) {
   const {entry, forms, pronunciation, meanings, words, context} = profile;
+  if (query.literal && profile.literals.includes(query.literal)) {
+    return literalSpelling(entry.title)===query.literal ? 245 : 232;
+  }
   if (query.jp) {
     const direct = scoreKeys(forms, query.jp, 230, 190, query.jp.length >= 2 ? 120 : 0);
     if (direct) {
@@ -298,11 +302,11 @@ export async function createSearchEngine(data, yieldWork) {
     const normalized = text.normalize('NFKC');
     if (!text) return {results:[], counts:{}, analysis:null};
     const query = {jp:HAS_JAPANESE.test(text) || numeric.test(normalized) ? japaneseKey(text) : '', latin:fold(text),
-      singleKanji:/^\p{Script=Han}$/u.test(normalized),
+      singleKanji:/^\p{Script=Han}$/u.test(normalized), literal:literalSpelling(normalized),
       roman:IS_ROMAN.test(normalized) ? romanKey(normalized) : ''};
     const accented=normalized.toLocaleLowerCase('vi');
     if (accented!==query.latin) query.accented=glossParts(accented)[0];
-    if (!query.jp && !/[a-z0-9]/.test(query.latin)) return {results:[], counts:{}, analysis:null};
+    if (!query.jp && !query.literal && !/[a-z0-9]/.test(query.latin)) return {results:[], counts:{}, analysis:null};
     const intent = !query.jp && INTENT_RULES.find(([pattern]) => pattern.test(query.latin))?.[1];
     let analysis = intent ? null : analyzer.analyze(text);
     const dynamic = catalog && !intent ? await catalog.lookup(text,analysis) : null;
