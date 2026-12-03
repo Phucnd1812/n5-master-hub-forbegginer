@@ -97,7 +97,7 @@
     const variables={bg,surface,text,muted,accent,'accent-strong':accent,'on-accent':ink,'accent-soft':accentSoft,
       'surface-soft':soft,'surface-elevated':elevated,border,focus:accent,'chrome-top':bg,sky:accent,
       'studio-glass':blend(glass,bg,value.transparency*.004),'studio-highlight':accentSoft,
-      'studio-blur':value.blur+'px','studio-depth':String(value.depth/100),
+      'studio-blur':value.blur+'px','studio-depth':String(value.depth/100),'studio-opacity':String(100-value.transparency*.18)+'%',
       'panel-radius':value.radius+'px','card-radius':Math.round(value.radius*.85)+'px',
       'control-radius':Math.max(4,Math.round(value.radius*.55))+'px',
       'photo':value.wallpaper==='photo'&&value.image?'url("'+value.image+'")':'none'};
@@ -126,6 +126,8 @@
     if (!container) return;
     const {order,hidden}=snapshot();
     const blocks=new Map([...container.querySelectorAll('[data-n5-widget]')].map(node=>[node.dataset.n5Widget,node]));
+    const customized=hidden.length>0 || order.some((id,index)=>id!==defaults.order[index]);
+    container.toggleAttribute('data-n5-arranged',customized);
     for (const id of order) {
       const block=blocks.get(id);
       if (!block) continue;

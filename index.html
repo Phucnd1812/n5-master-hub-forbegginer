@@ -4403,13 +4403,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         ['form','jlpt'].includes(event.type) && ['write','choice','quiz'].includes(event.drill) &&
         typeof event.correct==='boolean' && Number.isFinite(event.at)) : [];
       const common={id:data.id,revision:data.revision,started:data.started,index,finished,pending};
-      const answers=Array.isArray(grades)&&grades.length<=items.length&&grades.every(value=>typeof value==='boolean');
+      const answers=Array.isArray(grades)&&grades.length<=items.length&&grades.every(value=>
+        value && typeof value.correct==='boolean' && typeof value.entered==='string' && value.entered.length<=700);
       if (view==='formPractice') {
         const lesson=FORM_LESSONS.find(lesson=>lesson.id===data.lesson);
         const rows=items.map(i=>lesson?.rows[i]);
-        if (!answers || !lesson || !rows.every(Boolean)) return null;
+        if (!answers || !lesson || !items.every(Number.isInteger) || !rows.every(Boolean)) return null;
         return {...common,lesson,items:rows,mode:data.mode==='choice'?'choice':'input',
-          results:grades.map((correct,i)=>({row:rows[i],correct})),choice:Array.isArray(data.choice)?data.choice.filter(v=>typeof v==='string').slice(0,4):null};
+          results:grades.map((result,i)=>({...result,row:rows[i]})),choice:Array.isArray(data.choice)?data.choice.filter(v=>typeof v==='string').slice(0,4):null};
       }
       if (view==='conjugation') {
         if (!answers) return null;
@@ -4424,7 +4425,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             choices:Array.isArray(stored.choices)?stored.choices.filter(v=>typeof v==='string').slice(0,4):null};
         });
         if (!questions.every(Boolean)) return null;
-        return {...common,questions,results:grades.map((correct,i)=>({question:questions[i],correct}))};
+        return {...common,questions,results:grades.map((result,i)=>({...result,question:questions[i]}))};
       }
       if (!['exam','practice'].includes(data.mode) || !Number.isFinite(data.deadline) ||
           !items.every(q=>q && ['vocab','grammar','listening','reading'].includes(q.type) &&
@@ -4443,9 +4444,9 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const {id,started,finished,index,pending}=session;
       let content;
       if (view==='formPractice') content={lesson:session.lesson.id,mode:session.mode,
-        items:session.items.map(row=>session.lesson.rows.indexOf(row)),grades:session.results.map(row=>row.correct),choice:session.choice};
+        items:session.items.map(row=>session.lesson.rows.indexOf(row)),grades:session.results.map(({correct,entered})=>({correct,entered})),choice:session.choice};
       else if (view==='conjugation') content={items:session.questions.map(question=>({id:question.item.id,
-        targetKey:question.targetKey,choices:question.choices})),grades:session.results.map(row=>row.correct)};
+        targetKey:question.targetKey,choices:question.choices})),grades:session.results.map(({correct,entered})=>({correct,entered}))};
       else content={items:session.questions,mode:session.mode,deadline:session.deadline,selected:session.selected,
         checked:[...session.checked],marked:[...session.marked],showMap:session.showMap};
       const revision=session.revision+1;
@@ -4564,10 +4565,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           <p lang="ja" class="n5-practice-word">${studyEscape(prompt)}</p>
           ${answered?`<div class="n5-practice-result" data-correct="${result.correct}" role="status">
             <h3>${result.correct?'Chính xác':'Cần ôn lại'}</h3><p lang="ja">${studyEscape(prompt)} → ${studyEscape(row[1])}</p>
+            ${result.correct?'':`<p>Bạn đã trả lời <span lang="ja">${studyEscape(result.entered)}</span></p>`}
             <p>${studyEscape(row[2] || lesson.usage)}</p></div>
             <button type="button" data-primary onclick="nextFormPractice()">${session.index+1===session.items.length?'Xem tổng kết':'Câu tiếp theo'}</button>`:
           options?`<div class="n5-practice-options">${options.map((value,i)=>`<button type="button" lang="ja" onclick="checkFormPractice(${i})">${studyEscape(value)}</button>`).join('')}</div>`:
-          '<form class="n5-learning-form" onsubmit="event.preventDefault();checkFormPractice()"><label>Đáp án<input id="formPracticeAnswer" lang="ja" autocomplete="off" required></label><button data-primary>Kiểm tra</button></form>'}
+          '<form class="n5-learning-form" onsubmit="event.preventDefault();checkFormPractice()"><label>Đáp án<input id="formPracticeAnswer" lang="ja" maxlength="700" autocomplete="off" required></label><button data-primary>Kiểm tra</button></form>'}
           <details class="n5-learning-options"><summary>Gợi ý</summary><p>${studyEscape(lesson.usage)}</p></details></section>`;
       } else {
         body=`<section class="n5-learning-body"><form class="n5-learning-form" onsubmit="event.preventDefault(); startFormPractice(this)">
@@ -4588,7 +4590,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function checkFormPractice(choice) {
-      const entered=Number.isInteger(choice) ? formSession?.choice?.[choice] : document.getElementById('formPracticeAnswer')?.value.trim();
+      const entered=Number.isInteger(choice) ? formSession?.choice?.[choice] : document.getElementById('formPracticeAnswer')?.value.trim().slice(0,700);
       const requested=formSession;
       if (!entered) return;
       return window.n5Practice.lock(async()=>{
@@ -4596,7 +4598,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       if (session!==requested || !practiceCurrent('formPractice',session) || session.finished || session.results.length>session.index) return;
       const row=session.items[session.index];
       const correct=formAnswerMatches(entered,row[1]);
-      session.results.push({row,correct});
+      session.results.push({row,correct,entered});
       const originalIndex=session.lesson.rows.indexOf(row);
       const id='form_'+session.lesson.id+'_'+originalIndex;
       practiceGrade(session,session.index,id,'form',session.choice?'choice':'write',correct,session.lesson.id,
@@ -4956,6 +4958,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         ['formPractice','repeat-2','Luyện chia thể'],['translator','languages','Dịch Nhật – Việt'],
         ['grammarChecker','spell-check','Kiểm tra câu'],['handwriting','pen-line','Viết tay Kanji'],
       ];
+      const resumable=[
+        ['formPractice',formSession,'Tiếp tục luyện chia thể'],
+        ['conjugation',verbSession,'Tiếp tục chia động từ'],
+        ['mockExam',mockExamSession,'Mở phiên JLPT đang dở'],
+      ].filter(([,session])=>session && !session.finished);
       container.innerHTML = `
         <div id="dashboardPage" class="n5-bento">
           <header class="n5-bento-heading">
@@ -4987,6 +4994,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
                 <button class="n5-native-action" type="button" onclick="resumeLearningPosition()">Mở bài học gần nhất ${icon('arrow-right')}</button>
               </div>` :
               `<div class="n5-resume-card"><p>Vị trí học sẽ được lưu khi bạn mở bài.</p>${go('vocab','Học từ vựng','arrow-right')}</div>`}
+            ${resumable.length?`<div class="n5-bento-links" aria-label="Phiên luyện đang dở">
+              ${resumable.map(([view,,label])=>go(view,label,'arrow-right')).join('')}</div>`:''}
             ${window.n5SmartStudy?.homeHtml() || ''}
           </section>
 
@@ -5033,7 +5042,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             ${go('analytics','Thống kê','arrow-up-right')}
           </section>
         </div>`;
-      window.n5Appearance.layout(container.querySelector('#dashboardPage'));
+      window.n5Appearance?.layout(container.querySelector('#dashboardPage'));
       window.n5Workspace?.renderPins();
       window.n5Workspace?.renderRecentTranslations(container.querySelector('[data-n5-recent-translations]'));
     }
@@ -7415,11 +7424,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           <p class="n5-practice-word" lang="ja">${studyEscape(c.forms.masu)}</p><p>${studyEscape(c.item.vi)}</p>
           ${grade?`<div class="n5-practice-result" data-correct="${grade.correct}" role="status"><h3>${grade.correct?'Chính xác':'Cần ôn lại'}</h3>
             <p lang="ja">${studyEscape(c.forms.masu)} → ${studyEscape(c.forms.dict)} → ${studyEscape(c.expected)}</p>
+            ${grade.correct?'':`<p>Bạn đã trả lời <span lang="ja">${studyEscape(grade.entered)}</span></p>`}
             <p>${studyEscape(c.forms.explanation)}</p></div>
             <button data-primary type="button" onclick="nextVerbChallenge()">${session.index+1===session.questions.length?'Tổng kết':'Câu tiếp theo'}</button>`:
             c.choices?.length>2?`<div class="n5-practice-options">${c.choices.map((value,index)=>`
               <button type="button" lang="ja" onclick="checkVerbAnswer(${index})">${studyEscape(value)}</button>`).join('')}</div>`:
-            '<form class="n5-learning-form" onsubmit="event.preventDefault();checkVerbAnswer()"><label>Đáp án<input id="verbAnswerInput" lang="ja" required autocomplete="off"></label><button data-primary>Kiểm tra đáp án</button></form>'}
+            '<form class="n5-learning-form" onsubmit="event.preventDefault();checkVerbAnswer()"><label>Đáp án<input id="verbAnswerInput" lang="ja" maxlength="700" required autocomplete="off"></label><button data-primary>Kiểm tra đáp án</button></form>'}
           <details class="n5-learning-options"><summary>Gợi ý</summary><p>Xác định nhóm và âm cuối của động từ trước khi đổi sang dạng được yêu cầu.</p></details></section>`;
       }
       container.innerHTML=`<div class="n5-learning-page"><header class="n5-learning-header"><h1>Luyện chia động từ</h1></header>${body}</div>`;
@@ -7430,14 +7440,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
     function checkVerbAnswer(choice) {
       const requested=verbSession;
-      const answer=Number.isInteger(choice) ? requested?.questions[requested.index]?.choices?.[choice] : document.getElementById('verbAnswerInput')?.value.trim();
+      const answer=Number.isInteger(choice) ? requested?.questions[requested.index]?.choices?.[choice] : document.getElementById('verbAnswerInput')?.value.trim().slice(0,700);
       if (!answer) return;
       return window.n5Practice.lock(async()=>{
       const session=verbSession;
       if (session!==requested || !practiceCurrent('conjugation',session) || session.finished || session.results[session.index]) return;
       const c=session.questions[session.index];
       const correct=formAnswerMatches(answer,c.expected)||formAnswerMatches(kanaToRomaji(answer),c.expected);
-      session.results.push({question:c,correct});
+      session.results.push({question:c,correct,entered:answer});
       const id='verb_'+c.item.id+'_'+c.targetKey;
       practiceGrade(session,session.index,id,'form',Number.isInteger(choice)?'choice':'write',correct,c.targetKey,
         !correct?{id,type:'conjugation',question:c.forms.masu+' → '+c.targetLabel,chosenAnswer:answer,
@@ -7514,6 +7524,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             ${typeof window.speechSynthesis?.pause==='function'?'<button type="button" onclick="speechSynthesis.pause()">Tạm dừng</button><button type="button" onclick="speechSynthesis.resume()">Nghe tiếp</button>':''}
             <label>Tốc độ <select onchange="changeListeningSpeed(this.value)">${[0.6,0.8,1,1.2].concat([state.ttsRate]).filter((rate,index,all)=>all.indexOf(rate)===index).sort((a,b)=>a-b)
               .map(rate=>`<option value="${rate}" ${state.ttsRate===rate?'selected':''}>${rate}×</option>`).join('')}</select></label>
+            <span class="sr-only" role="status" data-audio-status></span>
           </div><p>Giọng đọc tổng hợp (TTS) tiếng Nhật của thiết bị.</p>
           <div class="n5-reading-stack">
             <details class="n5-learning-options" ${listeningTranscriptVisible?'open':''} ontoggle="listeningTranscriptVisible=this.open"><summary>Phụ đề tiếng Nhật</summary>
@@ -7527,7 +7538,9 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function playListeningAudio(control) {
       const player=control.closest('.n5-audio-controls');
       playAudioInLanguage(currentListeningPassage().audio,'ja-JP',playing=>{
-        if (player.isConnected) player.toggleAttribute('data-speaking',playing);
+        if (!player.isConnected) return;
+        player.toggleAttribute('data-speaking',playing);
+        player.querySelector('[data-audio-status]').textContent=playing?'Đang phát':'Đã dừng phát';
       });
     }
     function changeListeningSpeed(value) {

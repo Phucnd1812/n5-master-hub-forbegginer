@@ -61,10 +61,10 @@ export function mountAppearanceStudio(root) {
       '<label>Ảnh cá nhân trên thiết bị<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>'+
       '<button type="button" data-studio-action="removePhoto">Bỏ ảnh cá nhân</button>')+
     panel('Dashboard','<ul data-widget-settings></ul><button type="button" data-studio-action="layout">Khôi phục bố cục</button>')+
-    '<div class="n5-studio-actions"><button data-studio-action="apply" type="submit">Áp dụng</button>'+
+    '<div class="n5-studio-actions"><button class="n5-studio-peek" type="button" data-studio-action="preview">Xem trước</button><button data-studio-action="apply" type="submit">Áp dụng</button>'+
     '<button type="button" data-studio-action="cancel">Hủy thay đổi</button><button type="button" data-studio-action="reset">Khôi phục mặc định</button></div>'+
     '<p role="status" data-studio-status></p></form>'+
-    '<section class="n5-studio-sample" aria-label="Xem trước giao diện"><h2>Xem trước</h2>'+
+    '<section class="n5-studio-sample" aria-label="Xem trước giao diện"><h2 tabindex="-1">Xem trước</h2>'+
     '<label>Màn hình<select data-studio-sample-select><option value="dashboard">Tổng quan</option><option value="vocab">Từ vựng</option>'+
     '<option value="kanji">Kanji</option><option value="grammar">Ngữ pháp</option><option value="flashcard">Flashcard</option></select></label>'+
     '<div class="n5-studio-stage"><div class="n5-studio-content"></div><nav aria-label="Xem trước thanh điều hướng"><span>Tổng quan</span><span>Tra cứu</span><span>Học</span></nav></div>'+
@@ -169,6 +169,9 @@ export function mountAppearanceStudio(root) {
       (row.querySelector('[data-move="'+direction+'"]:enabled')||row.querySelector('input')).focus();
     }
     switch (button.dataset.studioAction) {
+      case 'preview':
+        root.querySelector('.n5-studio-sample h2').focus();
+        break;
       case 'cancel':
         photoRequest++;
         value=app.snapshot();reading=readReading();motion=window.n5Effects.getMode();

@@ -48,12 +48,13 @@ html:root[data-n5-custom-glass] :is(#sidebar,#mainLayout > header,#mobileBottomN
   box-shadow: 0 5px 20px rgb(20 29 45 / calc(.18 * var(--n5-studio-depth)));
 }
 html:root[data-n5-custom-glass][data-n5-effects=full] :is(#mainLayout > header,#mobileBottomNav,.n5-lookup-dialog-head) {
+  background: color-mix(in srgb,var(--n5-studio-glass) var(--n5-studio-opacity),transparent) !important;
   -webkit-backdrop-filter: blur(var(--n5-studio-blur)) !important;
   backdrop-filter: blur(var(--n5-studio-blur)) !important;
 }
 @media (max-width: 767px) and (prefers-reduced-transparency: no-preference) {
   html:root[data-n5-custom-glass]:not([data-n5-effects=performance]) #mobileBottomNav {
-    background: color-mix(in srgb,var(--n5-studio-glass) 94%,transparent) !important;
+    background: color-mix(in srgb,var(--n5-studio-glass) var(--n5-studio-opacity),transparent) !important;
     -webkit-backdrop-filter: blur(min(3px,var(--n5-studio-blur))) !important;
     backdrop-filter: blur(min(3px,var(--n5-studio-blur))) !important;
   }
@@ -96,6 +97,16 @@ html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary {
   background: var(--n5-accent-strong) !important;
 }
 html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary > :is(h2,p) { color: var(--n5-on-accent); }
+#dashboardPage.n5-bento .n5-bento-categories .dashboard-feature-card {
+  color: var(--n5-text) !important;
+  background: var(--n5-surface) !important;
+  border-color: var(--n5-border) !important;
+  box-shadow: none !important;
+}
+#dashboardPage.n5-bento .n5-bento-primary :is(button,a):focus-visible { outline-color:#fff; }
+html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary :is(button,a):focus-visible {
+  outline-color:var(--n5-on-accent);
+}
 #dashboardPage.n5-bento .n5-bento-primary::after {
   content:"";
   position: absolute;
@@ -109,8 +120,9 @@ html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary > :i
   opacity:.08;
   pointer-events:none;
 }
-.n5-bento-primary .n5-japanese-title {
-  font-family: var(--n5-font-japanese) !important;
+html:root #dashboardPage .n5-bento-primary .n5-japanese-title {
+  /* The short cover title uses the device font, so opening Home needs no course font subset. */
+  font-family: "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif !important;
   font-size: clamp(.8rem,1.5vw,1rem);
   letter-spacing: .16em;
   margin: 0;
@@ -121,6 +133,10 @@ html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary > :i
   border-style: dashed;
 }
 #dashboardPage [data-n5-widget][hidden] { display: none !important; }
+@media (min-width: 768px) {
+  #dashboardPage.n5-bento[data-n5-arranged] .n5-bento-primary { grid-column: 1/-1;min-height:14rem; }
+  #dashboardPage.n5-bento[data-n5-arranged] [data-n5-widget] { grid-column: span 6; }
+}
 #mainContainer[data-n5-page=vocab] :is(.n5-word-detail,td:first-child .font-jp) { font-weight: 760; letter-spacing: -.02em; }
 #mainContainer[data-n5-page=vocab] tbody td { border-bottom-color: var(--n5-border); }
 #mainContainer[data-n5-page=kanji] [data-n5-study-card=kanji] .kanji-stroke-box {
@@ -205,6 +221,11 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
 .n5-studio-controls li button { min-width:36px;margin:.15rem; }
 .n5-studio-controls [role=status] { color:var(--n5-muted);margin-top:.5rem;min-height:1.5em; }
 .n5-studio-sample { display:grid;gap:.65rem; }
+.n5-studio-sample h2 { scroll-margin-top:5rem; }
+.n5-studio-peek { display:none; }
+@media (min-width: 621px) {
+  .n5-studio-sample { position:sticky;top:1rem; }
+}
 .n5-studio-stage {
   display:grid;
   color:var(--n5-text);
@@ -239,11 +260,16 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
   padding:.65rem;
   border-radius:var(--n5-control-radius);
 }
-.n5-studio-stage nav { display:flex;justify-content:space-around;flex-wrap:wrap;gap:.3rem;font-size:.72rem;background:var(--n5-studio-glass);border-radius:var(--n5-control-radius);padding:.55rem; }
+.n5-studio-stage nav { display:flex;justify-content:space-around;flex-wrap:wrap;gap:.3rem;font-size:.72rem;background:color-mix(in srgb,var(--n5-studio-glass) var(--n5-studio-opacity),transparent);
+  box-shadow:0 5px 12px rgb(20 29 45 / calc(.22 * var(--n5-studio-depth)));-webkit-backdrop-filter:blur(min(3px,var(--n5-studio-blur)));backdrop-filter:blur(min(3px,var(--n5-studio-blur)));border-radius:var(--n5-control-radius);padding:.55rem; }
+@media (prefers-reduced-transparency:reduce) {
+  .n5-studio-stage nav {-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--n5-surface);}
+}
 .n5-studio-stage li { padding-block:.3rem;border-bottom:1px solid var(--n5-border); }
 .n5-studio-stage small { color:var(--n5-muted); }
 .n5-studio-stage .n5-sample-kanji { font-size:calc(3rem * var(--studio-jp)); }
 @media (max-width: 620px) {
   .n5-studio-grid { grid-template-columns:minmax(0,1fr); }
   .n5-studio-sample { grid-row:1; }
+  .n5-studio-peek { display:inline-block; }
 }
