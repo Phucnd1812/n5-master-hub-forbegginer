@@ -78,7 +78,7 @@ const ledger = raw.audit.map(([level,id,jp,kana,jm,verified])=>{
   return [level,id,jp,kana,jm,baseItem?'yes':'no',baseItem?.vi?'yes':'no',verified?'yes':'pending',row[4] || baseItem?.vi ? 'yes':'pending'];
 });
 const csvLine = row => row.map(value=>'"'+String(value??'').replaceAll('"','""')+'"').join(',');
-writeFileSync(join(repo,'docs/v5.52.5-coverage.csv'),[
+if (process.argv[4]) writeFileSync(resolve(process.argv[4]),[
   ['level','reference_id','written','reading','JMdict_id','before_exact','before_VI','JMdict_verified','combined_VI'],...ledger,
 ].map(csvLine).join('\n')+'\n');
 const beforeRows = old.rows.map(makeLemma);

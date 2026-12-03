@@ -1,4 +1,4 @@
-const RELEASE = '5.54.1';
+const RELEASE = '5.54.2';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -166,7 +166,16 @@ self.addEventListener('fetch', event => {
       event.respondWith(cachedOrNetwork(request.url,request)); return;
     }
 
-    if (url.origin===root.origin && url.pathname.startsWith(root.pathname) && !url.search &&
+    if (url.origin===root.origin && url.pathname.startsWith(root.pathname) &&
+        /^words\/(?:h-[a-f0-9]{2}|r-[a-z0-9]{1,2}|v-[a-z0-9]{2}|d-[0-9]{1,2})\.json$/.test(shard) && url.search==='?v=2') {
+      event.respondWith((async()=>{
+        const response=await cachedOrNetwork(request.url,request,false,dictionaryCache).catch(()=>null);
+        if (response?.ok) return response;
+        // Keep previously downloaded shards usable after an offline upgrade.
+        url.search='';
+        return await caches.match(url.href,{cacheName:dictionaryCache}) || response || Response.error();
+      })());
+    } else if (url.origin===root.origin && url.pathname.startsWith(root.pathname) && !url.search &&
         /^(?:words\/(?:h-[a-f0-9]{2}|[rv]-[a-z0-9]{2})|(?:kanji|strokes)\/[a-f0-9]{2})\.json$/.test(shard)) {
       event.respondWith(cachedOrNetwork(request.url,request,false,dictionaryCache));
     }

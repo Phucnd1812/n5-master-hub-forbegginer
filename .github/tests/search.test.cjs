@@ -165,7 +165,7 @@ test('deep grammar covers every old ID, authored answers, examples and learning 
   for (const guide of GRAMMAR_GUIDES) {
     assert.equal(GUIDE_DISTRACTORS[guide.id]?.length,guide.exercise[1].length - 1,guide.id);
   }
-  assert.equal(COMPARISONS.length,19);
+  assert.equal(COMPARISONS.length,21);
   const known = new Set([...COURSE,...EXTENSIONS].map(row => row[0]).concat(GRAMMAR_GUIDES.map(guide => guide.id)));
   function exercise([prompt,...choices]) {
     assert(prompt);

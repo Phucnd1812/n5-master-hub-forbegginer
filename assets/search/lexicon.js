@@ -12,6 +12,7 @@ export const EXTRA_WORDS = [
   ['行く','いく','đi','Động từ nhóm I'],
   ['飲む','のむ','uống','Động từ nhóm I'],
   ['終わる','おわる','kết thúc','Động từ nhóm I'],
+  ['せっかく','せっかく','đã cất công; đã có dịp; hiếm khi có cơ hội','Phó từ'],
   ['呼ぶ','よぶ','gọi; mời','Động từ nhóm I']
 ];
 export const CURATED_SENTENCES = [
@@ -62,6 +63,8 @@ export const FUNCTION_WORDS = [
   ['しかし','shikashi','','Nối đối chiếu: tuy nhiên.'],
   ['でも','demo','','Nhưng hoặc ngay cả, tùy chỗ đứng.'],
   ['ので','node','compare:reasons','Lý do: vì, do.'],
+  ['のに','noni','g4b_8','Nối hai vế có kết quả trái kỳ vọng.'],
+  ['ように','youni','compare:purpose','Mục đích, cách thức hoặc hướng tới một trạng thái, tùy vị ngữ.'],
   ['について','nitsuite','','Về một chủ đề.'],
   ['ために','tameni','','Chỉ mục đích hoặc nguyên nhân.'],
   ['ながら','nagara','simultaneous','Sau thân động từ, nối hai việc đồng thời. Trong một số cách nói còn mang ý nhượng bộ.'],
@@ -83,7 +86,7 @@ const JMDICT_POS = {
   I:'Động từ nhóm I', II:'Động từ nhóm II', III:'Động từ nhóm III',
   i:'Tính từ い', na:'Tính từ な', n:'Danh từ', pn:'Đại từ', adv:'Phó từ', conj:'Liên từ',
   nvs:'Danh động từ する', adjno:'Tính từ dùng với の', adjpn:'Từ bổ nghĩa', adjn:'Tính từ', other:'Từ loại chờ xác minh',
-  exp:'Cụm từ', prt:'Trợ từ', int:'Thán từ', ctr:'Lượng từ', suf:'Hậu tố', pref:'Tiền tố', verb:'Động từ',
+  exp:'Cụm từ', aux:'Trợ động từ', prt:'Trợ từ', int:'Thán từ', ctr:'Lượng từ', suf:'Hậu tố', pref:'Tiền tố', verb:'Động từ',
   proper:'Tên riêng',
 };
 const INFLECTING_TAGS = new Set(['I','II','III','i','na']);

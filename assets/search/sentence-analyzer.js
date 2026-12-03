@@ -80,16 +80,19 @@ function tokenize(source, isRoman, lexicon, lengths, original) {
       const key = source.slice(i, end);
       const matches = lexicon.get(key);
       if (!matches) continue;
-      for (let rank = 0; rank < matches.length && rank < PREVIEW_ALTERNATIVES; rank++) {
+      for (let rank = 0; rank < matches.length; rank++) {
         const token = matches[rank];
+        if (rank>=PREVIEW_ALTERNATIVES && token.kind!=='function') continue;
         if (run && (token.kind === 'function' || !HAS_KATAKANA.test(token.jp) &&
             !(romanOnlyReading && i === 0 && end === run[1]))) continue;
         const previous = best[i].part;
         const anchoredMarker = CASE_MARKERS.has(token.jp) && previous?.kind === 'word' &&
           !previous.form && PERSONAL_CONTEXT.test(previous.pos);
         const contextualGreeting = !isRoman && end < source.length && /^(?:今日は|今晩は)$/.test(key) && token.jp === key;
+        const connective = token.kind==='function' && /^(?:ように|のに)$/u.test(token.jp);
+        const followsPredicate=previous?.form || /^[IV]+$/.test(previous?.ref?.lemma.group || '');
         const cost = token.kind === 'function'
-          ? (anchoredMarker ? .25 : i > 0 ? .79 : 2.25)
+          ? (anchoredMarker ? isRoman ? .10 : .25 : connective && followsPredicate ? .25 : i > 0 ? .79 : 2.25)
           : Math.max(.30, 1.80 - token.weight / 5) - Math.min(10, length) * 0.025 -
             (!isRoman && token.written === key && HAS_HAN.test(key) ? .18 : 0) +
             (token.form?.key.endsWith('Te') && token.form.key !== 'negativeTe' ? .30 : 0) +
@@ -154,7 +157,10 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
     }
     if (position === matches.length) matches.push(token);
     else matches.splice(position,0,token);
-    if (matches.length > ALTERNATIVE_CAP) matches.pop();
+    if (matches.length > ALTERNATIVE_CAP) {
+      const weakestWord=matches.findLastIndex(candidate=>candidate.kind!=='function');
+      matches.splice(weakestWord<0 ? matches.length-1 : weakestWord,1);
+    }
   }
 
   function add(token,spellings,readings) {
@@ -324,7 +330,10 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
       part.alternatives?.some(option => option.lemma.jp !== part.lemma?.jp || option.lemma.kana !== part.lemma?.kana));
     const candidate = !unknownUnits && !ambiguousReading ?
       (isRoman ? curatedRoman.get(romanKey(source)) : !HAS_HAN.test(source) ? curatedKana.get(phraseKey(source)) : null) : null;
-    const example = isJapanese && curatedJP.get(phraseKey(source)) ||
+    const reference=isJapanese && curatedJP.get(phraseKey(source));
+    const questionEnd=text=>/[?？]\s*$/u.test(text);
+    const example = reference && (!questionEnd(source) || questionEnd(reference.jp) ||
+      /(?:ですか|ますか|ませんか|ましたか)[。.]?$/u.test(reference.jp)) && reference ||
       (isRoman && /[?？!]$/.test(source) ? null : candidate);
     if (unknownUnits || publicParts.some(part => part.kind === 'word' && !part.kana)) {
       notes.push('Một số đoạn nằm ngoài kho dữ liệu hoặc chưa có cách đọc. Phần nhận diện được chỉ mang tính tham khảo.');

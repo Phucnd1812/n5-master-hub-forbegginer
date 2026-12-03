@@ -35,7 +35,10 @@ for (const [id,{title,examples}] of topics) {
     const following=examples[index+1];
     const adjacent=following && !isQuestion(following[0]) &&
       (/^(?:はい|いいえ|ええ|うん|ううん|そうです|いいですよ)/u.test(following[0]) || /câu trả lời/i.test(following[3] || ''));
-    const state=authored.has(normalize(jp)) ? 'answered' : adjacent ? 'existing-response-cue' : 'review';
+    const written=normalize(jp);
+    const related=[...authored].find(question=>question.length>=6 && written.includes(question));
+    const state=authored.has(written) ? 'answered' : related ? 'matched-question-in-composite' :
+      adjacent ? 'existing-response-cue' : 'review';
     grammarRows.push([id,title,jp,state]);
     audited.set(id,true);
   }
@@ -49,5 +52,6 @@ console.log(JSON.stringify({topics:topics.size,topicsWithSourceQuestions:audited
   sourceQuestions:grammarRows.filter(row=>row[2]).length,
   answeredExactSource:grammarRows.filter(row=>row[3]==='answered').length,
   earlierAdjacentCue:grammarRows.filter(row=>row[3]==='existing-response-cue').length,
+  compositeWithMatchingQuestion:grammarRows.filter(row=>row[3]==='matched-question-in-composite').length,
   needsReview:grammarRows.filter(row=>row[3]==='review').length,
   authoredTopics:QUESTIONS_BY_TOPIC.size,authoredSets:QUESTION_SETS.length},null,2));

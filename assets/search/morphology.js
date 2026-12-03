@@ -78,6 +78,8 @@ const FORM_LABELS = {
   negativePast:'Thể thường quá khứ phủ định なかった', te:'Thể て', past:'Thể thường quá khứ た',
   potential:'Thể khả năng', passive:'Thể bị động',
   causative:'Thể sai khiến', causativePassive:'Thể sai khiến bị động',
+  causativeNegativeBa:'Điều kiện phủ định với thể sai khiến',
+  causativeDuty:'Nghĩa vụ với thể sai khiến', causativeDutyPolite:'Nghĩa vụ với thể sai khiến, lịch sự',
   volitional:'Thể ý chí', mashou:'Thể ý chí lịch sự',
   imperative:'Thể mệnh lệnh', ba:'Điều kiện ～ば', tara:'Điều kiện ～たら', negativeBa:'Điều kiện phủ định ～なければ',
   duty:'Nghĩa vụ ～なければならない', dutyPolite:'Nghĩa vụ ～なければなりません',
@@ -92,6 +94,17 @@ const FORM_LABELS = {
   permitShort:'Cho phép ～ていい',
   negativeRequest:'Yêu cầu phủ định ～ないでください', permit:'Cho phép ～てもいい', permitPolite:'Cho phép ～てもいいです',
   permitQuestion:'Xin phép ～てもいいですか', optional:'Không bắt buộc ～なくてもいい',
+  prepare:'Chuẩn bị trước ～ておく', preparePolite:'Chuẩn bị trước, lịch sự ～ておきます',
+  preparePast:'Đã làm trước ～ておいた',
+  finish:'Hoàn tất hoặc tiếc nuối ～てしまう', finishPast:'Hoàn tất hoặc tiếc nuối, quá khứ ～てしまった',
+  finishPolite:'Hoàn tất hoặc tiếc nuối, lịch sự ～てしまいます',
+  finishPolitePast:'Hoàn tất hoặc tiếc nuối, lịch sự quá khứ ～てしまいました',
+  finishShort:'Hoàn tất hoặc tiếc nuối, rút gọn ～ちゃう／～じゃう',
+  finishShortPast:'Hoàn tất hoặc tiếc nuối, quá khứ rút gọn ～ちゃった／～じゃった',
+  continue:'Tiếp tục ～続ける', continueProgressive:'Vẫn đang tiếp tục ～続けている',
+  continueProgressivePolite:'Vẫn đang tiếp tục, lịch sự ～続けています',
+  receiveFavorPast:'Được người khác làm giúp, khiêm nhường ～ていただきました',
+  passiveProgressive:'Bị động ～られている', passiveProgressivePolite:'Bị động lịch sự ～られています',
   optionalPolite:'Không bắt buộc ～なくてもいいです', before:'Trước khi ～前に', after:'Sau khi ～後で',
   negativeDe:'Không làm việc trước ～ないで', negativeTe:'Phủ định nối vế ～なくて',
   progressivePlainPast:'～ていた', progressiveNegative:'～ていない', progressiveNegativePast:'～ていなかった',
@@ -123,6 +136,7 @@ const FORM_GRAMMAR = {
   masu:'masu', masen:'masu', mashita:'masu', masenPast:'masu', negative:'nai', negativePast:'nai',
   te:'te', past:'ta', potential:'potential', potentialKoto:'potential', potentialKotoPolite:'potential',
   passive:'passive', causative:'causative', causativePassive:'causative-passive',
+  causativeNegativeBa:'ba', causativeDuty:'obligation', causativeDutyPolite:'obligation',
   volitional:'volitional', mashou:'volitional', imperative:'imperative', ba:'ba', negativeBa:'ba', tara:'tara',
   simultaneous:'simultaneous', duty:'obligation', dutyPolite:'obligation', dutyNaito:'obligation', dutyNaitoPlain:'obligation', afterTe:'te-kara',
   experience:'experience', experiencePolite:'experience', desire:'desire', desirePolite:'desire', desireNegative:'desire',
@@ -133,6 +147,9 @@ const FORM_GRAMMAR = {
   dutyNakute:'obligation', dutyNakutePolite:'obligation',
   negativeNakya:'g11b_5', dutyNakya:'g11b_6',
   negativeDe:'compare:negative-connect', negativeTe:'compare:negative-connect', causativePassiveShort:'causative-passive',
+  prepare:'te-oku', preparePast:'te-oku', finish:'te-shimau', finishPast:'te-shimau', finishShort:'te-shimau', finishShortPast:'te-shimau',
+  continue:'verb-continue', continueProgressive:'verb-continue',
+  receiveFavorPast:'g13b_7', passiveProgressive:'passive',
   permit:'permission', permitShort:'permission', permitPolite:'permission', permitQuestion:'permission', optional:'optional', optionalPolite:'optional',
   invite:'g7c_5', propose:'g14a_1', justPast:'g10b_5', before:'g10a_2', after:'g10a_3',
 };
@@ -266,7 +283,7 @@ export function formSpellings(lemma,form) {
 
 for (const [key, [,,label]] of Object.entries(PERSON_SUFFIXES)) FORM_LABELS['person-'+key]=label;
 
-export function generateForms(lemma) {
+export function generateForms(lemma,{basic=false}={}) {
   const {forms, add, change} = formBuilder(lemma);
   if (!lemma.group) {
     for (const [key, meaning] of Object.entries(lemma.personSuffixes || {})) {
@@ -289,6 +306,7 @@ export function generateForms(lemma) {
   for (const [key, suffix] of [['masu','ます'], ['masen','ません'], ['mashita','ました'], ['masenPast','ませんでした'], ['mashou','ましょう']]) {
     attach(key, 'stem', suffix, 'Thêm ' + suffix + ' vào thân động từ trước ます.');
   }
+  if (basic) return forms;
   replace('negativePast','negative',2,'なかった','Đổi ない thành なかった.');
   replace('negativeBa','negative',2,'なければ','Đổi ない thành なければ.');
   replace('negativeNakya','negativeBa',4,'なきゃ','Rút なければ thành なきゃ trong hội thoại.');
@@ -317,6 +335,20 @@ export function generateForms(lemma) {
   attach('negativeRequest','negativeDe','ください','Thêm ください sau ないで để tạo lời yêu cầu phủ định.', 'ください', 'ないでください');
   attach('desirePolite','desire','です');
   replace('desireNegative','desire',1,'くない','Chia たい như tính từ い, đổi い thành くない.','たくない');
+  attach('prepare','te','おく','Thêm おく sau thể て để nói làm trước hoặc giữ nguyên trạng thái.');
+  replace('preparePolite','prepare',1,'きます','おく là động từ nhóm I. Đổi く thành き rồi thêm ます.');
+  replace('preparePast','prepare',1,'いた','Chia おく sang quá khứ おいた.');
+  attach('finish','te','しまう','Thêm しまう sau thể て để nói làm xong hoặc nêu kết quả đáng tiếc.');
+  replace('finishPast','finish',1,'った','Chia しまう sang quá khứ しまった.');
+  replace('finishPolite','finish',1,'います','Chia しまう sang thể lịch sự しまいます.');
+  replace('finishPolitePast','finish',1,'いました','Chia しまう sang thể lịch sự quá khứ しまいました.');
+  const voiced= forms.get('te').kana.endsWith('で');
+  replace('finishShort','finish',4,voiced ? 'じゃう' : 'ちゃう','Rút てしまう thành ちゃう, hoặc でしまう thành じゃう trong hội thoại.');
+  replace('finishShortPast','finishShort',1,'った','Chia dạng rút gọn sang quá khứ ～ちゃった／～じゃった.');
+  attach('continue','stem','続ける','Thêm 続ける vào thân trước ます để nói tiếp tục làm.', 'つづける');
+  replace('continueProgressive','continue',1,'ている','Đổi る của 続ける thành て rồi thêm いる.');
+  replace('continueProgressivePolite','continueProgressive',1,'ます','Chia いる sang thể lịch sự います.');
+  attach('receiveFavorPast','te','いただきました','Thêm dạng lịch sự quá khứ của いただく sau thể て để nói được người khác làm giúp.');
   for (const [key,parent,end,marker] of [
     ['progressivePolite','progressive','ます','ています'],
     ['progressivePast','progressive','ました','ていました'],
@@ -328,6 +360,9 @@ export function generateForms(lemma) {
   attach('progressivePoliteNegativePast','progressivePoliteNegative','でした','Thêm でした sau ません.','ていませんでした');
 
   if (forms.has('causative')) {
+    replace('causativeNegativeBa','causative',1,'なければ','Bỏ る của dạng sai khiến rồi thêm なければ.');
+    attach('causativeDuty','causativeNegativeBa','ならない','Thêm ならない để nêu nghĩa vụ.');
+    attach('causativeDutyPolite','causativeNegativeBa','なりません','Thêm なりません để nêu nghĩa vụ lịch sự.');
     replace('causativePassive','causative',1,'られる','Chia thể sai khiến như động từ nhóm II: bỏ る, thêm られる.');
     if (lemma.group === 'I' && !lemma.kana.endsWith('す')) {
       replace('causativePassiveShort','causativePassive',4,'される','Trong hội thoại, dạng nhóm I đuôi ～せられる thường rút thành ～される. Động từ đuôi す giữ ～せられる.');
@@ -344,6 +379,10 @@ export function generateForms(lemma) {
         replace(key + suffix,key,1,ending,'Dạng này chia như động từ nhóm II: bỏ る, thêm ' + ending + '.');
       }
     }
+  }
+  if (forms.has('passiveTe')) {
+    attach('passiveProgressive','passiveTe','いる','Thêm いる sau thể て của dạng bị động để nêu quá trình hoặc trạng thái kết quả.');
+    replace('passiveProgressivePolite','passiveProgressive',1,'ます','Đổi いる thành います để nói lịch sự.');
   }
   return forms;
 }
@@ -367,6 +406,7 @@ const STEP_MEANINGS = {
   dutyNakute:'Diễn đạt một việc phải làm.',
   dutyNakutePolite:'Diễn đạt một việc phải làm trong lời nói lịch sự.',
   potential:'Nói về khả năng thực hiện.',
+  causativeNegativeBa:'Nếu không khiến hoặc không cho ai thực hiện.',
   passive:'Nhìn hành động từ phía người hoặc vật chịu tác động.',
   causative:'Nêu việc khiến hoặc cho phép ai làm gì.',
   causativePassive:'Nêu việc một người bị bắt hoặc bị thúc phải làm.',
@@ -382,6 +422,11 @@ const MEANING_PREFIX = {
   dutyNaito:'phải ', dutyNaitoPlain:'phải ', afterTe:'sau khi ', simultaneous:'trong khi ',
   desire:'muốn ', desirePolite:'muốn ', desireNegative:'không muốn ', negative:'không ', negativePast:'đã không ',
   negativeBa:'nếu không ', experience:'đã từng ', experiencePolite:'đã từng ',
+  prepare:'làm trước việc ', preparePolite:'làm trước việc ', preparePast:'đã làm trước việc ',
+  finish:'làm xong hoặc lỡ ', finishPast:'đã làm xong hoặc lỡ ', finishPolite:'làm xong hoặc lỡ ',
+  finishPolitePast:'đã làm xong hoặc lỡ ', finishShort:'làm xong hoặc lỡ ', finishShortPast:'đã làm xong hoặc lỡ ',
+  continue:'tiếp tục ', continueProgressive:'đang tiếp tục ', continueProgressivePolite:'đang tiếp tục ',
+  receiveFavorPast:'đã được người khác giúp ',
   prohibition:'không được ', prohibitionPolite:'không được ', potential:'có thể ', potentialNegative:'không thể ',
   potentialNegativePast:'đã không thể ', past:'đã ', masen:'không ', mashita:'đã ', masenPast:'đã không ',
   permit:'được phép ', permitShort:'được phép ', permitPolite:'được phép ', permitQuestion:'có được phép ',
@@ -389,6 +434,7 @@ const MEANING_PREFIX = {
   progressiveNegative:'hiện không ', progressivePoliteNegative:'hiện không ', progressiveNegativePast:'lúc đó không ',
   progressivePoliteNegativePast:'lúc đó không ', passive:'bị/được ', causative:'khiến/cho phép ', causativePassive:'bị bắt ',
   causativePassiveShort:'bị bắt ', ba:'nếu ', tara:'nếu ', volitional:'định ', mashou:'hãy ', imperative:'hãy ',
+  causativeNegativeBa:'nếu không khiến/cho ', causativeDuty:'phải khiến/cho ', causativeDutyPolite:'phải khiến/cho ',
   request:'vui lòng ', adjNeg:'không ', adjNegPolite:'không ', adjPast:'đã ', adjPastPolite:'đã ',
   adjNegPast:'đã không ', adjNegPastPolite:'đã không ',
   optional:'không cần ', optionalPolite:'không cần ', negativeDe:'không ', negativeRequest:'xin đừng ',
@@ -447,6 +493,7 @@ export function describeForm(lemma, forms, key) {
   }
   const register = /Polite|masu|masen|mashita|mashou|masenPast/.test(key) ? 'Lịch sự' :
     /Short|Nakya/.test(key) ? 'Thường gặp trong hội thoại' :
+    key==='receiveFavorPast' ? 'Lịch sự, khiêm nhường' :
     key === 'imperative' ? 'Mệnh lệnh mạnh' :
     ['negative','past','negativePast','progressive','progressivePlainPast','progressiveNegative','progressiveNegativePast'].includes(key) ?
       'Thể thông thường' : '';

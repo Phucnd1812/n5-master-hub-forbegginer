@@ -65,7 +65,8 @@ export function createDictionaryCatalog(fetcher = fetch) {
 
   async function lookup(text,analysis) {
     const query = queryKeys(text);
-    const longSentence = query.runs.join('').length>7 || /[。！？]/u.test(text);
+    const analyzedSentence=analysis?.parts.some(part=>part.kind==='function' || part.form);
+    const longSentence = /[。！？]/u.test(text) || query.runs.join('').length>7 && analyzedSentence;
     // For a sentence the original index already knows the ordinary tokens.
     // Fetch only around gaps, while direct dictionary lookups search every matching shard.
     const unknown = longSentence && analysis?.parts

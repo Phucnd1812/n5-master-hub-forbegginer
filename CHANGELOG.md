@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.54.2 — Comprehensive Quality & Accuracy Update
+
+- Bổ sung 175 nghĩa Việt còn thiếu của danh sách N4 tham chiếu và nghĩa thông dụng đã đối chiếu. Thêm kiểm định từ điển tự động và baseline CI để chặn lỗi dữ liệu mới.
+- Tra tiếng Việt theo cụm trong lời giải thích, có ưu tiên khớp dấu và giữ riêng từ đồng âm. Bổ sung các cách viết có số và nhận diện trợ từ trong câu Romaji.
+- Giải thích dạng ghép với ～ておく, ～てしまう, ～続ける và ～ていただく. Dịch ngoại tuyến xử lý thêm mệnh đề bổ nghĩa, nhượng bộ, thời hạn và lời mời. Giữ Gemini tự động khi câu vượt phạm vi dịch cục bộ.
+- Bổ sung 22 bộ Hỏi & trả lời, đối chiếu ngữ pháp theo nguồn thông tin và mục đích. Xử lý thêm furigana dính khi dán và cho đánh dấu mục cần rà soát.
+- Bản nâng cấp PWA giữ gói từ điển cũ có sẵn khi ngoại tuyến. [Báo cáo kiểm định, benchmark và giới hạn](docs/v5.54.2-review.md)
+
 ## v5.54.1 — Premium Native Experience
 
 - Tổ chức trang Tổng quan thành Bento với tra cứu, tiếp tục học, ôn tập, lịch sử, công cụ ghim và tiến độ giáo trình.
