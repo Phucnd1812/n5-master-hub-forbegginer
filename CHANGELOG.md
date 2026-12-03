@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.55 — Learning Experience & Language Intelligence 3.0
+
+- Sắp lại điều hướng Học, Luyện tập và Ôn tập. Từ vựng ưu tiên danh sách gọn, Kanji thu gọn từ ghép, ngữ pháp đưa nghĩa và ví dụ cơ bản lên trước. Số đếm có bộ chọn theo mục đích và đánh dấu cách đọc đặc biệt.
+- Tách quy tắc chia thể khỏi phiên luyện. Thêm thiết lập số câu, cách trả lời và luyện lại câu sai. Cập nhật luồng đọc, nghe và đặt câu. Thi thử JLPT có đồng hồ, xem lại câu đánh dấu và chấm khi nộp.
+- Khắc phục 51 tuyến tra cứu còn lỗi trong kiểm định từ điển. Bổ sung nghĩa Việt và âm Hán Việt, giữ 100% độ phủ theo danh sách tham chiếu N5/N4. Thêm nghĩa theo cụm cho 12 nhóm động từ đa nghĩa.
+- Cải thiện dịch ngoại tuyến cho hội thoại và quan hệ nguyên nhân. Công cụ Dịch có thể tự gọi Gemini cho câu ngắn khi bộ dịch cục bộ thiếu căn cứ. Lịch sử có thông tin nguồn, phiên bản quy tắc và thao tác đối chiếu tại chỗ.
+- Bổ sung so sánh ngữ pháp, câu hỏi và báo lỗi nội dung hoặc giao diện lưu trên thiết bị. PWA dùng gói từ điển mới và giữ đường đọc gói cũ đã lưu khi ngoại tuyến. [Rà soát, kết quả kiểm thử và giới hạn](docs/v5.55-review.md)
+
 ## v5.54.2 — Comprehensive Quality & Accuracy Update
 
 - Bổ sung 175 nghĩa Việt còn thiếu của danh sách N4 tham chiếu và nghĩa thông dụng đã đối chiếu. Thêm kiểm định từ điển tự động và baseline CI để chặn lỗi dữ liệu mới.

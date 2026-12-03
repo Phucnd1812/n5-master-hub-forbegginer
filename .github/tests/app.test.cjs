@@ -2048,6 +2048,20 @@ test('a dictionary entry without Vietnamese shows English and can be flagged and
   await head.click();
   await remove.click();
   assert.equal(await flag.getAttribute('aria-pressed'),'false');
+  await dialog.getByRole('button',{name:'Báo lỗi chi tiết'}).click();
+  const report=dialog.locator('[data-word-quality]');
+  assert.equal(await report.getByLabel('Từ, câu hoặc truy vấn').inputValue(),'脇役');
+  await report.getByLabel('Loại lỗi').selectOption('Sai Romaji');
+  await report.getByLabel('Ghi chú').fill('Cần đối chiếu cách đọc.');
+  await report.getByRole('button',{name:'Lưu báo cáo trên thiết bị'}).click();
+  await report.getByText('Đã lưu báo cáo trên thiết bị.',{exact:true}).waitFor();
+  const [saved]=await page.evaluate(()=>JSON.parse(localStorage.getItem('n5_dictionary_review_v1')));
+  assert.equal(saved.category,'Sai Romaji');
+  assert.equal(saved.version,release);
+  assert.equal(saved.query,'脇役');
+  assert.match(saved.targetId,/^jmdict:/u);
+  assert.match(saved.source,/JMdict/u);
+  assert.equal(saved.note,'Cần đối chiếu cách đọc.');
 });
 
 test('form practice separates rules from questions and retries the missed item', {timeout:60_000},async t=>{
