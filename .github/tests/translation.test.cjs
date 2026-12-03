@@ -94,7 +94,10 @@ function setup(overrides={}) {
         return Response.json({id:'allowed'},{status:state.user});
       }
       if (url.startsWith(project+'/rest/')) return Response.json(state.quota);
-      if (overrides.delay) await new Promise((_,reject)=>options.signal.addEventListener('abort',reject,{once:true}));
+      if (overrides.delay) {
+        options.signal.throwIfAborted();
+        await new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(options.signal.reason),{once:true}));
+      }
       if (state.provider!==200) return Response.json({private:'keep private'},{status:state.provider});
       state.body=JSON.parse(options.body);
       return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{
