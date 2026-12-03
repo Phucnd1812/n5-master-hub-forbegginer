@@ -28,6 +28,9 @@ jobs:
           cache: npm
           cache-dependency-path: .github/tests/package-lock.json
       - run: npm ci
+      - name: Check dictionary quality against the baseline
+        if: matrix.browser == 'chromium'
+        run: node ../../tools/dictionary/audit.mjs --baseline ../../tools/dictionary/quality-baseline.json
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm test
         env:
