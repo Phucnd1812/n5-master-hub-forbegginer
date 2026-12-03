@@ -1,4 +1,5 @@
 import {localTranslation,looksLikeSentence} from './rules.js';
+import {HAS_JAPANESE} from '../search/text.js';
 
 const closers=new Map([['「','」'],['『','』'],['“','”'],['（','）'],['(',')'],['【','】']]);
 const terminal=/[。！？!?…]/u;
@@ -48,6 +49,12 @@ export function acceptsAutomatic(text,analysis) {
   if (meaningful.length===1 && meaningful[0].kind==='word' && !meaningful[0].form && !analysis.translation) return false;
   if (looksLikeSentence(original,analysis)) return true;
   if (splitDocument(original).length>1) return true;
+  if (HAS_JAPANESE.test(original) && original.length>=8) {
+    const marked=meaningful.some(part=>part.kind==='function') ||
+      /[\p{Script=Han}々][はがをへでに][\p{Script=Han}\p{Script=Katakana}]|(?:ので|のに|ように|と言|と思)/u.test(original);
+    const predicate=/(?:です|ます|ません|でした|だった|ない|ている|と思う|だろう|ください)[よねか]*$/u.test(original);
+    if (marked && predicate) return true;
+  }
   return original.split(/\s+/u).length>=5 && /[.?!]$/u.test(original);
 }
 

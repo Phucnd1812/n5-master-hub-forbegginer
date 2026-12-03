@@ -2008,3 +2008,27 @@ test('mobile floating tabs ignore small scrolls and clear the keyboard and Focus
   assert.equal(await page.evaluate(()=>state.fcFlipped),false);
   assert.equal(await page.locator('body').evaluate(body=>body.classList.contains('sidebar-drawer-open')),false);
 });
+
+test('a dictionary entry without Vietnamese shows English and can be flagged and exported locally', {timeout:120_000}, async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'});
+  await lookup(page,'脇役');
+  const head=page.locator('[data-result-type="vocab"] .n5-lookup-title').filter({hasText:'脇役'}).first();
+  await head.click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByText('Chưa có nghĩa tiếng Việt trong mục này.',{exact:true}).waitFor();
+  assert(await dialog.getByText(/Tham chiếu tiếng Anh/).isVisible());
+  assert(await dialog.getByRole('button',{name:'Mở Dịch để hỏi Gemini'}).isVisible());
+  const flag=dialog.getByRole('button',{name:'Đánh dấu để rà soát'});
+  await flag.click();
+  const remove=dialog.getByRole('button',{name:'Bỏ đánh dấu rà soát'});
+  assert.equal(await remove.getAttribute('aria-pressed'),'true');
+  assert(await dialog.getByRole('button',{name:'Tải danh sách rà soát'}).isVisible());
+  const flags=await page.evaluate(()=>JSON.parse(localStorage.getItem('n5_dictionary_review_v1')));
+  assert.deepEqual(flags.map(({jp,reason})=>[jp,reason]),[['脇役','Thiếu nghĩa Việt']]);
+  await dialog.getByRole('button',{name:'Đóng',exact:true}).click();
+  await page.reload();
+  await lookup(page,'脇役');
+  await head.click();
+  await remove.click();
+  assert.equal(await flag.getAttribute('aria-pressed'),'false');
+});

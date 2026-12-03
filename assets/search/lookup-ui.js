@@ -5,6 +5,7 @@ import {acceptsAutomatic,splitDocument} from '../translation/document.js';
 import {escapeResult as esc, sentenceHeader, sentenceReading, readingDifferences} from './result-ui.js';
 import {readAnnotations,saveAnnotations} from '../ui/reading.js';
 import {loadingMarkup} from '../ui/loading.js';
+import {getMode} from '../translation/client.js';
 
 const TYPES = {vocab:'Từ vựng', kanji:'Kanji', grammar:'Ngữ pháp', lesson:'Giáo trình'};
 const MATCH_LABELS = {
@@ -16,6 +17,13 @@ const CHUNK = 14;
 const DIALOG_RESULTS = 6;
 const LOOKUP_DELAY = 240;
 const RESULT_CAP = 300;
+const DICTIONARY_REVIEW='n5_dictionary_review_v1';
+function reviewFlags() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(DICTIONARY_REVIEW) || '[]');
+    return Array.isArray(saved) ? saved.filter(item=>item && typeof item.id==='string') : [];
+  } catch {return [];}
+}
 const GROUP_LABELS = {
   I:'Động từ nhóm I (godan)', II:'Động từ nhóm II (ichidan)', III:'Động từ nhóm III (bất quy tắc)',
   i:'Tính từ い', na:'Tính từ な',
@@ -934,7 +942,7 @@ export function createLookupUI(app) {
         if (morph) {
           lemma ||= vocab && morph.makeLemma(vocab);
           if (lemma) {
-            const forms = morph.generateForms(lemma);
+            const forms = morph.generateForms(lemma,{basic:!formKey});
             if (formKey) form = morph.describeForm(lemma,forms,formKey);
             if (/^[IV]+$/.test(lemma.group)) basicForms = BASIC_VERB_FORMS.flatMap(key =>
               forms.has(key) ? [morph.describeForm(lemma,forms,key)] : []);
@@ -1014,6 +1022,8 @@ export function createLookupUI(app) {
     const senses = term.description?.split(/[;；]/).map(value => value.trim()).filter(Boolean) || [];
     const readings = [...new Set([term.reading,...(term.readings || [])].filter(Boolean))];
     const source = term.sourceId ? term.source + ' · #' + term.sourceId : term.source || term.location || 'Kho học liệu N5 Master Hub';
+    const flags=reviewFlags();
+    const flagged=flags.some(item=>item.id===term.id);
     return `<div class="n5-lookup-word">
       ${form ? formSummary(form) : ''}
       <header class="n5-result-surface n5-result-word" data-result-tone="vocab">
@@ -1023,7 +1033,7 @@ export function createLookupUI(app) {
           ${settings.roman ? labelLine('Romaji',term.romaji) : ''}
           ${labelLine('Từ loại',GROUP_LABELS[group] || term.pos)}
         </div>
-        ${term.description?`<p class="n5-result-meaning">${esc(senses[0] || term.description)}</p>`:''}
+        ${term.description?`<p class="n5-result-meaning">${esc(senses[0] || term.description)}</p>`:'<p>Chưa có nghĩa tiếng Việt trong mục này.</p>'}
         ${!term.description ? englishReference(term) : ''}
         ${labelLine('Kho',studyLabel(term))}
       </header>
@@ -1047,6 +1057,12 @@ export function createLookupUI(app) {
         ${detailButton('word-knowledge',term.id,'Sơ đồ kiến thức')}
         ${group ? detailButton('word-drill',term.id,'Luyện chia từ này') : ''}
         ${term.reading ? detailButton('dialog-search',term.reading,'Tra theo cách đọc') : ''}
+        ${!term.description && term.title.length>=2 && getMode()!=='offline' ?
+          detailButton('translate-word',term.title,'Mở Dịch để hỏi Gemini') : ''}
+        ${button('flag-word','',flagged?'Bỏ đánh dấu rà soát':'Đánh dấu để rà soát',
+          `class="n5-lookup-chip" aria-pressed="${flagged}" data-review-term="${esc(JSON.stringify(
+            {id:term.id,jp:term.title,kana:term.reading,source,reason:term.description?'Kiểm tra nội dung':'Thiếu nghĩa Việt'}))}"`)}
+        ${flags.length ? detailButton('export-flags','','Tải danh sách rà soát') : ''}
         ${term.description ? button('flashcard','', 'Thêm Flashcard cá nhân',`class="n5-lookup-chip" data-term="${esc(JSON.stringify(term))}"`) : ''}
         ${vocab ? button('bookmark',term.id,app.bookmarked(term.id)?'Bỏ đánh dấu từ':'Đánh dấu từ',
           `class="n5-lookup-chip" aria-pressed="${app.bookmarked(term.id)}"`) : ''}
@@ -1191,7 +1207,7 @@ export function createLookupUI(app) {
     const forms = generateForms(lemma);
     const keys = ['masu','masen','mashita','masenPast','negative','negativePast','te','past',
       'potential','volitional','ba','tara','passive','causative','causativePassive','imperative',
-      'progressivePolite','dutyPolite','afterTe','simultaneous','optional',
+      'progressivePolite','dutyPolite','afterTe','simultaneous','optional','preparePolite','finishShortPast','continueProgressivePolite',
       'adjNeg','adjPast','adjNegPast','adjConnect','adjIf','attributive'];
     const values = keys.flatMap(key => forms.has(key) ? [describeForm(lemma,forms,key)] : []);
     control.outerHTML = values.length ? `<section><h3>${esc(GROUP_LABELS[lemma.group])}</h3>
@@ -1269,6 +1285,36 @@ export function createLookupUI(app) {
         navigator.clipboard?.writeText(value).then(()=>app.message('Đã sao chép từ.'))
           .catch(()=>app.message('Hãy chọn chữ trong thẻ để sao chép.'));
         break;
+      case 'translate-word':
+        closeDetail();
+        app.openTranslation(value,'ja-vi');
+        break;
+      case 'flag-word': {
+        const term=JSON.parse(control.dataset.reviewTerm);
+        const flags=reviewFlags();
+        const next=flags.some(item=>item.id===term.id) ? flags.filter(item=>item.id!==term.id) :
+          [...flags,{...term,at:new Date().toISOString()}];
+        try {
+          localStorage.setItem(DICTIONARY_REVIEW,JSON.stringify(next));
+          const marked=next.some(item=>item.id===term.id);
+          control.setAttribute('aria-pressed',String(marked));
+          control.textContent=marked?'Bỏ đánh dấu rà soát':'Đánh dấu để rà soát';
+          const row=control.parentElement;
+          const link=row.querySelector('[data-lookup="export-flags"]');
+          if (!next.length) link?.remove();
+          else if (!link) control.insertAdjacentHTML('afterend',detailButton('export-flags','','Tải danh sách rà soát'));
+        } catch {app.message('Không lưu được đánh dấu trên thiết bị này.');}
+        break;
+      }
+      case 'export-flags': {
+        const url=URL.createObjectURL(new Blob([JSON.stringify(reviewFlags(),null,2)],{type:'application/json'}));
+        const link=document.createElement('a');
+        link.href=url;
+        link.download='n5-dictionary-review.json';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        break;
+      }
       case 'command-module':
         closeDetail();
         app.goModule(value);

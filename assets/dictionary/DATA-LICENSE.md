@@ -33,8 +33,9 @@ Place these six input files in a local directory and run from the repository roo
 
 ```sh
 python3 tools/dictionary/prepare.py path/to/snapshots /tmp/n5-dictionary-input.json
-node tools/dictionary/build.mjs /tmp/n5-dictionary-input.json path/to/v5.52.4
-node tools/dictionary/audit.mjs
+node tools/dictionary/build.mjs /tmp/n5-dictionary-input.json path/to/previous-release /tmp/n5-dictionary-coverage.csv
+node tools/dictionary/audit.mjs --baseline tools/dictionary/quality-baseline.json --out /tmp/n5-dictionary-audit
+node tools/dictionary/grammar-audit.mjs /tmp/n5-grammar-audit.csv
 ```
 
 The bundled Plus Jakarta Sans, Be Vietnam Pro and Noto Sans JP fonts use the SIL Open Font License 1.1. The [font directory](../fonts/v1/) contains the copyright and license files. The WOFF2 subsets came from [Google Fonts revision 6ebe737](https://github.com/google/fonts/tree/6ebe737e44fd64ee736bbc6feed6136a6dbfd222), with the generation script in `tools/dictionary/build-fonts.py`.

@@ -78,7 +78,7 @@
 2839962	ぜろ	số không
 1388740	せん	một nghìn
 1390980	せんたく	giặt giũ
-1399790	そうじ	dọn dẹp, quét dọn
+1399790	そうじ	dọn dẹp; quét dọn; lau chùi; việc vệ sinh
 1612860	そうして	rồi, và sau đó
 1006780	そっち	phía đó, đằng đó
 1403830	そば	gần, bên cạnh
@@ -367,3 +367,194 @@
 1324300	わかい	trẻ
 1606560	わかる	hiểu, nắm được
 2842390	わたくし	tôi (cách nói trang trọng hoặc khiêm nhường)
+
+# v5.54.2: OpenJLPT N4 gaps, edited against the JMdict senses and reading.
+2394370	あ	à; ồ; ôi (tiếng thốt khi nhận ra hoặc ngạc nhiên)
+1151120	あいさつする	chào hỏi; nói lời chào
+1000590	あんな	như thế kia; kiểu như kia
+1001180	おいでになる	có mặt; đến; đi (kính ngữ của いる, 来る, 行く)
+1200220	けがする	bị thương; bị chấn thương
+1257040	けんかする	cãi nhau; đánh nhau
+1394730	しかる	nào đó; như thế (lối trang trọng, thường đứng trước danh từ)
+1351430	しょうかい	giới thiệu; lời giới thiệu; giới thiệu sản phẩm hoặc giới thiệu người
+1349610	しょうたい	mời; lời mời; mời tham dự
+1349480	しょうち	hiểu; nắm được; chấp thuận; đồng ý
+1358680	しょくりょうひん	thực phẩm; hàng thực phẩm; đồ ăn mua về
+1360930	しんぱい	lo lắng; lo ngại; sự lo âu
+1372800	ずいぶん	rất; khá nhiều; đáng kể, hơn mức dự kiến
+1586265	すく	vắng bớt; thưa người; trống ra; đói (bụng)
+1068550	すくりーん	màn chiếu; màn hình; tấm màn ngăn
+1374550	すごい	ghê gớm; tuyệt vời; rất, cực kỳ (khẩu ngữ)
+1006140	すっと	thẳng một mạch; nhanh, nhẹ và êm; đột nhiên; thấy nhẹ nhõm
+1070280	すてーき	bít tết
+1070650	すてれお	âm thanh nổi; dàn máy stereo
+1397300	すばらしい	tuyệt vời; xuất sắc; tráng lệ
+1208640	すべる	trượt; trơn trượt; trượt băng hoặc trượt tuyết; thi trượt; nói đùa mà không ai cười
+1567450	すり	kẻ móc túi
+1378990	せいさん	sản xuất; chế tạo
+1375970	せいじ	chính trị; việc điều hành chính quyền
+1381100	せいよう	phương Tây; các nước phương Tây
+1472800	せなか	lưng; phần lưng
+1391780	せん	đường kẻ; dây, đường truyền; tia; tuyến (xe, đường sắt)
+1395620	ぜんぜん	hoàn toàn không; chẳng chút nào (với phủ định); hoàn toàn, rất (cách dùng khẳng định trong hội thoại)
+1390360	せんそう	chiến tranh; cuộc cạnh tranh gay gắt (nghĩa bóng)
+1006610	そう	có vẻ; trông như (chỉ biểu hiện trong cấu trúc ～そう)
+1401210	そうだん	trao đổi; bàn bạc; hỏi ý kiến; tham vấn
+1075500	そふと	mềm; phần mềm; mũ phớt; kem mềm; bóng mềm (môn thể thao)
+1007060	それほど	đến mức ấy; đến thế; không đến mức ấy (với phủ định)
+1007130	そんな	như thế; kiểu như thế; không thể nào! (khi thốt riêng)
+1411300	たいいん	xuất viện; ra viện
+1413260	だいがくせい	sinh viên đại học
+1414470	だいたい	nhìn chung; đại khái; khoảng, chừng; phần lớn; nét chính
+1075940	たいぷ	kiểu; loại; mẫu người; đánh máy (タイプする)
+1414920	だいぶ	khá nhiều; đáng kể
+1007310	だから	vì vậy; cho nên
+1596930	たしか	chắc chắn; đáng tin; chính xác; nếu nhớ không lầm
+1404700	たす	cộng (số); thêm vào; làm việc cần làm (用を足す)
+1518070	たずねる	thăm; đến thăm, ghé thăm
+1356750	たたみ	chiếu tatami của Nhật
+1551530	たてる	dựng đứng; lập (kế hoạch); gây ra (tiếng động); pha (trà matcha); đóng (cửa trượt)
+1416700	たな	kệ; giá để đồ
+1157080	ため	mục đích; vì, để (～ために); do, bởi vì (chỉ nguyên nhân theo cấu trúc); lợi ích
+1255060	ち	máu; huyết thống
+1077550	ちぇっくする	kiểm tra; xem xét; đánh dấu
+1554820	ちから	sức; sức mạnh; khả năng; quyền lực; nỗ lực
+1007560	ちっとも	chẳng chút nào; không hề (thường với phủ định)
+1007660	ちゃん	hậu tố xưng hô thân mật, thường dùng với trẻ nhỏ hoặc người thân thiết
+1426530	ちゅうい	chú ý; cẩn thận; lời cảnh báo; lời nhắc nhở
+1423650	ちゅうがっこう	trường trung học cơ sở
+1426590	ちゅうしゃ	tiêm; mũi tiêm
+1421540	ちり	địa lý
+1597780	つかまえる	bắt; tóm lấy; bắt giữ; giữ ai lại
+1255430	つき	mặt trăng; tháng; ánh trăng; vệ tinh tự nhiên
+1433680	つける	ngâm; muối, muối chua
+1584060	つつむ	gói; bọc; bao phủ; che giấu (cảm xúc)
+1294330	つま	vợ (thường nói về vợ mình); đồ ăn kèm trang trí (như với sashimi)
+1382980	つもり	dự định; ý định; cho rằng, tưởng rằng (tùy cấu trúc); ước tính
+1434120	つる	câu (cá); dụ, nhử (nghĩa bóng)
+1559290	つれる	dẫn theo; đưa ai đi cùng
+1437450	てきとう	phù hợp; vừa phải; qua loa, tùy tiện (tùy ngữ cảnh)
+1315240	てら	chùa Phật giáo
+1441390	てん	chấm; điểm số; điểm, khía cạnh; dấu chấm; lượng từ đếm tác phẩm hoặc món hàng
+1443660	でんとう	đèn điện
+1443760	でんぽう	điện tín
+1440660	てんらんかい	triển lãm
+1621470	と	đô; đơn vị hành chính của Tokyo (東京都); kinh đô
+1449890	とうとう	cuối cùng; rốt cuộc
+1451490	どうぶつえん	sở thú; vườn bách thú
+1177820	とおく	xa; nơi xa; từ xa; xa xưa
+1455280	とくべつ	đặc biệt; ngoại lệ
+1349410	とこや	tiệm cắt tóc; thợ cắt tóc (cách nói thông dụng)
+1454750	とっきゅう	tàu tốc hành đặc biệt, dừng ít ga
+1599340	どろぼう	kẻ trộm; việc trộm cắp
+1009320	どんどん	nhanh, liên tục; ngày càng; dồn dập
+1599420	なかなか	khá, rất; mãi không, không dễ (với phủ định)
+1518540	なくなる	qua đời; mất (về người)
+1529550	なくなる	mất; hết, cạn; không còn, biến mất
+1447000	なげる	ném; quăng; bỏ dở, từ bỏ; đưa (ánh mắt)
+1157090	なさる	làm (kính ngữ của する)
+1532910	なる	reo; kêu; vang
+1375820	なるほど	ra vậy; thì ra là thế; quả đúng
+1599760	におい	mùi; hương; mùi khó chịu (tùy văn cảnh và chữ viết)
+1244310	にがい	đắng; cay đắng, khó chịu (trải nghiệm)
+1599800	にかいだて	nhà hai tầng; loại có hai tầng
+1450330	にげる	chạy trốn; thoát khỏi; tránh né
+1465720	にゅういん	nhập viện; nằm viện
+1448440	ぬすむ	trộm; lấy cắp
+1444270	ぬる	sơn; quét; bôi; trát
+1467620	ぬれる	bị ướt; ướt
+1600160	ねだん	giá tiền; giá cả
+1467710	ねつ	nhiệt; sốt; nhiệt huyết, sự say mê
+1467910	ねっしん	nhiệt tình; hăng hái; tận tâm
+1360320	ねぼう	ngủ quên; dậy muộn
+1600530	のりもの	phương tiện đi lại; trò đu quay hoặc xe trong khu vui chơi
+1546550	は	lá; lá cây
+1473230	ばい	gấp; lần (chỉ bội số); gấp đôi (khi nói riêng)
+1472270	はいけん	xem; đọc (khiêm nhường ngữ của 見る)
+1313080	はいしゃ	nha sĩ; phòng khám nha khoa
+1355850	ばしょ	nơi; địa điểm; chỗ
+1476430	はず	lẽ ra; theo dự đoán thì phải; chắc là (suy luận có căn cứ)
+1501620	はらう	trả (tiền); phủi; xua đi; chú ý (注意を払う)
+1482340	ばんぐみ	chương trình truyền hình hoặc phát thanh
+1480670	はんたい	phản đối; sự phản đối; ngược lại; phía đối diện
+1096770	はんどばっぐ	túi xách tay
+1463770	ひ	ngày; mặt trời; ánh nắng
+1272820	ひかる	chiếu sáng; lấp lánh; tỏa sáng
+1601810	ひげ	râu; ria mép (tùy vị trí)
+1485520	ひこうじょう	sân bay; sân bay nhỏ
+1227370	ひさしぶり	lâu rồi; sau một thời gian dài; lâu rồi không gặp (khi chào)
+1484930	ひじょうに	rất; vô cùng; cực kỳ
+1226360	びっくりする	ngạc nhiên; giật mình
+1602060	ひどい	tồi tệ; quá đáng; nghiêm trọng
+1106010	びる	tòa nhà (thường chỉ công trình nhiều tầng)
+1108180	ふぁっくす	máy fax; bản fax
+1500800	ふくしゅう	ôn tập; ôn lại bài
+1497190	ふつう	thông thường; bình thường; thường thì; tàu thường (dừng mọi ga)
+1408220	ふとる	béo lên; tăng cân
+1496890	ふとん	chăn đệm kiểu Nhật; đệm hoặc chăn futon
+1602800	ふね	thuyền; ghe
+1450270	ふむ	giẫm; đạp lên; trải qua, thực hiện (bước, thủ tục)
+1282770	ふりだす	bắt đầu rơi (mưa, tuyết); bắt đầu mưa
+1505120	ぶんか	văn hóa
+1120010	べる	chuông; tiếng chuông
+1510640	へん	lạ; kỳ quặc; bất thường
+1520120	ぼうえき	thương mại; ngoại thương
+1516750	ほうそう	phát sóng; chương trình phát sóng
+1517480	ほうりつ	pháp luật; luật
+1376310	ほし	sao; ngôi sao; thiên thể
+1522050	ほとんど	hầu hết; gần như; hầu như không (với phủ định)
+1603550	ほめる	khen; khen ngợi
+1523400	ほんやく	dịch thuật; bản dịch (văn bản)
+1302070	まいる	đi; đến (khiêm nhường ngữ); đi viếng (đền, chùa, mộ); chịu thua, khốn đốn (khẩu ngữ)
+1497980	まける	thua; bị đánh bại; nhượng bộ; bớt giá
+1364360	まじめ	nghiêm túc; đứng đắn; chăm chỉ
+1524990	または	hoặc; hay là
+1526920	まんが	truyện tranh; manga
+1267280	みずうみ	hồ
+1527040	みそ	tương miso; tương đậu lên men
+1202150	みな	mọi người; tất cả
+1279990	みなと	cảng; bến cảng
+1531190	むすめ	con gái (thường nói về con mình); cô gái trẻ
+1346370	めしあがる	ăn; uống (kính ngữ)
+1362950	もうしあげる	nói; thưa; trình bày (khiêm nhường ngữ hướng tới người nghe)
+1363090	もうす	nói; thưa (khiêm nhường ngữ); tên là (～と申します)
+1293700	もっとも	nhất; hơn cả (最も)
+1534870	もめん	bông; sợi bông; vải cotton
+1535910	もらう	nhận; được cho; nhờ ai làm giúp (～てもらう)
+1350600	やく	nướng; nung; đốt; ghi (đĩa)
+1537980	やくにたつ	có ích; hữu dụng
+1350610	やける	chín do nướng; cháy; rám nắng; nung xong
+1605510	やせる	gầy đi; sút cân; cằn cỗi (đất)
+2772770	やはり	quả nhiên; vẫn, rốt cuộc vẫn; cũng vậy
+1310640	やむ	tạnh; ngừng (mưa, tuyết, gió)
+1448580	ゆ	nước nóng; nước tắm
+1538820	ゆしゅつ	xuất khẩu
+1538870	ゆにゅう	nhập khẩu
+1309650	ゆび	ngón tay; ngón chân
+1546220	ようい	chuẩn bị; sẵn sàng
+1543070	よしゅう	học trước; chuẩn bị bài trước buổi học
+1219680	よる	ghé qua; đến gần; tụ lại
+1224880	よろしい	được; ổn; tốt (cách nói lịch sự của いい／よい)
+1549660	りよう	sử dụng; tận dụng
+1552760	るす	vắng nhà; sự vắng nhà; trông nhà (留守をする)
+1558050	れきし	lịch sử
+1145130	れじ	quầy tính tiền; máy tính tiền
+1559900	れんらく	liên lạc; thông báo; kết nối (chuyến tàu, tuyến đường)
+1148520	わーぷろ	máy hoặc chương trình xử lý văn bản
+1606590	わかれる	chia tay; từ biệt; rời nhau
+1538330	わけ	lý do; nguyên do; ý nghĩa; lẽ đương nhiên (～わけだ)
+1606810	わりあい	tỷ lệ; phần trăm; tương đối, khá (割合 hoặc 割合に dùng như phó từ)
+
+# v5.54.2: verified common senses and spellings outside the N4 gaps.
+1215260	まにあう	kịp giờ; kịp thời; đủ dùng; đáp ứng được mục đích
+1487400	かならず	nhất định; chắc chắn; luôn luôn, không ngoại lệ
+1491150	ふあん	bất an; lo lắng; lo âu; cảm thấy thiếu an toàn
+1511790	かたづける	dọn dẹp; thu dọn; sắp xếp gọn; giải quyết, xử lý xong (công việc)
+1579720	さびしい	cô đơn; buồn vì thiếu vắng; vắng vẻ, hiu quạnh (nơi chốn)
+1579720	さみしい	cô đơn; buồn vì thiếu vắng; vắng vẻ, hiu quạnh (nơi chốn)
+1296970	さいふ	ví tiền; bóp tiền
+1297960	さくぶん	bài văn; bài viết; viết văn
+1355000	のりおくれる	lỡ (tàu, xe); tụt lại (so với thời đại)
+2078850	はやめ	hơi sớm; sớm hơn thường lệ; hơi nhanh (khi viết 速め)
+1165500	いちにちじゅう	cả ngày; suốt cả ngày
+1165500	いちにちぢゅう	cả ngày; suốt cả ngày (cách đọc ít gặp)

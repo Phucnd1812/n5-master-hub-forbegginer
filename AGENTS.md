@@ -58,6 +58,10 @@
 - Chạy `node .github/tests/pwa-migration.cjs <thư-mục-bản-trước>` trên Chromium và WebKit. Phép thử đổi tài nguyên trên cùng origin, đối chiếu dữ liệu sao lưu và kiểu hiển thị trước/sau, rồi tra cứu sau khi ngắt mạng.
 - Đo hiệu suất với cùng tập truy vấn, dữ liệu, thiết lập CPU và viewport trước/sau. Ghi rõ phép đo nào gồm dựng chỉ mục lần đầu và phép đo nào chạy sau khi chỉ mục có sẵn.
 
+- Chạy `node tools/dictionary/audit.mjs --baseline tools/dictionary/quality-baseline.json --out /tmp/n5-dictionary-audit` khi đổi dữ liệu hoặc chỉ mục. Phân biệt dòng nguồn, cặp mặt chữ/cách đọc sau hợp nhất và nghĩa đã đối chiếu. Dùng baseline để chặn phát sinh lỗi, cập nhật giảm dần khi đã xử lý. Giữ nghĩa Việt thiếu ở trạng thái rõ ràng, gắn nhãn nghĩa nguồn tiếng Anh và dữ liệu do Gemini cung cấp.
+- Với dạng ghép, giữ thứ tự các bước biến đổi và từng cách phân tích còn hợp lý. Chạy `node --test .github/tests/quality.test.cjs` để kiểm tra nhóm chia, truy vấn đa ngôn ngữ, quy tắc dịch và tách furigana. Dùng `node tools/dictionary/grammar-audit.mjs /tmp/n5-grammar-audit.csv` khi rà câu hỏi ghép.
+- Khi thay định dạng hoặc nội dung gói từ điển, đổi version URL nhận diện của gói bị sửa và kiểm tra có thể phục hồi từ gói đã lưu nếu mất mạng. Bản biên tập nghĩa Việt dùng TSV theo ID nguồn và cách đọc. Giữ phiên bản, nguồn và giấy phép của ảnh chụp dữ liệu trong tài liệu dictionary.
+
 ## Quy trình nâng cấp
 
 1. Đối chiếu mã trên `main` với GitHub Pages đang chạy và xác định phạm vi, nguyên nhân lỗi.

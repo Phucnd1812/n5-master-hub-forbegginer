@@ -65,7 +65,8 @@ export function createDictionaryCatalog(fetcher = fetch) {
 
   async function lookup(text,analysis) {
     const query = queryKeys(text);
-    const longSentence = query.runs.join('').length>7 || /[。！？]/u.test(text);
+    const analyzedSentence=analysis?.parts.some(part=>part.kind==='function' || part.form);
+    const longSentence = /[。！？]/u.test(text) || query.runs.join('').length>7 && analyzedSentence;
     // For a sentence the original index already knows the ordinary tokens.
     // Fetch only around gaps, while direct dictionary lookups search every matching shard.
     const unknown = longSentence && analysis?.parts
@@ -76,7 +77,7 @@ export function createDictionaryCatalog(fetcher = fetch) {
     if (!reference) return {words:[],kanji:[]};
     const requests = [...keys].filter(key=>reference.words.includes(key)).slice(0,12);
     const [shards,profile] = await Promise.all([
-      Promise.all(requests.map(key=>optional('words/'+key+'.json'))),
+      Promise.all(requests.map(key=>optional('words/'+key+'.json?v=2'))),
       query.singleKanji ? kanji(query.singleKanji) : null,
     ]);
     const seen = new Set();
@@ -88,7 +89,16 @@ export function createDictionaryCatalog(fetcher = fetch) {
       const match = wordMatch(row,query);
       if (match) matched.push([row,match==='analyze']);
     }
-    return {words:catalogRows(matched.map(([row])=>row)).map((row,index)=>({...row, analyze:matched[index][1]})),
+    const rows=matched.flatMap(([row,analyze])=>{
+      if (row[3]!=='nvs' || !row[4]) return [{row,analyze}];
+      const verb=row.slice();
+      verb[1]+='する';
+      verb[2]+='する';
+      verb[3]='III';
+      verb[5]=row[5].map(alias=>alias+'する');
+      return [{row,analyze},{row:verb,analyze}];
+    });
+    return {words:catalogRows(rows.map(({row})=>row)).map((row,index)=>({...row,analyze:rows[index].analyze})),
       kanji: profile ? [profile] : []};
   }
 

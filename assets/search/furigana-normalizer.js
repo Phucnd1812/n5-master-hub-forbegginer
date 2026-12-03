@@ -35,33 +35,50 @@ function candidates(value) {
       const token = tokens[end];
       if (end>start && token.index!==tokens[end-1].index+tokens[end-1][0].length) break;
       written += token[1];
-      if (end>start || Array.from(token[1]).length>=2) {
-        proposals.push({written,start:first.index,priorReading,tail:token[2],last:token.index+token[1].length});
-      }
+      proposals.push({written,start:first.index,priorReading,tail:token[2],last:token.index+token[1].length,
+        single:end===start && Array.from(token[1]).length===1});
       priorReading += hiragana(token[2]);
     }
   }
   return proposals.sort((a,b)=>b.written.length-a.written.length || a.start-b.start);
 }
 
-export async function normalizeFlatFurigana(value,readings) {
+export async function normalizeFlatFurigana(value,readings,readingForForm) {
   const original = String(value ?? '');
   if (original.length>320) return null;
   const proposed = original.normalize('NFC');
   const changes = [];
   const known = new Map();
+  let formChecks=0;
   for (const candidate of candidates(proposed)) {
-    const {written,start,priorReading,tail,last}=candidate;
+    const {written,start,priorReading,tail,last,single}=candidate;
     if (changes.some(change=>start<change.end && last>=change.start)) continue;
     if (!known.has(written)) {
       if (known.size>=20) break;
       known.set(written,await readings(written));
     }
-    const found = [...new Set(known.get(written) || [])].map(hiragana).filter(reading=>
-      reading.startsWith(priorReading) && reading.length>priorReading.length &&
-      hiragana(tail).startsWith(reading.slice(priorReading.length)));
-    if (found.length!==1) continue;
-    const reading=found[0];
+    const normalized=hiragana(tail);
+    const found = [...new Set((known.get(written) || []).map(hiragana))].filter(reading=>{
+      const consumed=reading.length-priorReading.length;
+      if (consumed<=0 || !reading.startsWith(priorReading) || !normalized.startsWith(reading.slice(priorReading.length))) {
+        return false;
+      }
+      if (!single) return true;
+      const particle=normalized.slice(consumed);
+      return /^(?:は|が|を|に|へ|で|も|の|と|から|まで)$/u.test(particle);
+    });
+    let reading=found.length===1?found[0]:'';
+    if (!found.length && readingForForm && single && normalized.length>=3 && normalized.length<=12 &&
+        /(?:ます|ました|ません|ない|った|って|いた|いて|んだ|んで)$/u.test(normalized)) {
+      const valid=[];
+      for (let offset=1; offset<=3 && offset+1<normalized.length && formChecks<12; offset++) {
+        formChecks++;
+        const match=await readingForForm(written+tail.slice(offset));
+        if (match && hiragana(match)===normalized) valid.push(normalized.slice(0,offset));
+      }
+      if (valid.length===1) reading=valid[0];
+    }
+    if (!reading) continue;
     changes.push({start,end:last+reading.length-priorReading.length,written,reading});
   }
   if (!changes.length) return null;
@@ -185,7 +202,12 @@ export function installFuriganaClipboard(doc,lookUp) {
       const added=pasted.slice(start,target.selectionEnd);
       if (added!==original) {release();return;}
       let result;
-      try { result=await normalizeFlatFurigana(original,async word=>readingsFromLookup(await lookUp(word),word)); }
+      try {
+        result=await normalizeFlatFurigana(original,async word=>readingsFromLookup(await lookUp(word),word),async written=>{
+          const parts=(await lookUp(written))?.analysis?.parts || [];
+          return parts.length===1 && parts[0].form && japaneseKey(parts[0].text)===japaneseKey(written) ? parts[0].kana : '';
+        });
+      }
       catch { release();return; }
       if (!result || pendingInput!==token || !target.isConnected || target.value!==pasted) {release();return;}
       present(target,original,result,()=>{

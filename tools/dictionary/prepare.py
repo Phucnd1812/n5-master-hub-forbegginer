@@ -42,7 +42,7 @@ def readings_for(entry, written, reading):
             and (written in spellings and part.find("re_nokanji") is None or written == reading)]
 
 
-def group_for(tags, reading):
+def group_for(tags, reading, primary):
     groups = set()
     for tag in tags:
         if tag.startswith("v5"):
@@ -53,10 +53,16 @@ def group_for(tags, reading):
             groups.add("III")
         elif tag in {"adj-i", "adj-ix"} and reading.endswith("い"):
             groups.add("i")
-        elif tag == "adj-na":
+        elif tag == "adj-na" and not {"adv", "aux"}.intersection(primary):
             groups.add("na")
     if len(groups) == 1:
         return next(iter(groups))
+    if "aux" in primary:
+        return "aux"
+    if "adv" in primary:
+        return "adv"
+    if not groups and "vs" in tags and "n" in tags:
+        return "nvs"
     if "adj-na" in tags:
         return "adjn"
     for tag, display in [("n", "n"), ("n-pr", "proper"), ("pn", "pn"), ("adv", "adv"), ("vs", "nvs"),
@@ -102,8 +108,9 @@ def make_row(entry, written, reading, level, glosses, source=None):
     if source and source.get("meanings"):
         english = source["meanings"][:3]
     translation = glosses.get((seq, hira(reading)), "") if valid else ""
+    primary = values(senses[0], "pos") if senses else []
     return [seq if valid else None, written, hira(reading),
-            ("III" if suffix == "する" else group_for(tags,hira(reading))) if valid else "other", translation, aliases, english,
+            ("III" if suffix == "する" else group_for(tags,hira(reading),primary)) if valid else "other", translation, aliases, english,
             level, source["id"] if source else None]
 
 
@@ -126,6 +133,7 @@ def references(source_dir, entries, glosses):
 def common_rows(entries, seen, glosses):
     for seq, entry in entries.items():
         k_parts = entry.findall("k_ele")
+        emitted = set()
         for reading_node in entry.findall("r_ele"):
             reading = reading_node.findtext("reb")
             if not reading or not KANA.fullmatch(reading) or (seq, hira(reading)) in seen:
@@ -141,7 +149,10 @@ def common_rows(entries, seen, glosses):
             written = (common_spellings or spellings)[0].findtext("keb") if spellings else reading
             row = make_row(entry, written, reading, "", glosses)
             if row[0] and row[3] != "proper":
-                yield row
+                key = written, hira(reading)
+                if key not in emitted:
+                    emitted.add(key)
+                    yield row
 
 
 def kanji_metadata(source_dir):
@@ -183,6 +194,8 @@ def main():
         if not line or line.startswith("#"):
             continue
         identifier, kana, meaning = line.split("\t")
+        if (int(identifier), kana) in glosses:
+            raise ValueError(f"Duplicate Vietnamese gloss: {identifier} {kana}")
         glosses[int(identifier), kana] = meaning
     entries = {int(entry.findtext("ent_seq")): entry for entry in xml(args.source_dir / "jmdict.xml.gz", "JMdict")}
     reference, seen, audit = references(args.source_dir, entries, glosses)
