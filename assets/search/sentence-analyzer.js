@@ -332,9 +332,10 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
       (isRoman ? curatedRoman.get(romanKey(source)) : !HAS_HAN.test(source) ? curatedKana.get(phraseKey(source)) : null) : null;
     const reference=isJapanese && curatedJP.get(phraseKey(source));
     const questionEnd=text=>/[?？]\s*$/u.test(text);
-    const example = reference && (!questionEnd(source) || questionEnd(reference.jp) ||
-      /(?:ですか|ますか|ませんか|ましたか)[。.]?$/u.test(reference.jp)) && reference ||
-      (isRoman && /[?？!]$/.test(source) ? null : candidate);
+    const keepsQuestion=example=>example && (!questionEnd(source) || questionEnd(example.jp) ||
+      /(?:ですか|ますか|ませんか|ましたか)[。.]?$/u.test(example.jp));
+    const example = keepsQuestion(reference) ? reference :
+      keepsQuestion(candidate) && !(isRoman && /!$/u.test(source)) ? candidate : null;
     if (unknownUnits || publicParts.some(part => part.kind === 'word' && !part.kana)) {
       notes.push('Một số đoạn nằm ngoài kho dữ liệu hoặc chưa có cách đọc. Phần nhận diện được chỉ mang tính tham khảo.');
     }

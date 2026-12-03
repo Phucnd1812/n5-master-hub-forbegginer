@@ -151,6 +151,9 @@ test('translation preserves syntax, politeness, negation, and fallback on indepe
     else assert.equal(translated,null,jp);
   }
   assert(!documentRules.acceptsAutomatic('玄関',(await engine.search('玄関')).analysis));
+  for (const question of ['ご飯を食べます？','ごはんをたべます？','gohan wo tabemasu?']) {
+    assert.equal((await engine.search(question)).analysis?.translation || '','',question);
+  }
   assert(documentRules.acceptsAutomatic('資料を整理しなければいけません',null));
   assert(documentRules.acceptsAutomatic('明日の朝までに提出しなければならないので、手伝ってください',null));
   assert.match(rules.translateVietnamese('Bạn ăn trưa cùng tôi không?').japaneseText,/食べませんか/);
