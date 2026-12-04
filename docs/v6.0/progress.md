@@ -1,10 +1,14 @@
 # Tiến độ N5 Master Hub 6.0
 
-**Mốc hiện tại — Alpha 4, tích hợp và cá nhân hóa.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Khôi phục từ tag cục bộ `baseline/v6.0-v5.56.1`. Nhánh phát triển `upgrade/v6.0-japanese-native`.
+**Mốc hiện tại — Beta 1.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Khôi phục từ tag cục bộ `baseline/v6.0-v5.56.1`. Nhánh phát triển `upgrade/v6.0-japanese-native`.
 
-## Cổng duyệt trước Beta
+## Bản xem thử Beta 1
 
-Product Owner đã duyệt Alpha 3 tại `348f6a2`. Alpha 4 nối ngữ cảnh quay lại giữa tra cứu, bài học và Giao diện, đưa công cụ ghim vào bản xem trước và bảo toàn khả năng khôi phục bản cũ. Duyệt bản Alpha 4 trước khi sang Beta để đo hiệu suất, kiểm tra giao diện và khả năng truy cập trên toàn bộ luồng. [Hồ sơ Alpha 4](alpha-4-integration.md)
+Chủ dự án phản hồi về màu và chữ của Flashcard trên Alpha 4, đồng thời yêu cầu sang Beta sau khi sửa. Beta 1 áp dụng bảng màu chủ đề lên hai mặt thẻ, các nút ôn và bản xem trước Giao diện. Bản xem thử Windows dùng cổng localhost 3065 và dữ liệu riêng trong trình duyệt. Duyệt hình ảnh, kiểm tra thiết bị thật và đọc kết quả hiệu suất trước khi xét Release Candidate. [Hồ sơ Beta](beta-quality.md)
+
+## Cổng duyệt Alpha 4
+
+Product Owner đã duyệt Alpha 3 tại `348f6a2`. Alpha 4 nối ngữ cảnh quay lại giữa tra cứu, bài học và Giao diện, đưa công cụ ghim vào bản xem trước và bảo toàn khả năng khôi phục bản cũ. [Hồ sơ Alpha 4](alpha-4-integration.md)
 
 - Checkpoint triển khai `4716d8d`, tiếp theo là commit ghi nhận bằng chứng. Chromium chạy 122 ca. WebKit đạt 11/11 ca chọn lọc và 4/4 ca kiểm tra lại trên bản cuối.
 - Nâng cấp thử từ v5.56.1 và Alpha 3 bảo toàn bản sao lưu, tùy chọn, công cụ ghim, dữ liệu nét và phiên JLPT. Các chức năng học chính tiếp tục chạy ngoại tuyến. Ảnh trước/sau và bản xem thử Windows dùng mã hiện hành, cổng cục bộ 3064. Bản xem thử chặn Supabase và Gemini thật.

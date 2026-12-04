@@ -66,6 +66,7 @@ test('Japanese, Romaji, Vietnamese, prefixes, typos, Kanji and curriculum are se
 test('inflected lookups find real lemmas and explain the required compound forms', async () => {
   for (const [query,lemma,key,grammar] of [
     ['owaranai','終わる','negative','nai'],
+    ['shitteimasu','知る','progressivePolite','progressive'],
     ['tabesasenai','食べる','causativeNegative','causative'],
     ['ikanakerebanaranai','行く','duty','obligation'],
     ['nondekara','飲む','afterTe','te-kara'],
@@ -73,6 +74,8 @@ test('inflected lookups find real lemmas and explain the required compound forms
     ['kaerimashita','帰る','mashita','masu'],
     ['行け','行く','imperative','imperative'],
     ['読もう','読む','volitional','volitional'],
+    ['買った','買う','past','ta'],
+    ['読んでいません','読む','progressivePoliteNegative','progressive'],
     ['食べれば','食べる','ba','ba'],
     ['書かせられました','書く','causativePassivePolitePast','causative-passive'],
     ['来させない','来る','causativeNegative','causative'],

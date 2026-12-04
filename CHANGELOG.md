@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.0-beta.1 — Japanese Native · Kiểm định trước phát hành
+
+- Flashcard giáo trình, cá nhân và phiên ôn dùng màu của chủ đề cho hai mặt thẻ, Kana, nhãn, nút nghe, điều hướng và phản hồi.
+- Kana, chữ Hán và công thức dùng font Nhật. Nghĩa tiếng Việt dùng font giao diện. Cả hai làm theo thiết lập cỡ chữ. Bỏ vùng cuộn thừa bên trong tiêu đề thẻ.
+- Đổi dấu mở bộ lọc chương theo màu chủ đề và ẩn mặt không hoạt động khi lật, tránh chữ bị soi ngược trên WebKit.
+- Rà hiệu suất, khả năng truy cập, tương thích PWA và dữ liệu với mốc v5.56.1. [Hồ sơ Beta](docs/v6.0/beta-quality.md)
+
 ## v6.0.0-alpha.4 — Japanese Native · Tích hợp và cá nhân hóa
 
 - Nút Quay lại khôi phục truy vấn, bộ lọc, vị trí, bảng chi tiết, thẻ đang học và nội dung đáp án đang nhập. Có thể mở Giao diện từ bảng tra cứu rồi trở về đúng mục đang xem.

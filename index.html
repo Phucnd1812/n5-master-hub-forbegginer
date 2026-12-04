@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="application-name" content="N5 Master Hub">
-  <meta name="n5-release" content="6.0.0-alpha.4">
+  <meta name="n5-release" content="6.0.0-beta.1">
   <meta name="description" content="Học tiếng Nhật JLPT N5 với từ vựng, Kanji, ngữ pháp và Flashcard ngoại tuyến.">
   <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -15,16 +15,16 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch.png">
-  <title>N5 Master Hub v6.0.0-alpha.4</title>
+  <title>N5 Master Hub v6.0.0-beta.1</title>
   <link rel="stylesheet" href="./assets/fonts/v1/fonts.css">
-  <script src="./assets/vendor/workspace-icons.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./assets/study-engine.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./assets/smart-study.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./assets/ui/appearance.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./assets/learning/practice-store.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./assets/ui/effects.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./assets/ui/native.js?v=6.0.0-alpha.4" defer></script>
-  <script src="./pwa.js?v=6.0.0-alpha.4" defer></script>
+  <script src="./assets/vendor/workspace-icons.js?v=6.0.0-beta.1" defer></script>
+  <script src="./assets/study-engine.js?v=6.0.0-beta.1" defer></script>
+  <script src="./assets/smart-study.js?v=6.0.0-beta.1" defer></script>
+  <script src="./assets/ui/appearance.js?v=6.0.0-beta.1" defer></script>
+  <script src="./assets/learning/practice-store.js?v=6.0.0-beta.1" defer></script>
+  <script src="./assets/ui/effects.js?v=6.0.0-beta.1" defer></script>
+  <script src="./assets/ui/native.js?v=6.0.0-beta.1" defer></script>
+  <script src="./pwa.js?v=6.0.0-beta.1" defer></script>
   <script type="module" src="./assets/ui/reading.js"></script>
   <style>
     :root {
@@ -151,10 +151,10 @@
     .transform-style-3d { -webkit-transform-style: preserve-3d; }
     .backface-hidden { -webkit-backface-visibility: hidden !important; backface-visibility: hidden !important; }
     .flashcard-front-title {
-      width: 100%; max-width: 100%; max-height: 62%;
+      width: 100%; max-width: 100%;
       font-size: clamp(1.15rem, 7.2vw, 3rem); line-height: 1.22;
       overflow-wrap: anywhere; word-break: normal; white-space: normal;
-      overflow-y: auto; padding-inline: .15rem;
+      padding-inline: .15rem;
     }
     .flashcard-front-title.long { font-size: clamp(1rem, 5.2vw, 2.15rem); }
     /* Keep face rotations intact; translateZ(0) here would override rotateY(180deg). */
@@ -167,9 +167,8 @@
     .flashcard-stage { height: clamp(26rem, 64vh, 34rem); height: clamp(26rem, 64svh, 34rem); min-height: 26rem; }
     .flashcard-face-header, .flashcard-face-footer { flex: 0 0 auto; min-width: 0; }
     .flashcard-face-content { flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    .flashcard-front-content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: .5rem 0; }
-    .flashcard-front-title { max-height: 100%; flex: 0 1 auto; overflow-y: auto; }
-    .flashcard-back-content { display: flex; flex-direction: column; justify-content: center; gap: .8rem; padding: .5rem 0; overflow-wrap: anywhere; word-break: normal; }
+    .flashcard-front-content { display: flex; flex-direction: column; align-items: center; justify-content: center; justify-content: safe center; gap: .75rem; padding: .5rem 0; }
+    .flashcard-back-content { display: flex; flex-direction: column; justify-content: center; justify-content: safe center; gap: .8rem; padding: .5rem 0; overflow-wrap: anywhere; word-break: normal; }
     .flashcard-back-content h3, .flashcard-back-content p { max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
     .flashcard-back-formula { white-space: normal; overflow-wrap: anywhere; word-break: break-word; line-height: 1.55; }
     @media (max-width: 639px) {
@@ -594,7 +593,7 @@
       -webkit-tap-highlight-color: transparent;
       transition: transform .17s ease, box-shadow .18s ease, filter .18s ease, border-color .18s ease;
     }
-    #mainContainer button:not([class*="bg-"]) {
+    #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)) {
       border: 1px solid rgba(203,213,225,.74);
       background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(241,245,249,.70));
       color: #334155;
@@ -602,7 +601,7 @@
       -webkit-backdrop-filter: blur(13px) saturate(150%);
       backdrop-filter: blur(13px) saturate(150%);
     }
-    #mainContainer button:not([class*="bg-"]):hover {
+    #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)):hover {
       transform: translateY(-1px);
       border-color: rgba(14,165,233,.38);
       background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(224,242,254,.78));
@@ -610,17 +609,17 @@
     }
     #mainContainer button[class*="bg-"]:hover { transform: translateY(-1px); filter: brightness(1.035) saturate(1.04); box-shadow: 0 7px 17px rgba(15,23,42,.11), inset 0 1px rgba(255,255,255,.25); }
     #mainContainer button:active { transform: translateY(0) scale(.985); }
-    #mainContainer button:focus-visible, #sidebar button:focus-visible, #sidebar summary:focus-visible {
+    #mainContainer button:not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)):focus-visible, #sidebar button:focus-visible, #sidebar summary:focus-visible {
       outline: 3px solid rgba(14,165,233,.48);
       outline-offset: 3px;
     }
-    html.dark #mainContainer button:not([class*="bg-"]) {
+    html.dark #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)) {
       color: #e2e8f0;
       border-color: rgba(148,163,184,.22);
       background: linear-gradient(145deg, rgba(51,65,85,.76), rgba(15,23,42,.78));
       box-shadow: 0 3px 10px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.06);
     }
-    html.dark #mainContainer button:not([class*="bg-"]):hover {
+    html.dark #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)):hover {
       background: linear-gradient(145deg, rgba(71,85,105,.86), rgba(30,41,59,.88));
       border-color: rgba(56,189,248,.42);
       box-shadow: 0 7px 18px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.08);
@@ -628,7 +627,7 @@
 
     /* Text fields use a thicker, more opaque standard material for legibility. */
     #mainContainer input:not([type="checkbox"]):not([type="radio"]),
-    #mainContainer select,
+    #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)),
     #mainContainer textarea {
       background-color: rgba(255,255,255,.86);
       border-color: rgba(148,163,184,.40);
@@ -638,7 +637,7 @@
       transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
     }
     #mainContainer input:not([type="checkbox"]):not([type="radio"]):focus,
-    #mainContainer select:focus,
+    #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)):focus,
     #mainContainer textarea:focus {
       background-color: rgba(255,255,255,.98);
       border-color: rgba(14,165,233,.62);
@@ -646,7 +645,7 @@
       outline: none;
     }
     html.dark #mainContainer input:not([type="checkbox"]):not([type="radio"]),
-    html.dark #mainContainer select,
+    html.dark #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)),
     html.dark #mainContainer textarea {
       background-color: rgba(15,23,42,.88);
       border-color: rgba(100,116,139,.55);
@@ -654,7 +653,7 @@
       box-shadow: inset 0 1px 2px rgba(0,0,0,.16);
     }
     html.dark #mainContainer input:not([type="checkbox"]):not([type="radio"]):focus,
-    html.dark #mainContainer select:focus,
+    html.dark #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)):focus,
     html.dark #mainContainer textarea:focus {
       background-color: rgba(2,6,23,.92);
       border-color: rgba(56,189,248,.65);
@@ -708,8 +707,8 @@
 @media (prefers-reduced-transparency: reduce) {
       #sidebar, #mainLayout > header, #sidebar nav .nav-group,
       #sidebar nav .nav-group .nav-item, #globalSearchInput,
-      #mainContainer .group[class*="cursor-pointer"], #mainContainer button:not([class*="bg-"]),
-      #mainContainer input:not([type="checkbox"]):not([type="radio"]), #mainContainer select, #mainContainer textarea {
+      #mainContainer .group[class*="cursor-pointer"], #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)),
+      #mainContainer input:not([type="checkbox"]):not([type="radio"]), #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)), #mainContainer textarea {
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
       }
@@ -889,19 +888,19 @@
       backdrop-filter: blur(22px) saturate(190%);
     }
 
-    #mainContainer button:not([class*="bg-"]) {
+    #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)) {
       background: linear-gradient(145deg, rgba(255,255,255,.38), rgba(224,242,254,.20)) !important;
       border-color: rgba(255,255,255,.72) !important;
       box-shadow: 0 4px 12px rgba(15,23,42,.045), inset 0 1px rgba(255,255,255,.86), inset 0 -1px rgba(255,255,255,.15);
       -webkit-backdrop-filter: blur(20px) saturate(190%);
       backdrop-filter: blur(20px) saturate(190%);
     }
-    #mainContainer button:not([class*="bg-"]):hover {
+    #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)):hover {
       background: linear-gradient(145deg, rgba(255,255,255,.58), rgba(224,242,254,.34)) !important;
       box-shadow: 0 8px 19px rgba(15,23,42,.075), inset 0 1px rgba(255,255,255,.95);
     }
     #mainContainer input:not([type="checkbox"]):not([type="radio"]),
-    #mainContainer select, #mainContainer textarea {
+    #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)), #mainContainer textarea {
       background-color: rgba(255,255,255,.54) !important;
       border-color: rgba(255,255,255,.78) !important;
       box-shadow: inset 0 1px 2px rgba(255,255,255,.74), 0 3px 9px rgba(15,23,42,.035);
@@ -909,7 +908,7 @@
       backdrop-filter: blur(18px) saturate(175%);
     }
     #mainContainer input:not([type="checkbox"]):not([type="radio"]):focus,
-    #mainContainer select:focus, #mainContainer textarea:focus {
+    #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)):focus, #mainContainer textarea:focus {
       background-color: rgba(255,255,255,.78) !important;
     }
     .n5-auto-collapse > summary {
@@ -966,12 +965,12 @@
     html.dark #mainContainer .group[class*="cursor-pointer"]::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.20), rgba(255,255,255,.04), transparent); }
     html.dark #mainContainer .group[class*="cursor-pointer"]:hover { background: linear-gradient(145deg, rgba(51,65,85,.54), rgba(8,47,73,.40) 58%, rgba(6,46,40,.36)) !important; }
     html.dark #mainContainer .grid > div[class*="rounded-2xl"][class*="shadow-sm"]:not(.grammar-card) { background-color: rgba(15,23,42,.38) !important; border-color: rgba(148,163,184,.22) !important; }
-    html.dark #mainContainer button:not([class*="bg-"]) { background: linear-gradient(145deg, rgba(51,65,85,.42), rgba(15,23,42,.30)) !important; border-color: rgba(148,163,184,.25) !important; }
-    html.dark #mainContainer button:not([class*="bg-"]):hover { background: linear-gradient(145deg, rgba(71,85,105,.56), rgba(30,41,59,.42)) !important; }
+    html.dark #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)) { background: linear-gradient(145deg, rgba(51,65,85,.42), rgba(15,23,42,.30)) !important; border-color: rgba(148,163,184,.25) !important; }
+    html.dark #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)):hover { background: linear-gradient(145deg, rgba(71,85,105,.56), rgba(30,41,59,.42)) !important; }
     html.dark #mainContainer input:not([type="checkbox"]):not([type="radio"]),
-    html.dark #mainContainer select, html.dark #mainContainer textarea { background-color: rgba(15,23,42,.56) !important; border-color: rgba(148,163,184,.28) !important; }
+    html.dark #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)), html.dark #mainContainer textarea { background-color: rgba(15,23,42,.56) !important; border-color: rgba(148,163,184,.28) !important; }
     html.dark #mainContainer input:not([type="checkbox"]):not([type="radio"]):focus,
-    html.dark #mainContainer select:focus, html.dark #mainContainer textarea:focus { background-color: rgba(15,23,42,.74) !important; }
+    html.dark #mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)):focus, html.dark #mainContainer textarea:focus { background-color: rgba(15,23,42,.74) !important; }
     html.dark .n5-auto-collapse > summary { background: linear-gradient(145deg, rgba(30,41,59,.46), rgba(15,23,42,.36)) !important; border-color: rgba(148,163,184,.24) !important; }
     html.dark .n5-auto-collapse > summary::after { background: rgba(51,65,85,.52) !important; border-color: rgba(148,163,184,.20); }
     html.dark #quickActions button { background: linear-gradient(135deg, rgba(14,165,233,.52), rgba(3,105,161,.46) 52%, rgba(16,185,129,.36)) !important; }
@@ -979,7 +978,7 @@
     @media (prefers-reduced-transparency: reduce) {
       #sidebar, #mainLayout > header, #sidebar nav .nav-group,
       #sidebar nav .nav-group .nav-item, #globalSearchInput,
-      #mainContainer .group[class*="cursor-pointer"], #mainContainer button:not([class*="bg-"]),
+      #mainContainer .group[class*="cursor-pointer"], #mainContainer button:not([class*="bg-"]):not(:where(.n5-memory-control,.n5-p-button,.n5-p-study,.n5-sample-flashcard)),
       #mainContainer input:not([type="checkbox"]):not([type="radio"]), #mainContainer select,
       #mainContainer textarea, .n5-auto-collapse > summary {
         -webkit-backdrop-filter: none !important;
@@ -1359,7 +1358,7 @@ button { -webkit-tap-highlight-color: transparent; }
 #mainContainer button { transition:transform .16s ease, box-shadow .16s ease, background .16s ease; }
 #mainContainer button:active { transform:scale(.985); }
 #mainContainer input:not([type=checkbox]):not([type=radio]),
-#mainContainer select, #mainContainer textarea {
+#mainContainer select:not(:where(.n5-memory-control,.n5-p-actions select)), #mainContainer textarea {
   border-radius:12px; min-height:42px;
 }
 html.dark #mainContainer { background:var(--n5-bg) !important; }
@@ -1571,8 +1570,7 @@ html.dark #dashboardPage .dashboard-hero { background:linear-gradient(118deg,#78
 #mainContainer[data-n5-page="flashcard"] h1 { font-size:clamp(1.5rem,2.4vw,2rem); letter-spacing:-.04em; }
 #mainContainer[data-n5-page="flashcard"] .flashcard-stage { border-radius:26px; filter:drop-shadow(0 16px 26px rgba(24,39,75,.08)); }
 #mainContainer[data-n5-page="flashcard"] .flashcard-face { border-radius:25px !important; border:1px solid var(--n5-border); box-shadow:var(--n5-shadow); }
-#mainContainer[data-n5-page="flashcard"] button { min-height:42px; }
-#mainContainer[data-n5-page="flashcard"] .flashcard-front-face { background:linear-gradient(145deg,var(--n5-surface),var(--n5-surface-soft)) !important; }
+#mainContainer[data-n5-page="flashcard"] button { min-height:44px; }
 
 /* Conjugation and practice lessons: strengthen the learning sequence */
 #mainContainer[data-n5-page="conjugation"] > div,
@@ -1692,10 +1690,9 @@ html.dark #dashboardPage .dashboard-hero { background:linear-gradient(118deg,#78
 
 /* v5.31: Flashcard motion + local handwriting selection. */
 .flashcard-stage { position:relative; will-change:transform,opacity; }
-.flashcard-stage.n5-fc-remembered .flashcard-back-face { box-shadow:0 0 0 4px rgba(16,185,129,.55),0 22px 55px rgba(16,185,129,.22) !important; }
-.flashcard-stage.n5-fc-retry .flashcard-back-face { box-shadow:0 0 0 4px rgba(245,158,11,.55),0 22px 55px rgba(245,158,11,.2) !important; }
-.n5-flashcard-feedback { position:absolute; z-index:30; left:50%; top:48%; transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.7); color:white; font-size:1.1rem; font-weight:900; padding:14px 25px; border-radius:18px; text-shadow:0 1px 3px rgba(0,0,0,.15); box-shadow:0 12px 45px rgba(0,0,0,.2); backdrop-filter:blur(12px); background:rgba(16,185,129,.9); pointer-events:none; white-space:nowrap; animation:n5-fc-feedback-in .28s cubic-bezier(.18,1.5,.4,1) both; }
-.n5-fc-retry .n5-flashcard-feedback { background:rgba(217,119,6,.92); }
+.flashcard-stage:is(.n5-fc-remembered,.n5-fc-retry) .flashcard-back-face { outline:3px solid var(--n5-accent-strong); }
+.n5-flashcard-feedback { position:absolute; z-index:30; left:50%; top:48%; transform:translate(-50%,-50%); border:1px solid var(--n5-border); color:var(--n5-on-accent); font-size:1.1rem; font-weight:900; padding:14px 25px; border-radius:18px; text-shadow:0 1px 3px rgba(0,0,0,.15); box-shadow:0 12px 45px rgba(0,0,0,.2); backdrop-filter:blur(12px); background:var(--n5-accent-strong); pointer-events:none; white-space:nowrap; animation:n5-fc-feedback-in .28s cubic-bezier(.18,1.5,.4,1) both; }
+.n5-fc-retry .n5-flashcard-feedback { background:var(--n5-surface);color:var(--n5-text);border-color:var(--n5-accent-strong); }
 @keyframes n5-fc-feedback-in { from {opacity:0;transform:translate(-50%,-43%) scale(.7)} to {opacity:1;transform:translate(-50%,-50%) scale(1)} }
 @media (prefers-reduced-motion:reduce) { .n5-flashcard-feedback { animation:none!important; } .flashcard-stage { will-change:auto; } }
 
@@ -1897,21 +1894,21 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
 <style>
 .n5-personal-overlay{position:fixed;inset:0;z-index:180;background:rgba(2,12,26,.55);display:flex;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain}
-.n5-personal-dialog{width:min(100%,550px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:#fff;color:#142437;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 25px 80px #0005;}
-.dark .n5-personal-dialog{background:#142337;color:#e5eef7}.n5-personal-dialog label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.4 system-ui}.n5-personal-dialog input,.n5-personal-dialog select,.n5-personal-dialog textarea,.n5-p-actions select,.n5-p-actions input{width:100%;box-sizing:border-box;border:1px solid #94a3b877;background:#94a3b812;color:inherit;border-radius:12px;padding:10px;font:400 16px/1.4 system-ui;min-width:0}.n5-personal-dialog textarea{resize:vertical}.n5-p-button{padding:10px 13px;border-radius:12px;border:1px solid #94a3b855;background:#94a3b816;color:inherit;font-weight:700;font-size:13px;line-height:1.35;cursor:pointer;min-height:40px}.n5-p-button.primary{background:#0579b5;color:#fff;border-color:transparent}.n5-p-button.retry{background:#fef3c7;color:#92400e;border-color:#fbbf24}.n5-p-button:disabled{opacity:.4;cursor:default}.n5-p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.n5-p-actions select,.n5-p-actions input{flex:1 1 140px;width:auto}.n5-p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #94a3b855;overflow-wrap:anywhere}.n5-p-row>div:first-child{min-width:0;flex:1}.n5-p-study{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:290px;padding:24px;border:1px solid #7dd3fc;border-radius:24px;background:linear-gradient(145deg,#eefaff,#e6fcf4);color:#16344c;text-align:center;overflow-wrap:anywhere;animation:n5PEnter .2s ease-out}.n5-p-study strong{font-size:clamp(24px,6vw,38px);line-height:1.5}.n5-p-study.answer{background:linear-gradient(140deg,#123449,#075b55);color:#fff}.dark .n5-p-study:not(.answer){background:#193347;color:#eff9ff}.n5-p-add{font-size:12px;white-space:nowrap}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto}.n5-smart-row>.n5-p-actions{justify-content:end}.n5-smart-row>.n5-p-add{grid-column:1/-1;justify-self:end}.n5-smart-row>.n5-p-actions .n5-p-add{white-space:normal}@keyframes n5PEnter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.n5-p-study{animation:none}}@media(max-width:600px){.n5-personal-overlay{align-items:flex-end;padding:8px}.n5-personal-dialog{max-height:85dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.n5-smart-row>.n5-p-actions{grid-column:1/-1}.n5-p-row{align-items:flex-start}.n5-p-row .n5-p-actions{flex-direction:column}}
+.n5-personal-dialog{width:min(100%,550px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:var(--n5-surface-elevated);color:var(--n5-text);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 25px 80px #0005;}
+.n5-personal-dialog label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.4 var(--n5-font-interface)}.n5-personal-dialog input,.n5-personal-dialog select,.n5-personal-dialog textarea,.n5-p-actions select,.n5-p-actions input{width:100%;box-sizing:border-box;border:1px solid var(--n5-border);background:var(--n5-surface-soft);color:inherit;border-radius:12px;padding:10px;font:400 16px/1.4 var(--n5-font-interface);min-width:0}.n5-personal-dialog textarea{resize:vertical}.n5-p-button{padding:10px 13px;border-radius:12px;border:1px solid var(--n5-border);background:var(--n5-surface);color:var(--n5-text);font-weight:700;font-size:13px;line-height:1.35;cursor:pointer;min-height:40px}.n5-p-button.primary{background:var(--n5-accent-strong);color:var(--n5-on-accent);border-color:var(--n5-accent-strong)}.n5-p-button.retry{background:var(--n5-accent-soft);color:var(--n5-accent-strong);border-color:var(--n5-border)}.n5-p-button:disabled{opacity:.4;cursor:default}.n5-p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.n5-p-actions select,.n5-p-actions input{flex:1 1 140px;width:auto}.n5-p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--n5-border);overflow-wrap:anywhere}.n5-p-row>div:first-child{min-width:0;flex:1}.n5-p-study{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:290px;padding:24px;border:1px solid var(--n5-border);border-radius:var(--n5-card-radius);background:var(--n5-surface-elevated);color:var(--n5-text);text-align:center;overflow-wrap:anywhere;animation:n5PEnter .2s ease-out}.n5-p-study strong{font-size:clamp(24px,6vw,38px);line-height:1.5}.n5-p-study.answer{background:var(--n5-accent-soft);color:var(--n5-text)}.n5-p-add{font-size:12px;white-space:nowrap}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto}.n5-smart-row>.n5-p-actions{justify-content:end}.n5-smart-row>.n5-p-add{grid-column:1/-1;justify-self:end}.n5-smart-row>.n5-p-actions .n5-p-add{white-space:normal}@keyframes n5PEnter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.n5-p-study{animation:none}}@media(max-width:600px){.n5-personal-overlay{align-items:flex-end;padding:8px}.n5-personal-dialog{max-height:85dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.n5-smart-row>.n5-p-actions{grid-column:1/-1}.n5-p-row{align-items:flex-start}.n5-p-row .n5-p-actions{flex-direction:column}}
 </style>
-  <link rel="stylesheet" href="./assets/tailwind.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/search/lookup.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/learning/builder.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/learning/checker.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/ui/premium.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/ui/native.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/ui/learning.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/translation/translation.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/search/result.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=6.0.0-alpha.4">
-  <link rel="stylesheet" href="./assets/ui/identity.css?v=6.0.0-alpha.4">
+  <link rel="stylesheet" href="./assets/tailwind.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/search/lookup.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/learning/builder.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/learning/checker.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/ui/premium.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/ui/native.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/ui/learning.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/translation/translation.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/search/result.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=6.0.0-beta.1">
+  <link rel="stylesheet" href="./assets/ui/identity.css?v=6.0.0-beta.1">
 </head>
 <body class="h-full bg-slate-50 dark:bg-jpdark-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
   <div id="app" class="flex h-screen overflow-hidden">
@@ -2710,7 +2707,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function n5LoadLookup() {
-      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=6.0.0-alpha.4'),n5EnsurePack()]).then(([{createLookupUI}]) => {
+      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=6.0.0-beta.1'),n5EnsurePack()]).then(([{createLookupUI}]) => {
         n5LookupUI = createLookupUI({
           sources: () => ({vocab:N5_ALL_VOCAB,kanji:N5_ALL_KANJI,grammar:GRAMMAR_DATA,imported:n5PackRows}),
           dictionaryRevision: () => n5PackRevision,
@@ -2883,7 +2880,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       panel.showModal();
       document.getElementById('handwritingSearchToggle').setAttribute('aria-expanded','true');
       handwritingControls();
-      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=6.0.0-alpha.4').then(({createHandwritingCanvas}) => {
+      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=6.0.0-beta.1').then(({createHandwritingCanvas}) => {
         handwritingCanvas = createHandwritingCanvas(document.getElementById('handwritingSearchCanvas'), {
           getStrokes:() => handwritingStrokes,
           start(stroke) {
@@ -6325,13 +6322,13 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const focusedReviewMode = state.fcMode === 'unremembered';
       if (focusedReviewMode && state.fcIndex >= pool.length) {
         container.innerHTML = `
-          <div class="max-w-2xl mx-auto text-center py-16 px-6 bg-white/90 dark:bg-jpdark-900/90 rounded-3xl border border-emerald-200 dark:border-emerald-900 shadow-sm space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center"><i data-lucide="check-check" class="w-9 h-9"></i></div>
+          <div class="max-w-2xl mx-auto text-center py-16 px-6 n5-memory-panel space-y-4">
+            <div class="w-16 h-16 mx-auto n5-memory-badge rounded-2xl flex items-center justify-center"><i data-lucide="check-check" class="w-9 h-9"></i></div>
             <h1 class="text-2xl font-extrabold">Bạn đã đi hết bộ thẻ này!</h1>
-            <p class="text-sm text-slate-500">Những mục bạn vừa đánh dấu “Đã nhớ” đã được chuyển ra khỏi danh sách. Các mục còn lại vẫn được giữ để bạn luyện tiếp sau.</p>
+            <p class="text-sm n5-memory-note">Những mục bạn vừa đánh dấu “Đã nhớ” đã được chuyển ra khỏi danh sách. Các mục còn lại vẫn được giữ để bạn luyện tiếp sau.</p>
             <div class="flex flex-wrap justify-center gap-2">
-              <button onclick="exitUnrememberedFlashcards()" class="px-5 py-3 rounded-xl bg-sky-600 text-white font-bold">Về danh sách chưa nhớ</button>
-              <button onclick="startUnrememberedFlashcards()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Luyện lại bộ còn lại</button>
+              <button onclick="exitUnrememberedFlashcards()" class="n5-memory-control n5-memory-primary">Về danh sách chưa nhớ</button>
+              <button onclick="startUnrememberedFlashcards()" class="n5-memory-control">Luyện lại bộ còn lại</button>
             </div>
           </div>`;
         lucide.createIcons();
@@ -6339,10 +6336,10 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       }
       if (pool.length === 0) {
         container.innerHTML = `
-          <div class="max-w-2xl mx-auto text-center py-20 bg-white/80 dark:bg-jpdark-900/80 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <i data-lucide="layers-3" class="w-10 h-10 mx-auto mb-3 text-sky-500"></i>
-            <p class="text-slate-600 dark:text-slate-300">${focusedReviewMode ? 'Hiện chưa có mục nào được đánh dấu Chưa nhớ.' : 'Không có thẻ nào thuộc chương đã chọn.'}</p>
-            <button onclick="${focusedReviewMode ? 'exitUnrememberedFlashcards()' : "setFlashcardLesson('ALL')"}" class="mt-4 px-4 py-2 bg-sakura-500 text-white rounded-xl text-sm font-semibold">${focusedReviewMode ? 'Về danh sách' : 'Hiện tất cả chương'}</button>
+          <div class="max-w-2xl mx-auto text-center py-20 n5-memory-panel">
+            <i data-lucide="layers-3" class="w-10 h-10 mx-auto mb-3 n5-memory-label"></i>
+            <p class="n5-memory-note">${focusedReviewMode ? 'Hiện chưa có mục nào được đánh dấu Chưa nhớ.' : 'Không có thẻ nào thuộc chương đã chọn.'}</p>
+            <button onclick="${focusedReviewMode ? 'exitUnrememberedFlashcards()' : "setFlashcardLesson('ALL')"}" class="mt-4 n5-memory-control n5-memory-primary">${focusedReviewMode ? 'Về danh sách' : 'Hiện tất cả chương'}</button>
           </div>
         `;
         lucide.createIcons();
@@ -6371,40 +6368,40 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           <!-- Top Header Controls -->
           <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-bold text-slate-900 dark:text-white">${focusedReviewMode ? 'Ôn luyện nội dung chưa nhớ' : 'Flashcards'}</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Dùng phím mũi tên [← / →] để đổi thẻ, [Space] để lật</p>
+              <h1 class="text-2xl font-bold">${focusedReviewMode ? 'Ôn luyện nội dung chưa nhớ' : 'Flashcards'}</h1>
+              <p class="text-xs n5-memory-note">Dùng phím mũi tên [← / →] để đổi thẻ, [Space] để lật</p>
             </div>
             ${focusedReviewMode ? `
               <div class="flex flex-wrap items-center justify-center gap-2">
-                <span class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 text-xs font-bold">${pool.length} mục chưa nhớ</span>
-                <button onclick="toggleFlashcardShuffle()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-jpdark-800 text-xs font-bold"><i data-lucide="shuffle" class="w-4 h-4 inline mr-1"></i>${state.fcShuffle ? 'Đang xáo trộn' : 'Xáo thẻ'}</button>
-                <button onclick="exitUnrememberedFlashcards()" class="px-3 py-2 rounded-xl bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-200 text-xs font-bold">← Danh sách</button>
+                <span class="n5-memory-badge">${pool.length} mục chưa nhớ</span>
+                <button onclick="toggleFlashcardShuffle()" class="n5-memory-control" aria-pressed="${state.fcShuffle}"><i data-lucide="shuffle" class="w-4 h-4 inline mr-1"></i>${state.fcShuffle ? 'Đang xáo trộn' : 'Xáo thẻ'}</button>
+                <button onclick="exitUnrememberedFlashcards()" class="n5-memory-control">← Danh sách</button>
               </div>` : `
-              <div class="flex flex-wrap justify-center bg-slate-200 dark:bg-jpdark-800 p-1 rounded-xl">
-                <button onclick="setFlashcardCategory('vocab')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${state.fcCategory==='vocab'?'bg-white dark:bg-jpdark-900 text-sky-600 shadow-sm':'text-slate-600 dark:text-slate-400'}">Từ vựng</button>
-                <button onclick="setFlashcardCategory('kanji')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${state.fcCategory==='kanji'?'bg-white dark:bg-jpdark-900 text-sky-600 shadow-sm':'text-slate-600 dark:text-slate-400'}">Chữ Hán</button>
-                <button onclick="setFlashcardCategory('grammar')" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${state.fcCategory==='grammar'?'bg-white dark:bg-jpdark-900 text-sky-600 shadow-sm':'text-slate-600 dark:text-slate-400'}">Ngữ pháp</button>
+              <div class="n5-memory-categories flex flex-wrap justify-center p-1 rounded-xl">
+                <button onclick="setFlashcardCategory('vocab')" class="n5-memory-control" aria-pressed="${state.fcCategory==='vocab'}">Từ vựng</button>
+                <button onclick="setFlashcardCategory('kanji')" class="n5-memory-control" aria-pressed="${state.fcCategory==='kanji'}">Chữ Hán</button>
+                <button onclick="setFlashcardCategory('grammar')" class="n5-memory-control" aria-pressed="${state.fcCategory==='grammar'}">Ngữ pháp</button>
               </div>`}
           </div>
 
           ${!focusedReviewMode ? `
           <details class="n5-memory-settings" ${flashcardFiltersOpen?'open':''}
             ontoggle="if(this.isConnected)flashcardFiltersOpen=this.open">
-          <summary>Chương và thứ tự thẻ</summary>
-          <div class="flex flex-col sm:flex-row sm:items-end gap-3 rounded-2xl border border-sky-200/70 dark:border-slate-700 bg-white/75 dark:bg-jpdark-900/75 p-4 shadow-sm">
+          <summary><span class="n5-memory-disclosure" aria-hidden="true"></span>Chương và thứ tự thẻ</summary>
+          <div class="flex flex-col sm:flex-row sm:items-end gap-3 n5-memory-panel p-4">
             <div class="flex-1 min-w-0">
-              <label for="flashcardChapterSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">${chapterLabel}</label>
-              <select id="flashcardChapterSelect" onchange="setFlashcardLesson(this.value)" class="w-full bg-slate-50 dark:bg-jpdark-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm rounded-xl px-3 py-2.5 outline-none focus:border-sky-500">${chapterOptionsHtml}</select>
+              <label for="flashcardChapterSelect" class="block text-xs font-bold n5-memory-note mb-1.5">${chapterLabel}</label>
+              <select id="flashcardChapterSelect" onchange="setFlashcardLesson(this.value)" class="n5-memory-control w-full">${chapterOptionsHtml}</select>
             </div>
-            <button onclick="toggleFlashcardShuffle()" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.fcShuffle ? 'bg-gradient-to-r from-sky-500 to-green-500 text-white shadow-md shadow-sky-500/20' : 'bg-slate-100 dark:bg-jpdark-800 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-700'}">
+            <button onclick="toggleFlashcardShuffle()" class="n5-memory-control" aria-pressed="${state.fcShuffle}">
               <i data-lucide="shuffle" class="w-4 h-4"></i>${state.fcShuffle ? 'Đang xáo trộn' : 'Xáo thứ tự thẻ'}
             </button>
           </div></details>` : ''}
 
           <!-- Progress Header Indicator -->
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div class="flex items-center justify-between text-xs font-semibold n5-memory-note">
             <span>Thẻ ${state.fcIndex + 1} / ${chapterCount}</span>
-            <span>${focusedReviewMode ? 'Chỉ gồm mục bạn đã đánh dấu Chưa nhớ' : `${state.fcShuffle ? 'Thứ tự ngẫu nhiên' : 'Thứ tự giáo trình'} · <strong class="text-slate-800 dark:text-slate-200">${state.fcFilterLesson === 'ALL' ? 'Tất cả chương' : state.fcFilterLesson}</strong>`}</span>
+            <span>${focusedReviewMode ? 'Chỉ gồm mục bạn đã đánh dấu Chưa nhớ' : `${state.fcShuffle ? 'Thứ tự ngẫu nhiên' : 'Thứ tự giáo trình'} · <strong>${state.fcFilterLesson === 'ALL' ? 'Tất cả chương' : state.fcFilterLesson}</strong>`}</span>
           </div>
 
           <div class="n5-fc-track" role="progressbar" aria-label="Vị trí thẻ ôn"
@@ -6415,43 +6412,43 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           <div class="perspective-1000 flashcard-stage w-full cursor-pointer select-none" data-card-id="${card.id}" tabindex="0" role="region" aria-label="Thẻ ôn tập" onclick="toggleCardFlip()">
             <div id="flashcardElement" class="relative w-full h-full duration-500 transform-style-3d ${state.fcFlipped ? 'rotate-y-180' : ''}">
               <!-- FRONT FACE -->
-              <div aria-hidden="${state.fcFlipped}" ${state.fcFlipped?"inert":""} class="flashcard-face flashcard-front-face absolute inset-0 w-full h-full bg-white dark:bg-jpdark-900 border-2 border-sky-200 dark:border-slate-700 rounded-3xl p-5 sm:p-8 flex flex-col items-center shadow-xl backface-hidden">
-                <div class="flashcard-face-header w-full flex justify-between items-center text-xs text-slate-400 font-semibold">
-                  <span class="px-2.5 py-1 bg-sky-50 dark:bg-sky-950/40 rounded-lg text-sky-700 dark:text-sky-300">${card.lesson || card.group}</span>
+              <div aria-hidden="${state.fcFlipped}" ${state.fcFlipped?"inert":""} class="flashcard-face flashcard-front-face absolute inset-0 w-full h-full p-5 sm:p-8 flex flex-col items-center backface-hidden">
+                <div class="flashcard-face-header w-full flex justify-between items-center text-xs font-semibold">
+                  <span class="n5-memory-badge">${card.lesson || card.group}</span>
                   <span>Chạm hoặc Space để lật</span>
                 </div>
                 <div class="flashcard-face-content flashcard-front-content text-center">
-                  <h2 lang="ja" class="flashcard-front-title font-semibold text-slate-900 dark:text-white font-jp ${String(fcFront).length > 22 ? 'long' : ''}">${studyEscape(fcFront)}</h2>
-                  ${fcReading && fcReading !== fcFront ? `<p class="text-lg font-semibold text-sky-500 font-jp shrink-0">${studyEscape(fcReading)}</p>` : ''}
+                  <h2 lang="ja" class="flashcard-front-title font-semibold ${String(fcFront).length > 22 ? 'long' : ''}">${studyEscape(fcFront)}</h2>
+                  ${fcReading && fcReading !== fcFront ? `<p lang="ja" class="n5-memory-kana">${studyEscape(fcReading)}</p>` : ''}
                 </div>
-                <button type="button" aria-label="Nghe tiếng Nhật" onclick="event.stopPropagation(); playAudio(${studyJsStringArg(card.audio || card.kanji || card.title)})" class="flashcard-face-footer p-3 bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-300 rounded-2xl hover:scale-110 transition-transform">
+                <button type="button" aria-label="Nghe tiếng Nhật" onclick="event.stopPropagation(); playAudio(${studyJsStringArg(card.audio || card.kanji || card.title)})" class="flashcard-face-footer n5-memory-control n5-memory-audio">
                   <i data-lucide="volume-2" class="w-6 h-6"></i>
                 </button>
               </div>
 
               <!-- BACK FACE -->
-              <div aria-hidden="${!state.fcFlipped}" ${state.fcFlipped?"":"inert"} class="flashcard-face flashcard-back-face absolute inset-0 w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-8 flex flex-col items-center shadow-xl backface-hidden">
-                <div class="flashcard-face-header w-full flex justify-between items-center text-xs text-slate-400 font-semibold">
+              <div aria-hidden="${!state.fcFlipped}" ${state.fcFlipped?"":"inert"} class="flashcard-face flashcard-back-face absolute inset-0 w-full h-full p-5 sm:p-8 flex flex-col items-center backface-hidden">
+                <div class="flashcard-face-header w-full flex justify-between items-center text-xs font-semibold">
                   <span>Đáp án</span>
                   <span>Chạm để lật lại</span>
                 </div>
                 <div class="flashcard-face-content flashcard-back-content text-center max-w-md">
-                  <p class="text-[10px] uppercase tracking-[.18em] font-bold text-sky-300/80">${fcIsVocab ? 'Nghĩa tiếng Việt' : fcIsKanji ? 'Ý nghĩa chữ Hán' : 'Ý nghĩa / cách dùng'}</p>
-                  <h3 class="text-2xl font-bold text-sky-200">${studyEscape(fcMeaning)}</h3>
-                  ${fcIsVocab && fcReading ? `<p class="text-base font-semibold text-white/90 font-jp">${studyEscape(fcFront)}（${studyEscape(fcReading)}）</p>` : ''}
-                  ${fcDetail ? `<p class="text-xs text-slate-300 leading-relaxed">${studyEscape(fcDetail)}</p>` : ''}
-                  ${(card.brief || card.explanation) ? `<p class="text-xs text-slate-300 leading-relaxed">${studyEscape(card.brief || card.explanation)}</p>` : ''}
-                  ${card.hanviet ? `<p class="text-sm font-semibold text-emerald-300">Âm Hán Việt: ${studyEscape(card.hanviet)}</p>` : ''}
-                  ${card.formula ? `<p class="flashcard-back-formula text-xs font-mono bg-slate-800/90 p-2 rounded-lg text-sky-200">${studyEscape(card.formula)}</p>` : ''}
+                  <p class="n5-memory-label">${fcIsVocab ? 'Nghĩa tiếng Việt' : fcIsKanji ? 'Ý nghĩa chữ Hán' : 'Ý nghĩa / cách dùng'}</p>
+                  <h3 lang="vi" class="n5-memory-meaning">${studyEscape(fcMeaning)}</h3>
+                  ${fcIsVocab && fcReading ? `<p lang="ja" class="n5-memory-kana">${studyEscape(fcFront)}（${studyEscape(fcReading)}）</p>` : ''}
+                  ${fcDetail ? `<p class="n5-memory-note">${studyEscape(fcDetail)}</p>` : ''}
+                  ${(card.brief || card.explanation) ? `<p class="n5-memory-note">${studyEscape(card.brief || card.explanation)}</p>` : ''}
+                  ${card.hanviet ? `<p class="n5-memory-note">Âm Hán Việt: ${studyEscape(card.hanviet)}</p>` : ''}
+                  ${card.formula ? `<p lang="ja" class="flashcard-back-formula n5-memory-formula">${studyEscape(card.formula)}</p>` : ''}
                 </div>
                 <div class="flashcard-face-footer n5-memory-actions flex flex-wrap items-center justify-center gap-2 pt-2">
-                  <button onclick="event.stopPropagation(); playFlashcardVietnameseAudio()" aria-label="Nghe nghĩa tiếng Việt" title="Nghe nghĩa tiếng Việt" class="px-3 py-2 bg-sky-900/70 hover:bg-sky-800 text-sky-200 rounded-xl text-xs font-bold flex items-center">
+                  <button onclick="event.stopPropagation(); playFlashcardVietnameseAudio()" aria-label="Nghe nghĩa tiếng Việt" title="Nghe nghĩa tiếng Việt" class="n5-memory-control n5-memory-audio">
                     <i data-lucide="volume-2" class="w-4 h-4 mr-1"></i> Nghe tiếng Việt
                   </button>
-                  <button onclick="event.stopPropagation(); markFlashcardKnowledge('${card.id}', false)" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-white rounded-xl text-xs font-bold flex items-center">
+                  <button onclick="event.stopPropagation(); markFlashcardKnowledge('${card.id}', false)" class="n5-memory-control n5-memory-retry">
                     <i data-lucide="rotate-ccw" class="w-4 h-4 mr-1"></i> Chưa nhớ
                   </button>
-                  <button onclick="event.stopPropagation(); markFlashcardKnowledge('${card.id}', true)" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center">
+                  <button onclick="event.stopPropagation(); markFlashcardKnowledge('${card.id}', true)" class="n5-memory-control n5-memory-primary">
                     <i data-lucide="check" class="w-4 h-4 mr-1"></i> Đã nhớ
                   </button>
                 </div>
@@ -6461,10 +6458,10 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
           <!-- Bottom Navigation Controls -->
           <div class="flex items-center justify-between">
-            <button onclick="prevFlashcard()" class="px-5 py-2.5 bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-sm hover:bg-slate-50 dark:hover:bg-jpdark-800 flex items-center shadow-sm">
+            <button onclick="prevFlashcard()" class="n5-memory-control">
               <i data-lucide="chevron-left" class="w-5 h-5 mr-1"></i> Thẻ trước
             </button>
-            <button onclick="nextFlashcard()" class="px-5 py-2.5 bg-sakura-500 hover:bg-sakura-600 text-white rounded-xl font-bold text-sm flex items-center shadow-md shadow-sakura-500/20">
+            <button onclick="nextFlashcard()" class="n5-memory-control n5-memory-primary">
               Thẻ tiếp <i data-lucide="chevron-right" class="w-5 h-5 ml-1"></i>
             </button>
           </div>
@@ -6967,9 +6964,9 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5PGrade(remembered){const s=n5PSession;if(!s||!s.flipped||s.index>=s.ids.length)return;const id=s.ids[s.index],v=n5Pcopy(),c=v.cards.find(x=>x.id===id);if(!c)return n5PMove(1);const reps=remembered?(c.review?.reps||0)+1:0;const interval=remembered?(reps===1?1:reps===2?3:Math.min(365,Math.max(1,Math.round((c.review?.interval||3)*2.5)))):0;const d=new Date();d.setDate(d.getDate()+interval);c.review={remembered,due:n5LocalDateKey(d),reps,interval};if(!n5PersonalCommit(v))return;window.n5SmartStudy?.record(id,'vocab','card',remembered?'remembered':'again');s.graded[id]=remembered;showToast(remembered?'Đã nhớ · ôn sau '+interval+' ngày':'Chưa nhớ · ôn lại hôm nay');n5PMove(1);}
     function n5PStop(){n5PSession=null;renderCurrentView(true);}
     function n5PRender(container){const e=studyEscape,d=state.personalCards,base=d.cards.filter(c=>n5PDeck==='ALL'||c.deck===n5PDeck);if(n5PDeck!=='ALL'&&!d.decks.some(x=>x.id===n5PDeck))n5PDeck='ALL';const pool=n5PFiltered(),s=n5PSession;let work='';
-      if(s){const c=d.cards.find(x=>x.id===s.ids[s.index]);if(!c){work=`<div class="n5-smart-panel text-center"><h2 class="text-xl font-bold">Hoàn thành phiên ôn</h2><p>Đã đánh giá ${Object.keys(s.graded).length} thẻ · ${Object.values(s.graded).filter(Boolean).length} đã nhớ.</p><button class="n5-p-button primary" onclick="n5PStop()">Về bộ thẻ</button></div>`;}else{work=`<div class="n5-smart-panel"><div class="flex justify-between items-center"><span>Thẻ ${s.index+1} / ${s.ids.length}</span><button class="n5-p-button" onclick="n5PStop()">Kết thúc</button></div><button class="n5-p-study ${s.flipped?'answer':''}" onclick="n5PFlip()"><span class="text-xs opacity-80">${s.flipped?'Mặt sau · Tiếng Việt':'Mặt trước · Tiếng Nhật'}</span><strong lang="${s.flipped?'vi':'ja'}">${e(s.flipped?c.vi:c.jp)}</strong>${c.kana?`<span lang="ja">${e(c.kana)}</span>`:''}${s.flipped&&c.note?`<small>${e(c.note)}</small>`:''}<span class="text-xs opacity-80">Chạm để lật thẻ</span></button><div class="n5-p-actions"><button class="n5-p-button" onclick="n5PMove(-1)" ${s.index===0?'disabled':''}>← Thẻ trước</button><button class="n5-p-button" onclick="playAudio(${n5PArg(c.jp)})">♪ Nghe</button><button class="n5-p-button" onclick="n5PMove(1)">Thẻ tiếp →</button></div><div class="n5-p-actions"><button class="n5-p-button retry" onclick="n5PGrade(false)" ${s.flipped?'':'disabled'}>Chưa nhớ</button><button class="n5-p-button primary" onclick="n5PGrade(true)" ${s.flipped?'':'disabled'}>Đã nhớ</button></div></div>`;}}
-      else work=`<div class="n5-smart-panel"><div class="n5-p-actions"><button class="n5-p-button primary" onclick="n5POpen()">＋ Tự tạo thẻ</button><button class="n5-p-button" onclick="n5PDeckEdit()">＋ Bộ thẻ</button></div><div class="n5-p-actions"><select aria-label="Chọn bộ thẻ" onchange="n5PSelect(this.value)"><option value="ALL">Tất cả bộ thẻ</option>${d.decks.map(x=>`<option value="${e(x.id)}" ${n5PDeck===x.id?'selected':''}>${e(x.name)} (${d.cards.filter(c=>c.deck===x.id).length})</option>`).join('')}</select>${n5PDeck!=='ALL'?`<button class="n5-p-button" onclick="n5PDeckEdit(${n5PArg(n5PDeck)})">Đổi tên</button><button class="n5-p-button" onclick="n5PDeckDelete()">Xóa bộ</button>`:''}</div><p class="text-sm text-slate-500">${base.length} thẻ · ${base.filter(n5PDue).length} cần ôn · ${base.filter(c=>c.review?.remembered===false).length} chưa nhớ</p><div class="n5-p-actions"><button class="n5-p-button primary" onclick="n5PStart(true)">Ôn đến hạn</button><button class="n5-p-button" onclick="n5PStart()">Ôn tất cả</button><button class="n5-p-button" onclick="n5PStart(false,true)">Xáo thẻ</button></div><div class="n5-p-actions"><input aria-label="Tìm trong sổ tay" placeholder="Tìm trong sổ tay" value="${e(n5PQuery)}" onchange="n5PQuery=this.value;n5PPage=1;renderCurrentView(true)"><select aria-label="Lọc trạng thái" onchange="n5PFilter=this.value;n5PPage=1;renderCurrentView(true)">${[['all','Tất cả'],['due','Đến hạn'],['retry','Chưa nhớ']].map(([k,l])=>`<option value="${k}" ${n5PFilter===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="n5-smart-rows">${pool.slice(0,n5PPage*30).map(c=>`<div class="n5-p-row"><div><strong lang="ja" class="text-lg">${e(c.jp)}</strong><div class="text-sm text-sky-600">${e(c.kana)}</div><p>${e(c.vi)}</p><small class="text-slate-500">${e(d.decks.find(x=>x.id===c.deck)?.name||'')} · ${c.review?(c.review.remembered?'Ôn '+e(c.review.due):'Chưa nhớ'):'Thẻ mới'}${c.note?' · '+e(c.note):''}</small></div><div class="n5-p-actions"><button class="n5-p-button" onclick="n5POpen('','','','','',${n5PArg(c.id)})">Sửa</button><button class="n5-p-button" onclick="n5PDelete(${n5PArg(c.id)})">Xóa</button></div></div>`).join('')||'<p class="text-sm text-slate-500 py-5">Chưa có thẻ phù hợp. Tạo thẻ mới hoặc tìm một từ rồi chọn ＋ Thẻ riêng.</p>'}</div>${pool.length>n5PPage*30?'<button class="n5-p-button" onclick="n5PPage++;renderCurrentView(true)">Xem thêm 30 thẻ</button>':''}</div>`;
-      container.innerHTML=`<div class="max-w-3xl mx-auto space-y-4"><div class="flex flex-wrap justify-between items-center gap-2"><div><p class="text-xs font-bold text-sky-600">SỔ TAY TỪ VỰNG</p><h1 class="text-2xl font-extrabold">Flashcard cá nhân</h1></div><button class="n5-p-button" onclick="n5PBack()">← Flashcard giáo trình</button></div><p class="text-sm text-slate-500">Bộ thẻ, ghi chú và lịch ôn riêng · không ảnh hưởng tiến độ N5.</p>${work}</div>`;
+      if(s){const c=d.cards.find(x=>x.id===s.ids[s.index]);if(!c){work=`<div class="n5-smart-panel text-center"><h2 class="text-xl font-bold">Hoàn thành phiên ôn</h2><p>Đã đánh giá ${Object.keys(s.graded).length} thẻ · ${Object.values(s.graded).filter(Boolean).length} đã nhớ.</p><button class="n5-p-button primary" onclick="n5PStop()">Về bộ thẻ</button></div>`;}else{work=`<div class="n5-smart-panel"><div class="flex justify-between items-center"><span>Thẻ ${s.index+1} / ${s.ids.length}</span><button class="n5-p-button" onclick="n5PStop()">Kết thúc</button></div><button class="n5-p-study ${s.flipped?'answer':''}" onclick="n5PFlip()"><span class="text-xs n5-memory-note">${s.flipped?'Mặt sau · Tiếng Việt':'Mặt trước · Tiếng Nhật'}</span><strong lang="${s.flipped?'vi':'ja'}">${e(s.flipped?c.vi:c.jp)}</strong>${c.kana?`<span lang="ja" class="n5-memory-kana">${e(c.kana)}</span>`:''}${s.flipped&&c.note?`<small>${e(c.note)}</small>`:''}<span class="text-xs n5-memory-note">Chạm để lật thẻ</span></button><div class="n5-p-actions"><button class="n5-p-button" onclick="n5PMove(-1)" ${s.index===0?'disabled':''}>← Thẻ trước</button><button class="n5-p-button" onclick="playAudio(${n5PArg(c.jp)})">♪ Nghe</button><button class="n5-p-button" onclick="n5PMove(1)">Thẻ tiếp →</button></div><div class="n5-p-actions"><button class="n5-p-button retry" onclick="n5PGrade(false)" ${s.flipped?'':'disabled'}>Chưa nhớ</button><button class="n5-p-button primary" onclick="n5PGrade(true)" ${s.flipped?'':'disabled'}>Đã nhớ</button></div></div>`;}}
+      else work=`<div class="n5-smart-panel"><div class="n5-p-actions"><button class="n5-p-button primary" onclick="n5POpen()">＋ Tự tạo thẻ</button><button class="n5-p-button" onclick="n5PDeckEdit()">＋ Bộ thẻ</button></div><div class="n5-p-actions"><select aria-label="Chọn bộ thẻ" onchange="n5PSelect(this.value)"><option value="ALL">Tất cả bộ thẻ</option>${d.decks.map(x=>`<option value="${e(x.id)}" ${n5PDeck===x.id?'selected':''}>${e(x.name)} (${d.cards.filter(c=>c.deck===x.id).length})</option>`).join('')}</select>${n5PDeck!=='ALL'?`<button class="n5-p-button" onclick="n5PDeckEdit(${n5PArg(n5PDeck)})">Đổi tên</button><button class="n5-p-button" onclick="n5PDeckDelete()">Xóa bộ</button>`:''}</div><p class="text-sm text-slate-500">${base.length} thẻ · ${base.filter(n5PDue).length} cần ôn · ${base.filter(c=>c.review?.remembered===false).length} chưa nhớ</p><div class="n5-p-actions"><button class="n5-p-button primary" onclick="n5PStart(true)">Ôn đến hạn</button><button class="n5-p-button" onclick="n5PStart()">Ôn tất cả</button><button class="n5-p-button" onclick="n5PStart(false,true)">Xáo thẻ</button></div><div class="n5-p-actions"><input aria-label="Tìm trong sổ tay" placeholder="Tìm trong sổ tay" value="${e(n5PQuery)}" onchange="n5PQuery=this.value;n5PPage=1;renderCurrentView(true)"><select aria-label="Lọc trạng thái" onchange="n5PFilter=this.value;n5PPage=1;renderCurrentView(true)">${[['all','Tất cả'],['due','Đến hạn'],['retry','Chưa nhớ']].map(([k,l])=>`<option value="${k}" ${n5PFilter===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="n5-smart-rows">${pool.slice(0,n5PPage*30).map(c=>`<div class="n5-p-row"><div><strong lang="ja" class="text-lg">${e(c.jp)}</strong><div lang="ja" class="n5-memory-kana">${e(c.kana)}</div><p>${e(c.vi)}</p><small class="text-slate-500">${e(d.decks.find(x=>x.id===c.deck)?.name||'')} · ${c.review?(c.review.remembered?'Ôn '+e(c.review.due):'Chưa nhớ'):'Thẻ mới'}${c.note?' · '+e(c.note):''}</small></div><div class="n5-p-actions"><button class="n5-p-button" onclick="n5POpen('','','','','',${n5PArg(c.id)})">Sửa</button><button class="n5-p-button" onclick="n5PDelete(${n5PArg(c.id)})">Xóa</button></div></div>`).join('')||'<p class="text-sm text-slate-500 py-5">Chưa có thẻ phù hợp. Tạo thẻ mới hoặc tìm một từ rồi chọn ＋ Thẻ riêng.</p>'}</div>${pool.length>n5PPage*30?'<button class="n5-p-button" onclick="n5PPage++;renderCurrentView(true)">Xem thêm 30 thẻ</button>':''}</div>`;
+      container.innerHTML=`<div class="max-w-3xl mx-auto space-y-4 n5-memory-page"><div class="flex flex-wrap justify-between items-center gap-2"><div><p class="n5-memory-label">SỔ TAY TỪ VỰNG</p><h1 class="text-2xl font-extrabold">Flashcard cá nhân</h1></div><button class="n5-p-button" onclick="n5PBack()">← Flashcard giáo trình</button></div><p class="text-sm text-slate-500">Bộ thẻ, ghi chú và lịch ôn riêng · không ảnh hưởng tiến độ N5.</p>${work}</div>`;
     }
 
     const N5_EFFECTS_MODE_KEY = 'n5_effects_mode_v1';
@@ -6986,7 +6983,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5BackupPayload(includePersonalization = false){
       const smartStudy = window.n5SmartStudy?.snapshot();
       const uiEffects = n5SavedEffects();
-      return {version:'N5Hub-6.0.0-alpha.4',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
+      return {version:'N5Hub-6.0.0-beta.1',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
         completedItems:[...state.completedItems],ttsRate:state.ttsRate,reviewData:state.reviewData,
         mistakes:state.mistakes,studyLog:state.studyLog,lastPosition:state.lastPosition,
         ...(uiEffects === undefined ? {} : {uiEffects}),
@@ -7367,11 +7364,11 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function renderSrsSession(container) {
       if (!srsSession || srsSession.index >= srsSession.queue.length) {
         const done = srsSession?.completed || 0, again = srsSession?.again || 0;
-        container.innerHTML = `<div class="max-w-2xl mx-auto text-center py-12 space-y-4"><div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center"><i data-lucide="check-check" class="w-9 h-9"></i></div><h1 class="text-2xl font-extrabold">Hoàn thành phiên ôn tập!</h1><p class="text-slate-500">Bạn đã xử lý ${done} thẻ. Có ${again} thẻ cần ôn lại trong ngày.</p><button onclick="srsSession=null;renderSrsHub(document.getElementById('mainContainer'))" class="px-5 py-3 rounded-xl bg-sky-600 text-white font-bold">Xem lịch ôn</button></div>`;
+        container.innerHTML = `<div class="max-w-2xl mx-auto text-center py-12 space-y-4"><div class="w-16 h-16 mx-auto rounded-2xl n5-memory-badge flex items-center justify-center"><i data-lucide="check-check" class="w-9 h-9"></i></div><h1 class="text-2xl font-extrabold">Hoàn thành phiên ôn tập!</h1><p class="text-slate-500">Bạn đã xử lý ${done} thẻ. Có ${again} thẻ cần ôn lại trong ngày.</p><button onclick="srsSession=null;renderSrsHub(document.getElementById('mainContainer'))" class="n5-memory-control n5-memory-primary">Xem lịch ôn</button></div>`;
         lucide.createIcons(); return;
       }
       const item = srsSession.queue[srsSession.index];
-      container.innerHTML = `<div class="max-w-2xl mx-auto space-y-5"><div class="flex items-center justify-between"><div><p class="text-xs uppercase font-bold tracking-wider text-sky-600">Phiên ôn tập SRS</p><h1 class="text-2xl font-extrabold">Thẻ ${srsSession.index+1} / ${srsSession.queue.length}</h1></div><button onclick="srsSession=null;renderSrsHub(document.getElementById('mainContainer'))" class="text-sm text-slate-500 hover:underline">Kết thúc phiên</button></div><div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-sky-500" style="width:${(srsSession.index/srsSession.queue.length)*100}%"></div></div><div class="min-h-[260px] p-6 sm:p-8 rounded-3xl bg-white dark:bg-jpdark-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center text-center gap-4"><span class="text-xs uppercase font-bold tracking-wide text-slate-400">${item._kind==='vocab'?'Từ vựng':item._kind==='kanji'?'Kanji':'Ngữ pháp'} · ${studyEscape(item.lesson || item.group || '')}</span><div class="text-4xl sm:text-5xl font-black font-jp break-words">${studyEscape(srsItemTitle(item))}</div>${srsCardRevealed?`<div class="w-full text-left text-base leading-relaxed space-y-2 border-t border-slate-200 dark:border-slate-700 pt-4">${srsItemAnswer(item)}</div>`:`<p class="text-sm text-slate-500">Hãy tự nhớ nghĩa/cách đọc trước khi lật thẻ.</p>`}</div>${!srsCardRevealed?`<button onclick="srsCardRevealed=true;renderSrsSession(document.getElementById('mainContainer'))" class="w-full p-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold">Hiện đáp án</button>`:`<div class="space-y-2"><p class="text-center text-xs text-slate-500">Bạn nhớ nội dung này ở mức nào?</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><button onclick="gradeSrsCard('again')" class="p-3 rounded-xl bg-rose-100 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 font-bold">Quên<small class="block text-[10px] font-normal">Lặp lại hôm nay</small></button><button onclick="gradeSrsCard('hard')" class="p-3 rounded-xl bg-amber-100 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 font-bold">Khó<small class="block text-[10px] font-normal">Ôn sớm</small></button><button onclick="gradeSrsCard('good')" class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 font-bold">Tốt<small class="block text-[10px] font-normal">Theo lịch chuẩn</small></button><button onclick="gradeSrsCard('easy')" class="p-3 rounded-xl bg-sky-100 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300 font-bold">Dễ<small class="block text-[10px] font-normal">Kéo giãn lịch</small></button></div></div>`}</div>`;
+      container.innerHTML = `<div class="max-w-2xl mx-auto space-y-5"><div class="flex items-center justify-between"><div><p class="n5-memory-label">Phiên ôn tập SRS</p><h1 class="text-2xl font-extrabold">Thẻ ${srsSession.index+1} / ${srsSession.queue.length}</h1></div><button onclick="srsSession=null;renderSrsHub(document.getElementById('mainContainer'))" class="text-sm text-slate-500 hover:underline">Kết thúc phiên</button></div><div class="n5-srs-track h-2 rounded-full overflow-hidden"><div class="h-full" style="width:${(srsSession.index/srsSession.queue.length)*100}%"></div></div><div class="n5-memory-panel n5-srs-face min-h-[260px] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-4"><span class="text-xs uppercase font-bold tracking-wide text-slate-400">${item._kind==='vocab'?'Từ vựng':item._kind==='kanji'?'Kanji':'Ngữ pháp'} · ${studyEscape(item.lesson || item.group || '')}</span><div lang="ja" class="n5-srs-term break-words">${studyEscape(srsItemTitle(item))}</div>${srsCardRevealed?`<div class="w-full text-left text-base leading-relaxed space-y-2 border-t border-slate-200 dark:border-slate-700 pt-4">${srsItemAnswer(item)}</div>`:`<p class="text-sm text-slate-500">Hãy tự nhớ nghĩa/cách đọc trước khi lật thẻ.</p>`}</div>${!srsCardRevealed?`<button onclick="srsCardRevealed=true;renderSrsSession(document.getElementById('mainContainer'))" class="n5-memory-control n5-memory-primary w-full">Hiện đáp án</button>`:`<div class="space-y-2"><p class="text-center text-xs text-slate-500">Bạn nhớ nội dung này ở mức nào?</p><div class="n5-srs-ratings grid grid-cols-2 sm:grid-cols-4 gap-2"><button onclick="gradeSrsCard('again')" class="n5-memory-control n5-memory-retry">Quên<small class="block text-[10px] font-normal">Lặp lại hôm nay</small></button><button onclick="gradeSrsCard('hard')" class="n5-memory-control">Khó<small class="block text-[10px] font-normal">Ôn sớm</small></button><button onclick="gradeSrsCard('good')" class="n5-memory-control n5-memory-primary">Tốt<small class="block text-[10px] font-normal">Theo lịch chuẩn</small></button><button onclick="gradeSrsCard('easy')" class="n5-memory-control">Dễ<small class="block text-[10px] font-normal">Kéo giãn lịch</small></button></div></div>`}</div>`;
       lucide.createIcons();
     }
     function gradeSrsCard(rating) {
@@ -8631,7 +8628,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const history=p.searchHistory===undefined?[]:p.searchHistory;
       if(!Array.isArray(history)||history.length>15||history.some(x=>typeof x!=='string'||x.length>2000))throw Error('Lịch sử tìm kiếm không hợp lệ.');
       if(JSON.stringify(p).length>5*1024*1024)throw Error('Bản đồng bộ vượt giới hạn 5 MB.');
-      return {version:'N5Hub-6.0.0-alpha.4',...validated,searchHistory:history};
+      return {version:'N5Hub-6.0.0-beta.1',...validated,searchHistory:history};
     }
     function n5CloudRememberBase(row,p){
       n5CloudBase={uid:n5CloudSession.user.id,revision:Number(row.revision),sig:n5CloudSignature(p),updated:row.updated_at||new Date().toISOString(),auto:n5CloudEnabled};
@@ -8844,7 +8841,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5CloudPanel(){
       const esc=studyEscape,button='rounded-xl px-4 py-3 text-sm font-bold';
       return `<section id="n5-cloud-panel" class="rounded-3xl border border-sky-200 dark:border-sky-800 bg-white/80 dark:bg-slate-900/80 p-4 sm:p-5 space-y-3">
-        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v6.0.0-alpha.4</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
+        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v6.0.0-beta.1</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
         <p id="n5-cloud-status" role="status" class="rounded-xl bg-sky-50 dark:bg-sky-950/30 p-3 text-sm leading-relaxed">${esc(n5CloudText)}</p>
         ${n5CloudSession?`<p class="text-sm break-all">Đăng nhập: <b>${esc(n5CloudSession.user.email||'Tài khoản của bạn')}</b></p>
         <button type="button" onclick="n5CloudSync()" class="w-full ${button} bg-sky-600 text-white">Đồng bộ ngay</button>

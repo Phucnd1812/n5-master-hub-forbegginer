@@ -2804,3 +2804,87 @@ test('Alpha 4 Appearance previews pins locally and manual restore rolls back a f
   assert.equal(result.theme,result.oldTheme);
   assert.equal(result.cloudIncludesPersonalization,false);
 });
+
+test('Beta Flashcards use the selected palette and readable typography on every built-in theme', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],reducedMotion:'reduce'});
+  await page.evaluate(()=>{
+    const term=VOCAB_DATA.find(item=>item.kanji==='韓国');
+    studyVocabInFlashcards(term.id);
+  });
+  const main=page.locator('#mainContainer');
+  const card=main.locator('.flashcard-stage');
+  await card.getByRole('heading',{name:'韓国',exact:true}).waitFor();
+  const filters=main.locator('.n5-memory-settings');
+  const summary=filters.locator('summary');
+  await summary.press('Enter');
+  assert.equal(await filters.evaluate(node=>node.open),true);
+  await page.addStyleTag({content:'.n5-memory-page * { transition: none !important; }'});
+  const colors=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=1;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const hex=color=>{
+      ctx.clearRect(0,0,1,1);
+      ctx.fillStyle=color;
+      ctx.fillRect(0,0,1,1);
+      return '#'+[...ctx.getImageData(0,0,1,1).data].slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join('');
+    };
+    const color=(selector,property)=>hex(getComputedStyle(document.querySelector(selector))[property]);
+    const probe=document.createElement('div');
+    probe.hidden=true;
+    document.body.append(probe);
+    const token=name=>{
+      probe.style.setProperty('color',getComputedStyle(document.documentElement).getPropertyValue('--n5-'+name),'important');
+      return hex(getComputedStyle(probe).color);
+    };
+    const readings=[];
+    for (const theme of Object.keys(n5Appearance.themes)) {
+      for (const mode of ['light','dark']) {
+        n5Appearance.save({...n5Appearance.defaults,theme,mode});
+        const front=color('.flashcard-front-face','backgroundColor');
+        const kana=color('.flashcard-front-face .n5-memory-kana','color');
+        const primary=color('.n5-memory-page button[onclick="nextFlashcard()"]','backgroundColor');
+        const primaryText=color('.n5-memory-page button[onclick="nextFlashcard()"]','color');
+        const badge=color('.flashcard-face-header .n5-memory-badge','backgroundColor');
+        const badgeText=color('.n5-memory-badge','color');
+        const chapterBackground=color('#flashcardChapterSelect','backgroundColor');
+        const chapterText=color('#flashcardChapterSelect','color');
+        const font=getComputedStyle(document.querySelector('.n5-memory-kana')).fontFamily;
+        toggleCardFlip();
+        const back=color('.flashcard-back-face','backgroundColor');
+        const meaning=color('.n5-memory-meaning','color');
+        const translationFont=getComputedStyle(document.querySelector('.n5-memory-meaning')).fontFamily;
+        const palette={front:[front,token('surface-elevated')],back:[back,token('accent-soft')],kana:[kana,token('accent-strong')],
+          meaning:[meaning,token('text')],primary:[primary,token('accent-strong')],primaryText:[primaryText,token('on-accent')],
+          chapterBackground:[chapterBackground,token('surface')],chapterText:[chapterText,token('text')]};
+        readings.push({theme,mode,palette,
+          ratios:[n5Appearance.contrast(kana,front),n5Appearance.contrast(meaning,back),
+            n5Appearance.contrast(primaryText,primary),n5Appearance.contrast(badgeText,badge),
+            n5Appearance.contrast(chapterText,chapterBackground)],font,translationFont});
+        toggleCardFlip();
+      }
+    }
+    probe.remove();
+    return readings;
+  });
+  assert.equal(colors.length,14);
+  for (const style of colors) {
+    assert(Object.values(style.palette).every(([actual,expected])=>actual===expected) && style.ratios.every(ratio=>ratio>=4.5),JSON.stringify(style));
+    assert.match(style.font,/Noto Sans JP/);
+    assert.match(style.translationFont,/Be Vietnam Pro/);
+  }
+  console.log('Contrast across built-in flashcard themes:',Math.min(...colors.flatMap(style=>style.ratios)).toFixed(2)+':1');
+  const active=main.getByRole('button',{name:'Từ vựng',exact:true});
+  assert.equal(await active.getAttribute('aria-pressed'),'true');
+  const [marker,caption]=await summary.evaluate(node=>[getComputedStyle(node.firstElementChild).borderLeftColor,getComputedStyle(node).color]);
+  assert.equal(marker,caption);
+  await summary.press('Enter');
+  assert.equal(await filters.evaluate(node=>node.open),false);
+  assert.equal(await card.locator('.flashcard-front-face').isVisible(),true);
+  assert.equal(await card.locator('.flashcard-back-face').isVisible(),false);
+  await card.press('Space');
+  assert.equal(await card.locator('.flashcard-back-face').getAttribute('aria-hidden'),'false');
+  assert.equal(await card.locator('.flashcard-front-face').isVisible(),false);
+  assert.equal(await card.locator('.flashcard-back-face').isVisible(),true);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+});

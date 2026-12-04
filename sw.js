@@ -1,4 +1,4 @@
-const RELEASE = '6.0.0-alpha.4';
+const RELEASE = '6.0.0-beta.1';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;

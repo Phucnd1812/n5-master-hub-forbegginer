@@ -515,12 +515,6 @@ html:root #mainContainer[data-n5-page] :is(.grammar-card, .n5-smart-panel, .n5-p
   border-radius: var(--n5-radius);
 }
 html:root #mainContainer[data-n5-page="flashcard"] .flashcard-stage { filter: none; will-change: auto; }
-html:root #mainContainer[data-n5-page="flashcard"] .flashcard-front-face {
-  background: var(--n5-raised) !important;
-}
-html:root #mainContainer[data-n5-page="flashcard"] .flashcard-back-face {
-  background: linear-gradient(140deg, #153554, #101e35 63%, #123d43) !important;
-}
 html:root #mainContainer[data-n5-page="flashcard"] .flashcard-face {
   will-change: auto;
   -webkit-backface-visibility: hidden !important;

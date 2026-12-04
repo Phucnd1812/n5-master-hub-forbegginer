@@ -501,12 +501,12 @@ html:root #mainContainer[data-n5-page] [data-n5-study-card]:is([data-n5-study-ca
   border-radius: inherit;
   background: var(--n5-accent);
 }
-#mainContainer #flashcardElement { transition-duration: var(--n5-settle) !important; }
+#mainContainer #flashcardElement { transition-duration: var(--n5-settle) !important; transition-timing-function: ease-in-out; }
 #mainContainer .flashcard-stage { touch-action: pan-y pinch-zoom; }
 #mainContainer .flashcard-stage:focus-visible { outline: 2px solid var(--n5-focus); outline-offset: 5px; border-radius: var(--n5-card-radius); }
-html:root #mainContainer[data-n5-page=flashcard] .flashcard-front-face { background: var(--n5-surface-elevated) !important; }
-html:root #mainContainer[data-n5-page=flashcard] .flashcard-back-face { background: linear-gradient(136deg,#272b56,#243f59) !important; }
-body .flashcard-front-title { font-weight: 650 !important; }
+/* Switch visibility halfway through the flip so WebKit never paints the mirrored inactive face. */
+#flashcardElement .flashcard-face { transition: visibility 0s linear calc(var(--n5-settle) / 2); }
+#flashcardElement .flashcard-face[aria-hidden=true] { visibility: hidden; }
 html:root :is(.n5-lookup-dialog,#handwritingSearchPanel) {
   border-color: var(--n5-border);
   background: var(--n5-surface-elevated);

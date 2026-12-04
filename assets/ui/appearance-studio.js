@@ -110,7 +110,7 @@ export function mountAppearanceStudio(root) {
       kanji:'<strong class="n5-sample-kanji" lang="ja">学</strong><h3>Học</h3>'+(reading.furigana?'<p lang="ja">ガク · まなぶ</p>':'')+'<p>Học tập · 学生</p>',
       grammar:'<h3 lang="ja">～ながら</h3><p>Vừa làm việc này vừa làm việc khác</p><p lang="ja">音楽を聞き<mark>ながら</mark>、'+phrase+'</p>'+
         (reading.roman?'<small>Ongaku o kikinagara, nihongo o manabu.</small>':''),
-      flashcard:'<button class="n5-sample-flashcard" type="button" aria-label="Lật thẻ xem trước">'+
+      flashcard:'<button class="n5-sample-flashcard" type="button" aria-label="Lật thẻ xem trước"'+(flipped?' data-answer':'')+'>'+
         (flipped?'<span lang="vi">Thư viện</span>':'<span lang="ja">図書館</span>')+'</button>',
       reading:'<h3>Ở thư viện</h3><p lang="ja"><ruby>図書館'+(reading.furigana?'<rt>としょかん</rt>':'')+
         '</ruby>で本を読みます。</p><p lang="vi">Tôi đọc sách ở thư viện.</p>',

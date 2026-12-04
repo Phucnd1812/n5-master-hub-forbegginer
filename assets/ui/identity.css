@@ -135,11 +135,6 @@ html[data-n5-reader=plain] #mainContainer[data-n5-page=reading] article.n5-learn
 .n5-audio-controls[data-speaking] > button:first-child { outline: 2px solid var(--n5-focus); outline-offset: 2px; }
 .n5-practice-result[data-correct=true] { background:var(--n5-good-bg);color:var(--n5-good-text); }
 .n5-practice-result[data-correct=false] { background:var(--n5-bad-bg);color:var(--n5-bad-text); }
-html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashcard-back-face {
-  background:var(--n5-accent-strong) !important;
-  color:var(--n5-on-accent) !important;
-}
-html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashcard-back-face :is(h2,h3,p,span) { color:inherit !important; }
 @media (prefers-reduced-motion:no-preference) {
   html[data-n5-effects=full] :is(.n5-native-action,.n5-practice-options button,.n5-studio button):active { transform:scale(.985); }
 }
@@ -208,13 +203,20 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
 }
 .n5-studio-stage[data-density=compact] .n5-studio-content { padding:.5rem; }
 .n5-studio-stage[data-density=airy] .n5-studio-content { padding:1.15rem; }
-.n5-studio-stage :is(.n5-sample-hero,.n5-sample-flashcard) {
+.n5-studio-stage .n5-sample-hero {
   width:100%;
   color:var(--n5-on-accent);
   background:var(--n5-accent-strong);
   padding:.65rem;
   border-radius:var(--n5-control-radius);
 }
+.n5-studio-stage .n5-sample-flashcard {
+  width:100%; min-height:5rem; padding:.65rem;
+  color:var(--n5-text); background:var(--n5-surface-elevated);
+  border:1px solid var(--n5-border); border-block-start:3px solid var(--n5-accent-strong);
+  border-radius:var(--n5-control-radius);
+}
+.n5-studio-stage .n5-sample-flashcard[data-answer] { background:var(--n5-accent-soft); }
 .n5-studio-stage nav { display:flex;justify-content:space-around;flex-wrap:wrap;gap:.3rem;font-size:.72rem;background:color-mix(in srgb,var(--n5-studio-glass) var(--n5-studio-opacity),transparent);
   box-shadow:0 5px 12px rgb(20 29 45 / calc(.22 * var(--n5-studio-depth)));-webkit-backdrop-filter:blur(min(3px,var(--n5-studio-blur)));backdrop-filter:blur(min(3px,var(--n5-studio-blur)));border-radius:var(--n5-control-radius);padding:.55rem; }
 @media (prefers-reduced-transparency:reduce) {
