@@ -1,4 +1,4 @@
-const RELEASE = '5.56';
+const RELEASE = '5.56.1';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -81,7 +81,7 @@ const assets = new Set([
   'assets/translation/client.js',
   'assets/translation/memory.js',
   'assets/translation/view.js',
-  'assets/vendor/lucide-1.77.0.min.js',
+  `assets/vendor/workspace-icons.js?v=${RELEASE}`,
   'assets/icons/favicon.png',
   'assets/icons/brand.png',
   'assets/icons/apple-touch.png',

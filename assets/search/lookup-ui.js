@@ -185,7 +185,10 @@ export function createLookupUI(app) {
       '<div><strong>'+esc(label)+'</strong>'+(tentative?' <small>theo ngữ cảnh</small>':'')+
       '<div>'+indices.map(index=>term(parts[index],index)).join('')+'</div>'+
       (gloss?'<p>'+esc(gloss)+'</p>':'')+'</div>').join('');
-    const grammar=(analysis?.grammar || []).map(key=>detailButton('grammar',key,grammarTitle(key))).join('');
+    const grammarIds=analysis?.grammar || [];
+    const grammar=grammarIds.map(key=>detailButton('grammar',key,grammarTitle(key))).join('');
+    const grammarShortcuts=grammarIds.length?'<div class="n5-context-path"><h3>Ngữ pháp trong câu</h3><div class="n5-lookup-actions">'+
+      grammarIds.slice(0,4).map(key=>detailButton('open-grammar',key,grammarTitle(key))).join('')+'</div></div>':'';
     const forms=parts.map((part,index)=>part.form ?
       '<div>'+formSummary(part.form)+detailButton('part',index,'Xem từng bước chia')+'</div>':'').join('');
     const vocabulary=parts.map((part,index)=>part.kind==='word'?
@@ -204,7 +207,7 @@ export function createLookupUI(app) {
     const quickForm=mainForm ? formSummary(mainForm.form) +
       detailButton('part',parts.indexOf(mainForm),'Xem từng bước chia') : '';
     const sections={
-      overview:overview+quickForm+'<div data-result-ai-overview></div>',
+      overview:overview+quickForm+grammarShortcuts+'<div data-result-ai-overview></div>',
       vocab:'<div class="n5-result-knowledge-grid">'+vocabulary+'</div><div data-result-ai-vocab></div>',
       grammar:(grammar?'<div class="n5-lookup-actions">'+grammar+'</div>':'')+
         '<div class="n5-result-knowledge-grid">'+forms+'</div><div data-result-ai-grammar></div>',
@@ -627,7 +630,7 @@ export function createLookupUI(app) {
       return;
     }
     app.remember(rendered?.query);
-    openDetail(action,value,control);
+    openDetail(action==='open-grammar'?'grammar':action,value,control);
   }
 
   async function getGrammarView() {
@@ -828,7 +831,7 @@ export function createLookupUI(app) {
     const option = alternative ? parts[alternative[0]]?.alternatives[alternative[1]] : null;
     if (frame.type === 'palette') {
       const modules=[['translator','Dịch Nhật – Việt'],['vocab','Từ vựng'],['kanji','Kanji'],['grammar','Ngữ pháp'],
-        ['reading','Luyện đọc'],['flashcard','Flashcards'],['backup','Cài đặt và sao lưu']];
+        ['reading','Luyện đọc'],['flashcard','Flashcards'],['appearance','Giao diện & Cá nhân hóa'],['backup','Sao lưu & khôi phục']];
       const recent=app.recent();
       title.textContent='Tra cứu và đi nhanh';
       body.innerHTML=`<div class="n5-command-palette" data-palette>
@@ -1225,6 +1228,7 @@ export function createLookupUI(app) {
         if (frames.length > 1) { clearTimeout(dialogTimer);frames.pop().controller?.abort();showFrame(frames.at(-1)); }
         break;
       case 'audio': app.audio(value); break;
+      case 'open-grammar': openDetail('grammar',value,control); break;
       case 'part':
       case 'vocab':
       case 'kanji':

@@ -44,9 +44,13 @@ export function mountAppearanceStudio(root) {
   root.dataset.n5Mounted='true';
   const app=window.n5Appearance;
   let value=app.snapshot(), reading=readReading(), motion=window.n5Effects.getMode(), photoRequest=0;
-  root.innerHTML='<details class="n5-studio"><summary>Giao diện &amp; Cá nhân hóa</summary><div class="n5-studio-grid">'+
+  root.innerHTML='<section class="n5-studio"><div class="n5-studio-gallery"><h2>Chủ đề</h2>'+
+    '<div class="n5-theme-gallery" role="group" aria-label="Chọn chủ đề xem trước">'+Object.entries(app.themes).map(([id,theme])=>
+      '<button type="button" data-theme-choice="'+id+'" aria-pressed="false"><span class="n5-studio-stage n5-theme-tile" aria-hidden="true">'+
+      '<span class="n5-sample-hero">Aa</span><span class="n5-studio-content">あ</span></span><strong>'+(id==='classic'?'Classic':theme.label)+'</strong></button>').join('')+
+    '</div></div><div class="n5-studio-grid">'+
     '<form class="n5-studio-controls">'+
-    panel('Chủ đề',picker('theme','Bảng màu',Object.fromEntries(Object.entries(app.themes).map(([id,t])=>[id,t.label])))+
+    panel('Chủ đề và sáng tối',picker('theme','Bảng màu',Object.fromEntries(Object.entries(app.themes).map(([id,t])=>[id,t.label])))+
       picker('mode','Chế độ sáng tối',modeLabels))+
     panel('Màu sắc',picker('accentChoice','Màu nhấn',colorChoices)+'<label>Màu tùy chỉnh<input type="color" name="accent"></label>')+
     panel('Liquid Glass',slider('transparency','Độ trong suốt',0,100)+slider('blur','Làm mờ (px)',0,10)+
@@ -68,10 +72,12 @@ export function mountAppearanceStudio(root) {
     '<label>Màn hình<select data-studio-sample-select><option value="dashboard">Tổng quan</option><option value="vocab">Từ vựng</option>'+
     '<option value="kanji">Kanji</option><option value="grammar">Ngữ pháp</option><option value="flashcard">Flashcard</option></select></label>'+
     '<div class="n5-studio-stage"><div class="n5-studio-content"></div><nav aria-label="Xem trước thanh điều hướng"><span>Tổng quan</span><span>Tra cứu</span><span>Học</span></nav></div>'+
-    '</section></div></details>';
+    '</section></div></section>';
   const form=root.querySelector('form'), fields=form.elements;
-  const sample=root.querySelector('.n5-studio-stage');
-  const preview=root.querySelector('.n5-studio-content');
+  const gallery=root.querySelector('.n5-theme-gallery');
+  let paintedMode;
+  const sample=root.querySelector('.n5-studio-sample .n5-studio-stage');
+  const preview=sample.querySelector('.n5-studio-content');
   const screen=root.querySelector('[data-studio-sample-select]');
   const status=root.querySelector('[data-studio-status]');
   const list=root.querySelector('[data-widget-settings]');
@@ -82,6 +88,12 @@ export function mountAppearanceStudio(root) {
     sample.dataset.motion=motion;
     sample.dataset.density=reading.density;
     app.paint(sample,value,true);
+    for (const button of gallery.querySelectorAll('[data-theme-choice]')) {
+      const theme=button.dataset.themeChoice;
+      button.setAttribute('aria-pressed',String(theme===value.theme));
+      if (paintedMode!==value.mode) app.paint(button.firstElementChild,{...app.defaults,theme,mode:value.mode},true);
+    }
+    paintedMode=value.mode;
     for (const [key,current] of Object.entries({jp:reading.japanese/100,vi:reading.vietnamese/100,line:reading.line}))
       sample.style.setProperty('--studio-'+key,current);
     const phrase='<ruby>日本語'+(reading.furigana?'<rt>にほんご</rt>':'')+'</ruby>を学ぶ';
@@ -208,6 +220,22 @@ export function mountAppearanceStudio(root) {
       status.textContent='Thiết bị không lưu được thay đổi. Hãy thử lại hoặc giảm kích thước ảnh.';
     }
   });
+  gallery.addEventListener('click',event=>{
+    const button=event.target.closest('[data-theme-choice]');
+    if (!button) return;
+    value={...value,theme:button.dataset.themeChoice};
+    status.textContent='';
+    refreshFields();
+  });
+  if (matchMedia('(prefers-color-scheme: dark)').addEventListener) {
+    const system=matchMedia('(prefers-color-scheme: dark)');
+    const refresh=()=>{
+      if (!root.isConnected) {system.removeEventListener('change',refresh);return;}
+      if (value.mode==='system') {paintedMode=undefined;draw();}
+    };
+    system.addEventListener('change',refresh);
+    root.n5DisposeStudio=()=>system.removeEventListener('change',refresh);
+  }
   screen.addEventListener('change',()=>{flipped=false;draw();});
   preview.addEventListener('click',event=>{
     if (!event.target.closest('.n5-sample-flashcard')) return;

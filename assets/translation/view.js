@@ -73,17 +73,17 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
   }
 
   function mount(root,{text='',analysis=null,submitted=false,full=false,compact=false,initialDelay=0,direction='auto',settings={},technical,
-    automatic=true}={}) {
+    automatic=true, resume=null}={}) {
     let inputText=text;
     let currentAnalysis=analysis;
     let analyzed=!!analysis || !full;
     let mode=direction;
-    let current, presentation, timer=0, composing=false, generation=0;
+    let current, currentSaved=false, presentation, timer=0, composing=false, generation=0;
     root.classList.add('n5-translation');
     root.innerHTML=(full?'<form class="n5-translation-form"><label>Văn bản cần dịch<textarea required aria-describedby="n5-translation-limit"'+
       ' rows="5" name="text">'+esc(text)+'</textarea></label><small id="n5-translation-limit" data-translation-limit></small>'+
       '<button class="n5-lookup-chip">Dịch câu</button></form>':'')+
-      '<div data-translation-source></div><div data-translation-result></div><div data-translation-document></div>'+
+      '<div data-translation-result></div><div data-translation-source></div><div data-translation-document></div>'+
       (full?'<div data-translation-facts></div>':'')+
       '<p class="n5-result-note" data-translation-status role="status"></p><div data-n5-translation-loading aria-hidden="true"></div>'+
       '<div class="n5-lookup-actions n5-result-toolbar" aria-label="Thao tác bản dịch">'+
@@ -114,6 +114,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
       .map(control=>[control.dataset.translationAction,control]));
     function show(result,saved=false) {
       current=result;
+      currentSaved=saved;
       presentation=sentenceReading(inputText,currentAnalysis,result);
       heading.innerHTML=!compact && inputText?sentenceHeader(presentation,settings,{reverse:result?.direction==='vi-ja'}):'';
       target.innerHTML=result?(compact?'<p class="n5-instant-sentence">'+esc(result.naturalTranslation?.trim() || result.translatedText)+
@@ -405,11 +406,23 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
     submissions.set(root,()=>{
       if (!current && !active.has(root)) void run({commit:true});
     });
+    if (full) root.n5TranslationDraft=()=>{
+      const text=source.value, matches=text.trim()===inputText.trim();
+      return {text,direction:mode,resume:{result:matches?current:null,saved:matches && currentSaved,
+        analysis:matches?currentAnalysis:null,start:source.selectionStart,end:source.selectionEnd}};
+    };
     root.n5CancelTranslation=()=>{clearTimeout(timer);stop(root);};
     count();
     tools.cancel.hidden=true;
     void refreshHistory();
-    if (text && initialDelay) timer=setTimeout(()=>void run({commit:submitted}),initialDelay);
+    if (resume) {
+      currentAnalysis=resume.analysis;
+      analyzed=!!currentAnalysis;
+      inputText=text;
+      show(resume.result,resume.saved);
+      source?.setSelectionRange(resume.start,resume.end);
+    }
+    else if (text && initialDelay) timer=setTimeout(()=>void run({commit:submitted}),initialDelay);
     else if (text) void run({commit:submitted});
     else show(null);
   }
