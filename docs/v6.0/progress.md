@@ -6,6 +6,9 @@
 
 Product Owner đã duyệt Alpha 3 tại `348f6a2`. Alpha 4 nối ngữ cảnh quay lại giữa tra cứu, bài học và Giao diện, đưa công cụ ghim vào bản xem trước và bảo toàn khả năng khôi phục bản cũ. Duyệt bản Alpha 4 trước khi sang Beta để đo hiệu suất, kiểm tra giao diện và khả năng truy cập trên toàn bộ luồng. [Hồ sơ Alpha 4](alpha-4-integration.md)
 
+- Checkpoint triển khai `4716d8d`, tiếp theo là commit ghi nhận bằng chứng. Chromium chạy 122 ca. WebKit đạt 11/11 ca chọn lọc và 4/4 ca kiểm tra lại trên bản cuối.
+- Nâng cấp thử từ v5.56.1 và Alpha 3 bảo toàn bản sao lưu, tùy chọn, công cụ ghim, dữ liệu nét và phiên JLPT. Các chức năng học chính tiếp tục chạy ngoại tuyến. Ảnh trước/sau và bản xem thử Windows dùng mã hiện hành, cổng cục bộ 3064. Bản xem thử chặn Supabase và Gemini thật.
+
 ## Cổng duyệt Alpha 3
 
 Product Owner duyệt Alpha 2 tại `c0c7617`. Alpha 3 xây các luồng Đọc, Nghe, Shadowing, Flashcard, Thư viện cá nhân, Luyện và JLPT trên dữ liệu thật. Hệ thống dùng cùng kho tiến độ, lịch ôn, Sổ tay, các ID nội dung và cơ chế phục hồi phiên. Chủ dự án đã duyệt Alpha 3 để tiếp tục Alpha 4. [Thay đổi và phạm vi kiểm thử Alpha 3](alpha-3-learning.md)
