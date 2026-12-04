@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.56.1 — Complete Experience Overhaul
+
+- Tổ chức lại Tổng quan thành vùng tra cứu, tiếp tục học, thư viện, ôn tập, hoạt động gần đây, công cụ và tiến độ. Cấu hình widget cũ được giữ.
+- Giao diện & Cá nhân hóa có route riêng, sáu mẫu màu và lời giới thiệu có thể bỏ qua. Chuyển chủ đề trong lúc học giữ ngữ cảnh khi quay lại.
+- Hiển thị nghĩa câu trước và đưa lối mở mẫu ngữ pháp vào Tổng hợp. Giữ câu, bộ lọc, chi tiết đang xem và bản nháp Dịch trong phiên ứng dụng.
+- Giảm gói biểu tượng tải khi khởi động, chỉ mở Studio khi người dùng cần và cập nhật cache PWA. Giữ cơ chế khởi tạo tra cứu đã ổn định qua so sánh trước/sau. [Kết quả kiểm thử, số đo và giới hạn](docs/v5.56.1-review.md)
+
 ## v5.56 — Visual Identity & Personalization Studio
 
 - Thêm Zen, Glacier, Sakura, Matcha và Midnight với biến thể sáng/tối. Studio có xem trước, chỉnh màu nhấn, kính, độ bo, chữ, chuyển động, hình nền và bố cục Tổng quan.
