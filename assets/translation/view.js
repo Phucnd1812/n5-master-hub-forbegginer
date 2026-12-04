@@ -406,10 +406,11 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
     submissions.set(root,()=>{
       if (!current && !active.has(root)) void run({commit:true});
     });
-    if (full) root.n5TranslationDraft=()=>({
-      text:source.value,direction:mode,resume:{result:current,saved:currentSaved,analysis:currentAnalysis,
-        start:source.selectionStart,end:source.selectionEnd}
-    });
+    if (full) root.n5TranslationDraft=()=>{
+      const text=source.value, matches=text.trim()===inputText.trim();
+      return {text,direction:mode,resume:{result:matches?current:null,saved:matches && currentSaved,
+        analysis:matches?currentAnalysis:null,start:source.selectionStart,end:source.selectionEnd}};
+    };
     root.n5CancelTranslation=()=>{clearTimeout(timer);stop(root);};
     count();
     tools.cancel.hidden=true;

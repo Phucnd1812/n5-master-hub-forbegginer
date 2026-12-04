@@ -76,8 +76,8 @@ export function mountAppearanceStudio(root) {
   const form=root.querySelector('form'), fields=form.elements;
   const gallery=root.querySelector('.n5-theme-gallery');
   let paintedMode;
-  const sample=root.querySelector('.n5-studio-stage');
-  const preview=root.querySelector('.n5-studio-content');
+  const sample=root.querySelector('.n5-studio-sample .n5-studio-stage');
+  const preview=sample.querySelector('.n5-studio-content');
   const screen=root.querySelector('[data-studio-sample-select]');
   const status=root.querySelector('[data-studio-status]');
   const list=root.querySelector('[data-widget-settings]');

@@ -1384,10 +1384,10 @@ test('shared result panels have clear contrast, responsive order and reduced mot
     }
     assert(measured.width<=measured.touchWidth);
     assert(measured.renderedTranslation<=measured.viewHeight);
-    if (mobile) assert(measured.translation.box.top>=measured.source.box.bottom);
+    if (mobile) assert(measured.source.box.top>=measured.translation.box.bottom);
     else {
       assert.equal(measured.translation.box.top,measured.source.box.top);
-      assert(measured.translation.box.left>=measured.source.box.right);
+      assert(measured.source.box.left>=measured.translation.box.right);
       assert.equal(measured.motion,'0s');
     }
     const toolbar=result.locator('.n5-result-toolbar');
@@ -2378,4 +2378,13 @@ test('opening Appearance and returning preserves a translation draft while keepi
   const missing=await page.evaluate(()=>[...document.querySelectorAll('i[data-lucide]')].map(node=>node.dataset.lucide));
   assert.deepEqual(missing,[]);
   assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(resource=>resource.name.includes('/lucide-1.77.0.min.js'))));
+  await go(page,'flashcard');
+  await page.locator('#flashcardElement').click();
+  await page.waitForFunction(()=>state.fcFlipped);
+  const before=await page.evaluate(()=>[state.fcIndex,state.fcFlipped,state.fcMode,state.fcFilterLesson]);
+  await page.locator('#n5LearningSettings').click();
+  await page.locator('[data-theme-choice=matcha]').click();
+  await page.getByRole('button',{name:'Áp dụng',exact:true}).click();
+  await page.locator('#backHeaderBtn').click();
+  assert.deepEqual(await page.evaluate(()=>[state.fcIndex,state.fcFlipped,state.fcMode,state.fcFilterLesson]),before);
 });

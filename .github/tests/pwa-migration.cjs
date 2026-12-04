@@ -22,8 +22,9 @@ function checkKanjiAssets(baseline) {
 
 async function snapshot(page) {
   return page.evaluate(() => {
-    const {exportedAt,version,...data} = n5BackupPayload();
-    return {data,lookup:localStorage.getItem('n5_lookup_display_v1')};
+    const {exportedAt,version,...data} = n5BackupPayload(true);
+    const exam=mockExamSession && [mockExamSession.id,mockExamSession.deadline,mockExamSession.selected[0],mockExamSession.marked.has(0)];
+    return {data,exam,lookup:localStorage.getItem('n5_lookup_display_v1')};
   });
 }
 
@@ -94,6 +95,11 @@ async function checkUpgrade() {
     await page.locator('[data-study-action="reveal"]').click();
     await page.waitForFunction(() => n5SmartStudy.snapshot().plan.revealed);
     await page.evaluate(async question => {
+      n5Appearance.save({...n5Appearance.snapshot(),theme:'glacier',radius:28});
+      navigateTo('mockExam');
+      startMockExam('exam');
+      answerMockExam(0);
+      markMockExam();
       navigateTo('backup');
       await n5SmartStudy.withLock(() => addStudyMistake({
         id:'g1a_1',contentId:'g1a_1',type:'grammar',question,
@@ -111,6 +117,8 @@ async function checkUpgrade() {
     assert(before.data.bookmarks.includes('v6c_028'));
     assert(before.data.reviewData.v6c_028);
     assert(before.data.smartStudy.plan.revealed);
+    assert.equal(before.data.personalization.appearance.theme,'glacier');
+    assert.equal(before.exam[3],true);
     assert(before.data.mistakes.some(item => item.question === savedMistake));
 
     source = candidate;
