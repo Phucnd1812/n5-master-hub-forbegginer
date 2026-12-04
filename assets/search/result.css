@@ -229,3 +229,12 @@
 }
 #n5SearchShell:has(> .n5-paste-note) #n5InstantLookup { display:none; }
 .n5-paste-note .n5-lookup-actions { margin-top:.35rem; }
+
+.n5-context-path {
+  padding-block: .45rem .75rem;
+  border-bottom: 1px solid var(--n5-border);
+  margin-bottom: .65rem;
+}
+.n5-context-path h3 { font-size:.9rem;margin-bottom:.45rem;color:var(--n5-text); }
+.n5-context-path button { min-height:40px; }
+.n5-result-sentence { overflow-wrap:anywhere; }

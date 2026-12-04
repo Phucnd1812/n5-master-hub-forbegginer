@@ -88,8 +88,8 @@ html:root[data-n5-custom-palette] :is(#globalSearchInput,.n5-studio input,.n5-lo
 
 /* Editorial cover, dictionary rows, reading page, and practice use distinct surfaces. */
 #dashboardPage.n5-bento .n5-bento-primary {
-  background: linear-gradient(125deg,#173448,#2c5d59) !important;
   border-color: color-mix(in srgb,var(--n5-accent) 45%,#25374b);
+  min-height: clamp(14rem, 23vw, 19rem);
 }
 html:root.dark #dashboardPage.n5-bento .n5-bento-primary { background: linear-gradient(125deg,#15263c,#2b454a) !important; }
 html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary {
@@ -97,12 +97,6 @@ html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary {
   background: var(--n5-accent-strong) !important;
 }
 html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary > :is(h2,p) { color: var(--n5-on-accent); }
-#dashboardPage.n5-bento .n5-bento-categories .dashboard-feature-card {
-  color: var(--n5-text) !important;
-  background: var(--n5-surface) !important;
-  border-color: var(--n5-border) !important;
-  box-shadow: none !important;
-}
 #dashboardPage.n5-bento .n5-bento-primary :is(button,a):focus-visible { outline-color:#fff; }
 html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary :is(button,a):focus-visible {
   outline-color:var(--n5-on-accent);
@@ -111,9 +105,9 @@ html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary :is(
   content:"";
   position: absolute;
   z-index:-1;
-  inline-size: min(44%,14rem);
   aspect-ratio: 1;
-  inset: 6% -4% auto auto;
+  inset: auto -4% -36% auto;
+  inline-size: min(61%,26rem);
   border: 1px solid currentColor;
   border-radius: 50%;
   box-shadow: 0 0 0 18px currentColor;
@@ -272,4 +266,89 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
   .n5-studio-grid { grid-template-columns:minmax(0,1fr); }
   .n5-studio-sample { grid-row:1; }
   .n5-studio-peek { display:inline-block; }
+}
+
+/* The workspace groups work by intent. Reading and evidence use paper surfaces. */
+.n5-workspace-welcome,.n5-study-collection { grid-column:1/-1; }
+.n5-workspace-welcome {
+  display:flex;
+  justify-content:space-between;
+  gap:.7rem 1rem;
+  align-items:center;
+  flex-wrap:wrap;
+  padding:.65rem .8rem;
+  border-inline-start:3px solid var(--n5-accent);
+  color:var(--n5-text);
+  background:var(--n5-surface);
+}
+.n5-workspace-welcome h2,.n5-study-collection h2 { font-size:1.05rem;font-weight:750; }
+.n5-workspace-welcome p { font-size:.84rem;color:var(--n5-muted); }
+.n5-workspace-welcome > div:last-child { display:flex;flex-wrap:wrap;gap:.45rem; }
+.n5-study-collection { padding-block:.6rem;border-top:1px solid var(--n5-border); }
+.n5-study-collection h2 { margin-bottom:.65rem; }
+.n5-collection-links { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem; }
+#dashboardPage .n5-collection-links button {
+  display:grid;
+  grid-template-columns:1.2rem minmax(0,1fr) .9rem;
+  align-items:center;
+  gap:.6rem;
+  color:var(--n5-text);
+  min-height:55px;
+  padding:.7rem .8rem;
+  border:1px solid var(--n5-border);
+  border-radius:var(--n5-control-radius);
+  background:var(--n5-surface);
+  text-align:start;
+  box-shadow:none;
+}
+.n5-collection-links button:hover { border-color:var(--n5-accent); }
+.n5-collection-links button span { display:grid;gap:.15rem; }
+.n5-collection-links button small { color:var(--n5-muted);font-size:.74rem;overflow-wrap:anywhere; }
+.n5-collection-links button svg { width:100%;color:var(--n5-accent-strong); }
+#dashboardPage .n5-bento-continue { border-inline-start:3px solid var(--n5-accent); }
+#dashboardPage .n5-bento-review { background:var(--n5-surface-soft) !important; }
+#dashboardPage .n5-bento-recent { box-shadow:none; }
+#dashboardPage .n5-bento-recent .n5-recent-line { border-bottom:1px solid var(--n5-border) !important;border-radius:0; }
+#sidebar [data-n5-nav-heading] { min-block-size:40px; }
+#n5LearningSettings,#themeToggleBtn { min-inline-size:40px;min-block-size:40px; }
+#n5LearningSettings[aria-current=page] { background:var(--n5-accent-soft);color:var(--n5-accent-strong); }
+#mobileBottomNav .mobile-tab[aria-current=page] { font-weight:760; }
+#mobileBottomNav .mobile-tab { min-height:44px; }
+
+.n5-appearance-page { max-width:58rem; }
+.n5-studio-gallery { padding-bottom:1.2rem; }
+.n5-studio-gallery h2 { margin-bottom:.65rem;font-size:1.1rem; }
+.n5-theme-gallery { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem; }
+.n5-theme-gallery button { display:grid;gap:.42rem;text-align:left;min-width:0; }
+.n5-studio .n5-theme-gallery button[aria-pressed=true] {
+  border-color:var(--n5-focus);
+  box-shadow:inset 0 0 0 1px var(--n5-focus);
+}
+.n5-studio-stage.n5-theme-tile { display:grid;grid-template-columns:1fr 1fr;padding:.35rem;gap:.3rem; }
+.n5-theme-tile :is(.n5-sample-hero,.n5-studio-content) { min-block-size:2.4rem;display:grid;place-items:center;padding:.25rem; }
+.n5-theme-tile .n5-sample-hero { font-weight:750; }
+.n5-studio-grid { padding-top:.9rem;border-top:1px solid var(--n5-border); }
+#mainContainer[data-n5-page=reading] .n5-reading-copy { max-inline-size:34ch;margin-inline:auto; }
+#mainContainer[data-n5-page=reading] .n5-learning-header h1,
+#mainContainer[data-n5-page=grammar] .grammar-card h2 { letter-spacing:-.032em; }
+#mainContainer[data-n5-page=grammar] .grammar-card {
+  border-top-color:transparent;
+  border-inline-end-color:transparent;
+  border-bottom-color:var(--n5-border);
+}
+#mainContainer[data-n5-page=mockExam] .n5-practice-question { border-top:3px solid var(--n5-accent); }
+#mainContainer[data-n5-page=mockExam] #mockExamTimer { font-variant-numeric:tabular-nums;color:var(--n5-accent-strong); }
+#mainContainer[data-n5-page=listening] .n5-audio-controls { border-radius:var(--n5-control-radius); }
+#mainContainer[data-n5-page=flashcard] .flashcard-front-face { border-top:3px solid var(--n5-accent); }
+
+@media (max-width:850px) {
+  .n5-theme-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:767px) {
+  #dashboardPage.n5-bento .n5-bento-primary { min-height:11rem; }
+  .n5-collection-links { grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem; }
+  #dashboardPage .n5-collection-links button { grid-template-columns:1rem minmax(0,1fr);gap:.4rem;padding:.55rem; }
+  .n5-collection-links button svg:last-child { display:none; }
+  .n5-theme-gallery { gap:.4rem; }
+  .n5-studio .n5-theme-gallery button { padding:.35rem;font-size:.78rem; }
 }

@@ -77,8 +77,11 @@ export function createSearchClient(sources, workerURL) {
     }
     if (closed || signal?.aborted) return null;
     fallback ??= Promise.all([import('./search-engine.js'),import('./lexicon.js'),import('./dictionary-catalog.js')])
-      .then(async ([{createSearchEngine},{loadBuiltInDictionary},{getDictionaryCatalog}]) =>
-        createSearchEngine({...curriculum,pack:[...await loadBuiltInDictionary(), ...imported],catalog:getDictionaryCatalog()}, yieldWork))
+      .then(async ([{createSearchEngine},{loadBuiltInDictionary},{getDictionaryCatalog}])=>{
+        const catalog=getDictionaryCatalog();
+        const [rows]=await Promise.all([loadBuiltInDictionary(),catalog.loadCore()]);
+        return createSearchEngine({...curriculum,pack:[...rows,...imported],catalog},yieldWork);
+      })
       .catch(error => { fallback = null; throw error; });
     const engine = await fallback;
     if (closed || signal?.aborted) return null;
