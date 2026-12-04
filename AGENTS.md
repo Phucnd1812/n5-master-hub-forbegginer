@@ -42,6 +42,9 @@
 
 - `assets/translation/` chứa bộ nhớ IndexedDB, bản tham khảo, dịch cục bộ, điều phối theo đoạn và schema dùng chung với Edge Function. Giữ lựa chọn chế độ đã lưu. Thiết lập mới dùng Tự động thông minh, chờ IME và furigana, kiểm tra bộ nhớ và dịch cục bộ trước. Cùng tài khoản, chiều dịch và nội dung dùng chung lượt Gemini đang chạy. Một đoạn tới 3.000 ký tự gửi trong một lượt, giới hạn bởi RPC hiện có. Chỉ secrets phía máy chủ giữ khóa Gemini. Đọc [rà soát v5.53](docs/v5.53-review.md).
 - Tra từ trong câu chỉ gắn vào vùng nội dung được khai báo. Tận dụng bộ tách câu và các khung cửa sổ của Universal Search. Giữ thao tác chọn chữ để sao chép. `assets/ui/reading.js` giữ thiết lập cỡ chữ, khoảng cách dòng và mật độ trên thiết bị, đồng thời dùng lại khóa hiển thị Kana/Romaji của tra cứu.
+- Book Edition giữ nguyên văn bản giáo trình, sử dụng `<ruby><rt>` khi có cách đọc phù hợp và bỏ qua cách đọc mơ hồ. Công tắc phụ đề Furigana riêng của trang đọc độc lập với bản dịch và tùy chọn tra cứu. Ghi vị trí theo ID bài đọc và dùng lại lối Mở bài học gần nhất. Khi đánh dấu từ ở cửa sổ tra cứu, giữ phần đọc, vị trí cuộn và focus.
+- Audio Studio dùng sự kiện thật của Web Speech API để báo phát, xong hoặc lỗi. Nút dừng hủy lượt đang phát. Bài Nghe chỉ dựng phụ đề, bản dịch và lối tra từ sau khi người học kiểm tra lựa chọn. Shadowing có văn bản gốc, bản dịch bật riêng và khả năng phát lại.
+- Thư viện cá nhân dùng chung danh sách giáo trình, dấu trang và lịch SRS hiện có. Đánh dấu mục không ghi tiến độ học. Thi thử có thời hạn tuyệt đối. Trong phiên thi, các lối tra cứu và thư viện tạm khóa, Giao diện vẫn mở được và tải lại quay về phiên hiện có. Kết quả đếm số câu đúng và nối câu về bài nguồn. Giữ ID chấm `phiên:câu` và ghi lỗi qua khóa hiện có trước khi tiếp tục điểm trong lượt đang dở.
 
 ## Bảo toàn dữ liệu và tính năng
 

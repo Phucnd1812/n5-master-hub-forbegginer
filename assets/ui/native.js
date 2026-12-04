@@ -5,7 +5,7 @@
   const tabBar = document.getElementById('mobileBottomNav');
   const focusButton = document.getElementById('n5FocusToggle');
   const desktop = matchMedia('(min-width: 768px)');
-  const focusViews = new Set(['vocab','kanji','grammar','reading','flashcard','formPractice','conjugation']);
+  const focusViews = new Set(['vocab','kanji','grammar','reading','listening','shadowing','flashcard','formPractice','conjugation','mockExam']);
   const scrollViews = new Set(['vocab','kanji','grammar','reading','global-search']);
   const key = 'n5_workspace_pins_v1';
   const tools = {
@@ -70,7 +70,7 @@
 
   function setFocus(next) {
     const {scroller,readingTop}=n5LearningViewport(main);
-    const anchor=[...main.querySelectorAll('[data-n5-study-card],.flashcard-stage')].find(element=>
+    const anchor=[...main.querySelectorAll('[data-n5-study-card],.flashcard-stage,.n5-book-paper,.n5-vinyl-player,#mockQuestion')].find(element=>
       element.getBoundingClientRect().bottom>readingTop+8);
     const top=anchor?.getBoundingClientRect().top;
     isFocused=next;
@@ -139,7 +139,8 @@
     const button=event.target.closest('[data-n5-tool],[data-n5-pin],[data-n5-palette]');
     if (!button) return;
     if (button.hasAttribute('data-n5-palette')) {
-      n5LoadLookup().then(lookup=>lookup.openPalette(button)).catch(()=>focusN5Search());
+      if (timedMockExamActive()) return;
+      n5LoadLookup().then(lookup=>{if (!timedMockExamActive()) lookup.openPalette(button);}).catch(()=>focusN5Search());
       return;
     }
     const id=button.dataset.n5Tool || button.dataset.n5Pin;

@@ -1,6 +1,10 @@
 # Tiến độ N5 Master Hub 6.0
 
-**Mốc hiện tại — Alpha 2, tra cứu và kiến thức.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Khôi phục từ tag cục bộ `baseline/v6.0-v5.56.1`. Nhánh phát triển `upgrade/v6.0-japanese-native`.
+**Mốc hiện tại — Alpha 3, luồng học tập.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Khôi phục từ tag cục bộ `baseline/v6.0-v5.56.1`. Nhánh phát triển `upgrade/v6.0-japanese-native`.
+
+## Cổng duyệt Alpha 3
+
+Product Owner duyệt Alpha 2 tại `c0c7617`. Alpha 3 xây các luồng Đọc, Nghe, Shadowing, Flashcard, Thư viện cá nhân, Luyện và JLPT trên dữ liệu thật. Hệ thống dùng cùng kho tiến độ, lịch ôn, Sổ tay, các ID nội dung và cơ chế phục hồi phiên. Chờ duyệt ảnh Alpha 3 để sang phần tích hợp và cá nhân hóa, sau đó đến Beta. [Thay đổi và phạm vi kiểm thử Alpha 3](alpha-3-learning.md)
 
 ## Đã dựng trong Alpha 1
 
@@ -19,7 +23,7 @@ Product Owner đã đồng ý tiếp tục sau Alpha 1. Alpha 2 triển khai tra
 - Chromium đạt **115/115**. WebKit đạt **8/8** ca chọn lọc và **3/3** ca đối chiếu lại với bản cuối. Hai phép nâng cấp kiểm chứng dữ liệu, tùy chọn và ngoại tuyến. Kho từ điển qua 80.547 truy vấn kiểm định. Bộ ảnh 80 khung đã được đối chiếu trực quan ở hai chế độ.
 - Phép đo tra cứu Chromium khi máy rảnh cho trung vị mobile gần như ngang Alpha 1. Bách phân vị 95 mobile tăng từ 319 lên 401 ms. Mốc Beta cần đo lặp trên phần cứng thật và so trực tiếp với v5.56.1.
 - Gói ZIP mở thử trên Windows cần Node.js. Gói này dùng máy chủ cục bộ để tránh dùng Supabase thật. Chủ dự án có thể duyệt ảnh trước/sau ngay. Preview HTTP của Cloud chưa được cấp cổng cho trình duyệt bên ngoài.
-- Chờ duyệt giao diện để sang Alpha 3, nơi kiểm tra xuyên suốt các luồng Đọc, Nghe, Shadowing, Flashcard, Ôn tập và JLPT. Kiểm thử trên thiết bị thật, dịch có xác thực, đồng bộ đa thiết bị và PR ở cổng Release Candidate vẫn còn ở các mốc sau. Đọc [kiểm thử và giới hạn Alpha 2](alpha-2-language.md).
+- Product Owner đã duyệt giao diện để sang Alpha 3. Kiểm thử trên thiết bị thật, dịch có xác thực, đồng bộ đa thiết bị và PR ở cổng Release Candidate vẫn còn ở các mốc sau. Đọc [kiểm thử và giới hạn Alpha 2](alpha-2-language.md).
 
 ## Kiểm thử và hồ sơ duyệt Alpha 1
 

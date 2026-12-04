@@ -53,32 +53,38 @@ function updateAnnotations(value) {
   document.dispatchEvent(new CustomEvent('n5-annotations',{detail:value}));
 }
 
-export function mountReadingPreferences(root) {
+export function mountReadingPreferences(root,{showAnnotations=true}={}) {
   if (!root || root.dataset.n5Mounted) return;
   root.dataset.n5Mounted='true';
   let value=readDimensions();
   let annotations=readAnnotations();
-  const slider=(name,label,step)=>'<label>'+label+' <output data-reading-output="'+name+'"></output><input type="range" name="'+name+
+  const slider=(name,label,step)=>'<label>'+label+' <span data-reading-output="'+name+'" aria-hidden="true"></span><input type="range" name="'+name+
     '" min="'+sizes[name][0]+'" max="'+sizes[name][1]+'" step="'+step+'"></label>';
-  root.innerHTML='<h2>Tùy chỉnh đọc</h2><div class="n5-reading-options">'+slider('japanese','Chữ tiếng Nhật',5)+
+  root.innerHTML=(showAnnotations?'<h2>Tùy chỉnh đọc</h2>':'')+'<div class="n5-reading-options">'+slider('japanese','Chữ tiếng Nhật',5)+
     slider('vietnamese','Chữ tiếng Việt',5)+slider('line','Khoảng cách dòng',.05)+
     '<label>Mật độ <select name="density">'+Object.entries(density).map(([key,title])=>'<option value="'+key+'">'+title+'</option>').join('')+
-    '</select></label><label><input type="checkbox" name="furigana"> Hiện Furigana</label>'+
-    '<label><input type="checkbox" name="roman"> Hiện Romaji</label></div>'+
-    '<div class="n5-reading-example"><p lang="ja"><ruby>日本語<rt>にほんご</rt></ruby>を勉強しています。</p>'+
-    '<p data-grammar-reading="roman">Nihongo o benkyō shite imasu.</p><p lang="vi">Đang học tiếng Nhật.</p></div>'+
+    '</select></label>'+(showAnnotations?'<label><input type="checkbox" name="furigana"> Hiện Furigana</label>'+
+    '<label><input type="checkbox" name="roman"> Hiện Romaji</label>':'')+'</div>'+
+    (showAnnotations?'<div class="n5-reading-example"><p lang="ja"><ruby>日本語<rt>にほんご</rt></ruby>を勉強しています。</p>'+
+    '<p data-grammar-reading="roman">Nihongo o benkyō shite imasu.</p><p lang="vi">Đang học tiếng Nhật.</p></div>':'')+
     '<button type="button" class="n5-lookup-chip" data-reading-reset>Khôi phục mặc định</button>';
   function refresh() {
     for (const [key,current] of Object.entries(value)) {
-      root.querySelector('[name="'+key+'"]').value=current;
+      const field=root.querySelector('[name="'+key+'"]');
+      field.value=current;
       const output=root.querySelector('[data-reading-output="'+key+'"]');
-      if (output) output.textContent=key==='line'?current.toFixed(2):current+'%';
+      if (output) {
+        const amount=key==='line'?current.toFixed(2):current+'%';
+        output.textContent=amount;
+        field.setAttribute('aria-valuetext',amount);
+      }
     }
-    for (const [key,visible] of Object.entries(annotations)) root.querySelector('[name="'+key+'"]').checked=visible;
+    if (showAnnotations) for (const [key,visible] of Object.entries(annotations)) root.querySelector('[name="'+key+'"]').checked=visible;
   }
   function update() {
     try {localStorage.setItem(READING,JSON.stringify(value));} catch {}
-    saveAnnotations(annotations);
+    if (showAnnotations) saveAnnotations(annotations);
+    else apply(value,readAnnotations());
     refresh();
   }
   root.addEventListener('input',event=>{
@@ -91,7 +97,7 @@ export function mountReadingPreferences(root) {
   });
   root.querySelector('[data-reading-reset]').addEventListener('click',()=>{
     value={...defaults};
-    annotations={roman:true,furigana:true};
+    if (showAnnotations) annotations={roman:true,furigana:true};
     update();
   });
   root.addEventListener('n5-reading-change',()=>{

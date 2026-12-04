@@ -23,4 +23,4 @@ Chạy `node tools/preview-v6.cjs` và mở đường dẫn `/n5-master-hub-forb
 
 ## Biên nâng cấp và khôi phục
 
-Đây là bản pre-release `6.0.0-alpha.1`. Bản Alpha có mã cache riêng và giữ khóa, ID, schema và bảng từ của v5.56.1. Kiểm thử cục bộ phục vụ cùng origin giả lập khi đổi phiên bản để kiểm tra dữ liệu hiện có, tách với origin bản xem thử. Để trở về nền v5.56.1 trong một bản kiểm tra, tạo nhánh từ tag khôi phục. Bản v5.56.1 đọc một chủ đề mới không nhận diện thành Classic, giữ các trường tùy chỉnh còn biết. Việc duyệt quy trình rollback sản xuất thuộc Release Candidate.
+Đây là bản pre-release `6.0.0-alpha.3`. Bản Alpha có mã cache riêng và giữ khóa, ID, schema và bảng từ của v5.56.1. Kiểm thử cục bộ phục vụ cùng origin giả lập khi đổi phiên bản để kiểm tra dữ liệu hiện có, tách với origin bản xem thử. Để trở về nền v5.56.1 trong một bản kiểm tra, tạo nhánh từ tag khôi phục. Bản v5.56.1 đọc một chủ đề mới không nhận diện thành Classic, giữ các trường tùy chỉnh còn biết. Việc duyệt quy trình rollback sản xuất thuộc Release Candidate.

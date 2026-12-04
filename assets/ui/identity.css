@@ -139,7 +139,7 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
   background:var(--n5-accent-strong) !important;
   color:var(--n5-on-accent) !important;
 }
-html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashcard-back-face :is(h2,p,span) { color:inherit !important; }
+html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashcard-back-face :is(h2,h3,p,span) { color:inherit !important; }
 @media (prefers-reduced-motion:no-preference) {
   html[data-n5-effects=full] :is(.n5-native-action,.n5-practice-options button,.n5-studio button):active { transform:scale(.985); }
 }

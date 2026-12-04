@@ -715,7 +715,7 @@ body :is(.n5-result-meaning, .n5-lookup-meta, .n5-grammar-chapter p, .n5-paste-n
 .n5-reading-options label { min-height: 44px; }
 .n5-reading-options input[type=range] { display: block; width: 100%; accent-color: var(--n5-sky); }
 .n5-reading-options select { color: inherit; background: var(--n5-surface-soft); }
-.n5-reading-options output { font-weight: 600; }
+.n5-reading-options [data-reading-output] { font-weight: 600; }
 .n5-reading-settings button { justify-self: start; }
 .n5-reading-example { padding: .75rem; border-radius: .65rem; background: var(--n5-surface-soft); }
 .n5-reading-example p,
@@ -736,7 +736,7 @@ body .n5-result-meaning,
 body .grammar-example-translation { font-size: calc(1rem * var(--n5-vietnamese-scale,1)); }
 body .n5-translation-output[lang=ja] { font-size: calc(1.125rem * var(--n5-japanese-scale,1)); }
 body .n5-result-word .n5-result-meaning { font-size: calc(1.25rem * var(--n5-vietnamese-scale,1)); }
-html[data-n5-furigana=false] :is([data-grammar-reading=furigana],[data-result-reading=Kana],rt,rp),
+html[data-n5-furigana=false] :is([data-grammar-reading=furigana],[data-result-reading=Kana],rt,rp):not([data-book-copy] *),
 html[data-n5-romaji=false] :is([data-grammar-reading=roman],[data-result-reading=Romaji]) { display: none !important; }
 html[data-n5-density=compact] :is(.n5-lookup-grid,.n5-lookup-word) { gap: .48rem; }
 html[data-n5-density=airy] :is(.n5-lookup-grid,.n5-lookup-word) { gap: 1.15rem; }

@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.0-alpha.3 — Japanese Native · Luồng học tập
+
+- Trang đọc có bộ chọn bài, cỡ chữ, Furigana dạng ruby và bản dịch bật riêng. Người học đi từ từ trong đoạn văn đến mục đã lưu, Flashcard và danh sách chưa nhớ.
+- Trang Nghe và Shadowing dùng điều khiển phát, phát lại, dừng và tốc độ. Phụ đề, từ có thể tra và bản dịch bài nghe chỉ mở sau khi kiểm tra đáp án.
+- Thư viện cá nhân gom mục đã lưu, Flashcard, SRS đến hạn, mục đã nhớ, mục chưa nhớ, Sổ tay và thống kê. Giữ các lịch và bộ thẻ hiện có.
+- Bài luyện có lối mở quy tắc hoặc mục từ sau khi trả lời. Sổ tay và kết quả thi nối về bài nguồn. Trong thi thử, tra cứu tạm khóa, hạn nộp và lựa chọn được giữ khi đổi giao diện hoặc tải lại.
+
 ## v6.0.0-alpha.2 — Japanese Native · Tra cứu và kiến thức
 
 - Tra cứu câu nối từ đã chia với từ gốc, mệnh đề bổ nghĩa danh từ và mẫu まだ～ていません.
