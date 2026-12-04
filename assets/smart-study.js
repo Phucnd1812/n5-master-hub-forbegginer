@@ -650,11 +650,11 @@
       const local = read().plan;
       return incoming !== undefined && ongoing(local) && !samePlan(local, incoming.plan);
     },
-    record(contentId, type, drill, result, form) {
+    record(contentId, type, drill, result, form, practiceKey, at) {
       const id = trimmed(contentId, 180);
       if (!id) return;
-      change(data => engine.record(data, {contentId:id, skill:skillOf(type), drill, result, form:formKey(form)}))
-        .then(updateHome).catch(() => {});
+      return change(data => engine.record(data, {contentId:id, skill:skillOf(type), drill, result, form:formKey(form),practiceKey},at))
+        .then(saved=>{updateHome();return saved;}).catch(()=>false);
     }
   };
 

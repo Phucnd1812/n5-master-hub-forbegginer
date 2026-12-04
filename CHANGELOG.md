@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.56 — Visual Identity & Personalization Studio
+
+- Thêm Zen, Glacier, Sakura, Matcha và Midnight với biến thể sáng/tối. Studio có xem trước, chỉnh màu nhấn, kính, độ bo, chữ, chuyển động, hình nền và bố cục Tổng quan.
+- Phân biệt bề mặt tra cứu, đọc, luyện và thống kê. Cập nhật Tổng quan, vùng công thức, ô Kanji, điều khiển TTS và màu mặt sau Flashcard.
+- Lưu phiên chia thể và JLPT tại thiết bị, giữ đáp án, câu đánh dấu và hạn nộp. Chấm xong có thể tải lại để xem kết quả và luyện tiếp.
+- Thông báo khi mở bản dịch tạo bằng quy tắc cũ. Đối chiếu ngoại tuyến và lưu thay thế theo yêu cầu, giữ câu đã đánh dấu.
+- Bản sao lưu thủ công chứa tùy chỉnh cá nhân hóa. Cập nhật cache PWA, nhìn lại hiệu suất và khả năng khôi phục dữ liệu. [Báo cáo kiểm thử](docs/v5.56-review.md)
+
 ## v5.55 — Learning Experience & Language Intelligence 3.0
 
 - Sắp lại điều hướng Học, Luyện tập và Ôn tập. Từ vựng ưu tiên danh sách gọn, Kanji thu gọn từ ghép, ngữ pháp đưa nghĩa và ví dụ cơ bản lên trước. Số đếm có bộ chọn theo mục đích và đánh dấu cách đọc đặc biệt.

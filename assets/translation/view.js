@@ -47,6 +47,13 @@ function technicalContent(result) {
   return sections;
 }
 
+const olderRulesNotice='Bản lưu dùng quy tắc cũ. Có thể đối chiếu bằng quy tắc hiện tại trên thiết bị.';
+function olderRules(result) {
+  if (result?.source!=='rule') return false;
+  const match=/^rules-(\d+)$/u.exec(result.version);
+  return !!match && Number(match[1])<Number(RULE_VERSION.split('-').at(-1));
+}
+
 export function createTranslationView({analyze,send,account,audio,check,open,addCard,openAnalysis}) {
   const sendOnce=createTranslationRequests(send,account);
   const submissions=new WeakMap();
@@ -164,7 +171,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
         if (!live(controller)) return;
         if (!force && saved && !refresh) {
           show({...saved.result,direction:actual},true);
-          status.textContent='Đã sử dụng bản dịch đã lưu.';
+          status.textContent=olderRules(saved.result)?olderRulesNotice:'Đã sử dụng bản dịch đã lưu.';
           return;
         }
         if (!analyzed && mode !== 'vi-ja' && pieces.length<=1 && selected.length<=320) {
@@ -251,7 +258,7 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
             '<details><summary>Thông tin bản dịch</summary>'+detail('Chiều dịch',row.direction)+detail('Phiên bản',row.result.version)+
               detail('Đối chiếu',row.verification==='reference'||row.result.source==='verified'?'Câu biên soạn':
                 row.result.source==='rule'?'Theo quy tắc trên thiết bị':'Chờ đối chiếu')+
-              (row.result.source==='rule' && row.result.version?.startsWith('rules-') && row.result.version!==RULE_VERSION?
+              (olderRules(row.result)?
                 '<p>Có phiên bản quy tắc mới hơn. Mở bản dịch để đối chiếu.</p>':'')+'</details>'+
             '<div class="n5-lookup-actions" data-history-index="'+index+'">'+chip('Mở bản dịch','open-saved')+
             chip(row.marked?'Bỏ đánh dấu':'Đánh dấu','mark')+chip('Xóa','delete')+'</div></article>').join(''):
@@ -368,7 +375,9 @@ export function createTranslationView({analyze,send,account,audio,check,open,add
         if (action==='open-saved' && row) {
           clearTimeout(timer);stop(root);ai.disabled=false;source.value=inputText=row.text;currentAnalysis=null;analyzed=false;count();
           selector.value=mode=row.direction==='romaji'?'ja-vi':row.direction;
-          status.textContent='';show({...row.result,direction:row.direction},true);return;
+          show({...row.result,direction:row.direction},true);
+          status.textContent=olderRules(row.result)?olderRulesNotice:'';
+          return;
         }
         if (action==='mark' && row) {
           if (!await setMarked(row.id,!row.marked)) status.textContent='Đã đạt giới hạn 60 câu đánh dấu.';

@@ -17,6 +17,8 @@ self.onmessage = async ({data}) => {
   if (data.type === 'init') {
     sources = data.sources;
     initialized = null;
+    // Fetch the common pack while the client transfers any imported entries.
+    void loadBuiltInDictionary().catch(()=>{});
     return;
   }
   if (data.type === 'pack') {
