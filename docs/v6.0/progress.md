@@ -6,6 +6,9 @@
 
 Product Owner duyệt Alpha 2 tại `c0c7617`. Alpha 3 xây các luồng Đọc, Nghe, Shadowing, Flashcard, Thư viện cá nhân, Luyện và JLPT trên dữ liệu thật. Hệ thống dùng cùng kho tiến độ, lịch ôn, Sổ tay, các ID nội dung và cơ chế phục hồi phiên. Chờ duyệt ảnh Alpha 3 để sang phần tích hợp và cá nhân hóa, sau đó đến Beta. [Thay đổi và phạm vi kiểm thử Alpha 3](alpha-3-learning.md)
 
+- Checkpoint triển khai `deb9a98`. Commit tiếp theo ghi nhận kiểm thử và sửa bộ chọn Shadowing cho WebKit ở 320 px. Chromium đạt 119/119. WebKit đạt 6/6 ca chọn lọc. Ca Audio Studio chạy lại trên cả hai sau sửa CSS.
+- Nâng cấp thử từ v5.56.1 và Alpha 2 giữ được dữ liệu, hạn nộp và khả năng đọc, tra cứu, luyện ngoại tuyến. Gói xem thử Windows dùng localhost cổng 3063, với Supabase và Gemini tắt trong gói.
+
 ## Đã dựng trong Alpha 1
 
 - Bìa 日本語の旅 và tranh riêng, Tổng quan dùng bài và tiến độ thật, Thư viện học dạng danh mục.

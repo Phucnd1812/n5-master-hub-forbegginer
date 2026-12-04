@@ -2633,6 +2633,11 @@ test('Alpha 3 Audio Studio follows playback events and gates listening help unti
   await main.getByRole('button',{name:'Bài nghe tiếp theo'}).click();
   assert.equal(await main.getByText('Phụ đề tiếng Nhật',{exact:true}).count(),0);
   await go(page,'shadowing');
+  await page.setViewportSize({width:320,height:700});
+  assert(await page.evaluate(()=>{
+    const root=document.getElementById('mainContainer');
+    return document.documentElement.scrollWidth<=innerWidth+1 && root.scrollWidth<=root.clientWidth+1;
+  }));
   await page.evaluate(()=>{n5SpeechVoices=[{lang:'en-US',localService:true}];});
   await main.getByRole('button',{name:'Nghe mẫu',exact:true}).click();
   await player.getByText('Hãy thêm giọng đọc tiếng Nhật trong cài đặt thiết bị.').waitFor();
