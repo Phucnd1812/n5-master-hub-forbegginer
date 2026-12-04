@@ -6,6 +6,9 @@
 
 Chủ dự án phản hồi về màu và chữ của Flashcard trên Alpha 4, đồng thời yêu cầu sang Beta sau khi sửa. Beta 1 áp dụng bảng màu chủ đề lên hai mặt thẻ, các nút ôn và bản xem trước Giao diện. Bản xem thử Windows dùng cổng localhost 3065 và dữ liệu riêng trong trình duyệt. Duyệt hình ảnh, kiểm tra thiết bị thật và đọc kết quả hiệu suất trước khi xét Release Candidate. [Hồ sơ Beta](beta-quality.md)
 
+- Checkpoint triển khai `c7a0ad4`. Chromium đạt 123/123 và WebKit đạt 12 ca chọn lọc. Kiểm tra 14 tổ hợp màu và hai mặt thẻ trên cả hai, xác nhận sửa mặt đáp án soi ngược trên WebKit. Đã nâng cấp thử từ v5.56.1 và Alpha 4, đối chiếu phiên học và dữ liệu ngoại tuyến.
+- Phép đo trên Chromium báo thời gian lật thẻ giảm và P95 tra cứu mobile tăng so với v5.56.1. Cần kiểm tra iPhone standalone, Windows thật, đồng bộ đa thiết bị và duyệt ảnh với Product Owner trước Release Candidate. Repo giữ Beta trên nhánh phát triển và GitHub Pages đang phục vụ v5.56.1.
+
 ## Cổng duyệt Alpha 4
 
 Product Owner đã duyệt Alpha 3 tại `348f6a2`. Alpha 4 nối ngữ cảnh quay lại giữa tra cứu, bài học và Giao diện, đưa công cụ ghim vào bản xem trước và bảo toàn khả năng khôi phục bản cũ. [Hồ sơ Alpha 4](alpha-4-integration.md)

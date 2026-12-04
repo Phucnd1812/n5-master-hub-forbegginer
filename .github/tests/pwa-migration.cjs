@@ -129,7 +129,7 @@ async function checkUpgrade() {
     source = candidate;
     await page.getByRole('button',{name:'Kiểm tra cập nhật'}).click();
     await page.getByRole('button',{name:'Cập nhật và mở lại'}).click({timeout:20_000});
-    await page.waitForFunction(version => document.title.endsWith('v' + version),current);
+    await page.waitForFunction(version => document.title.endsWith('v' + version) && typeof n5BackupPayload === 'function',current);
     assert.deepEqual(await snapshot(page),before);
     await page.getByRole('heading',{name:'Thi thử JLPT N5'}).waitFor();
     assert(await page.locator('#globalSearchInput').isDisabled());
