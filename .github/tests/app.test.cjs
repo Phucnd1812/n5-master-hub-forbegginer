@@ -12,7 +12,8 @@ const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const release = index.match(/<meta name="n5-release" content="([^"]+)">/)[1];
 const nextRelease = release + '-test';
 const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png','.woff2':'font/woff2',
-  '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream'};
+  '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream',
+  '.woff':'font/woff','.webp':'image/webp'};
 const engine = process.env.N5_TEST_BROWSER || 'chromium';
 const mockPath = project + 'mock-supabase';
 let mockCloud;
@@ -605,7 +606,7 @@ test('effect settings, light and dark surfaces, desktop tilt and Flashcard faces
     assert.equal(await page.evaluate(() => localStorage.getItem('n5_effects_mode_v1')),mode);
   }
   await settings.selectOption('full');
-  const card = page.locator('.dashboard-feature-card[data-n5-tilt]').first();
+  const card = page.locator('.n5-collection-links button[data-n5-tilt]').first();
   await card.scrollIntoViewIfNeeded();
   await card.hover({position:{x:40,y:35}});
   await card.and(page.locator('[data-n5-tilting]')).waitFor();
@@ -638,7 +639,7 @@ test('touch layout preserves full depth without pointer tilt or horizontal overf
   await page.locator('#n5-effects-select').selectOption('full');
   await page.locator('#sidebarOverlay').tap({position:{x:page.viewportSize().width - 8,y:100}});
   await page.waitForFunction(() => document.documentElement.dataset.n5Effects === 'full');
-  const stat = page.locator('.dashboard-stat-card[data-n5-tilt]').first();
+  const stat = page.locator('.n5-due-summary[data-n5-tilt]');
   await stat.scrollIntoViewIfNeeded();
   await stat.dispatchEvent('pointermove',{pointerType:'touch',clientX:12,clientY:34,bubbles:true});
   assert.equal(await page.locator('[data-n5-tilting]').count(),0);
@@ -2136,9 +2137,9 @@ test('appearance preview applies five adaptive palettes with readable custom acc
   await form.locator('[name=theme]').selectOption('zen');
   const sample=root.locator('.n5-studio-sample .n5-studio-stage');
   assert.equal(await sample.getAttribute('data-n5-theme'),'zen');
-  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'classic');
+  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'native');
   await form.getByRole('button',{name:'Hủy thay đổi'}).click();
-  assert.equal(await sample.getAttribute('data-n5-theme'),'classic');
+  assert.equal(await sample.getAttribute('data-n5-theme'),'native');
   await form.getByText('Màu sắc',{exact:true}).click();
   await form.locator('[name=accent]').fill('#ffffff');
   await form.getByText('Chuyển động',{exact:true}).click();
@@ -2167,7 +2168,7 @@ test('appearance preview applies five adaptive palettes with readable custom acc
   assert.equal(await html.evaluate(node=>node.classList.contains('dark')),false);
   await go(page,'appearance');
   await form.getByRole('button',{name:'Khôi phục mặc định',exact:true}).click();
-  assert.equal(await sample.getAttribute('data-n5-theme'),'classic');
+  assert.equal(await sample.getAttribute('data-n5-theme'),'native');
   assert.equal(await html.getAttribute('data-n5-theme'),'midnight');
 });
 
@@ -2316,8 +2317,45 @@ test('an older marked translation stays intact until the user saves an offline c
   assert.match(result.result.translatedText,/đang đọc sách/iu);
 });
 
+test('Japanese Native paints both palettes on real surfaces, with a usable cover and sidebar', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{viewport:{width:1440,height:1000},colorScheme:'light'});
+  const cover=page.locator('.n5-workspace-cover');
+  await cover.getByRole('heading',{name:'日本語の旅 Tra cứu tiếng Nhật'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('.n5-workspace-landscape').naturalWidth>0);
+  const measure=()=>cover.evaluate(node=>{
+    const title=node.querySelector('[lang=ja]');
+    const hex=rgb=> '#'+rgb.match(/\d+/g).slice(0,3).map(value=>Number(value).toString(16).padStart(2,'0')).join('');
+    const background=hex(getComputedStyle(node).backgroundColor);
+    const foreground=hex(getComputedStyle(title).color);
+    return {background,foreground,ratio:n5Appearance.contrast(background,foreground)};
+  });
+  const light=await measure();
+  assert.equal(light.background,'#dce3d5');
+  assert.equal(light.foreground,'#26352e');
+  assert(light.ratio>=4.5);
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForFunction(()=>document.documentElement.classList.contains('dark'));
+  const dark=await measure();
+  assert.equal(dark.background,'#28423f');
+  assert.equal(dark.foreground,'#f6f1e8');
+  assert(dark.ratio>=4.5);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('n5_appearance_v1')),null);
+  await cover.getByRole('button',{name:/Từ, Kanji/}).click();
+  await page.locator('#globalSearchInput').evaluate(node=>{
+    if (document.activeElement!==node) throw new Error('Search did not receive focus');
+  });
+  const toggle=page.locator('#desktopSidebarToggleBtn');
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  assert.equal(await page.locator('.n5-collection-links button').count(),6);
+});
+
 test('the welcome is optional, the gallery is a separate route, and previews wait for Apply', {timeout:90_000},async t=>{
-  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'});
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'},()=>{
+    if (!localStorage.getItem('n5_appearance_v1')) localStorage.setItem('n5_appearance_v1',JSON.stringify({schema:1,theme:'classic'}));
+  });
   const dashboard=page.locator('#dashboardPage');
   await dashboard.getByRole('heading',{name:'Thư viện học'}).waitFor();
   assert.deepEqual(await page.locator('#mobileBottomNav button').evaluateAll(nodes=>nodes.map(node=>node.dataset.mobileTab)),
@@ -2332,7 +2370,10 @@ test('the welcome is optional, the gallery is a separate route, and previews wai
   await page.locator('#n5LearningSettings').click();
   await page.getByRole('heading',{name:'Giao diện & Cá nhân hóa',exact:true}).waitFor();
   const gallery=page.getByRole('group',{name:'Chọn chủ đề xem trước'});
-  assert.equal(await gallery.getByRole('button').count(),6);
+  assert.equal(await gallery.getByRole('button').count(),7);
+  await gallery.getByRole('button',{name:'Japanese Native',exact:true}).click();
+  assert.equal(await page.locator('.n5-studio-sample .n5-studio-stage').getAttribute('data-n5-theme'),'native');
+  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'classic');
   await gallery.getByRole('button',{name:'Zen',exact:true}).click();
   const sample=page.locator('.n5-studio-sample .n5-studio-stage');
   assert.equal(await sample.getAttribute('data-n5-theme'),'zen');

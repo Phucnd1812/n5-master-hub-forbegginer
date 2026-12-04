@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.0.0-alpha.1 — Japanese Native Edition
+
+- Bìa Nhật ngữ, Thư viện học dạng danh mục, Tổng quan và điều hướng Japanese Native để duyệt giao diện.
+- Thêm Washi Light và Ink Dark cho chủ đề Japanese Native. Chủ đề đã lưu, tùy chọn đọc, widget và công cụ ghim tương thích với v5.56.1.
+- Bản xem thử dùng origin riêng, chạy dữ liệu học hiện có và tắt kết nối Supabase/Gemini. Cập nhật cache trước phát hành cho tranh WebP và bộ chữ Mincho. [Tiến độ và cổng duyệt](docs/v6.0/progress.md)
+
 ## v5.56.1 — Complete Experience Overhaul
 
 - Tổ chức lại Tổng quan thành vùng tra cứu, tiếp tục học, thư viện, ôn tập, hoạt động gần đây, công cụ và tiến độ. Cấu hình widget cũ được giữ.

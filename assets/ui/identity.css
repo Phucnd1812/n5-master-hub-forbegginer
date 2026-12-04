@@ -63,7 +63,7 @@ html:root[data-n5-custom-glass][data-n5-effects=full] :is(#mainLayout > header,#
   html:root[data-n5-custom-glass] :is(#sidebar,#mainLayout > header,#mobileBottomNav,.n5-lookup-dialog-head) {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    background: var(--n5-surface) !important;
+    background: var(--n5-navigation,var(--n5-surface)) !important;
   }
 }
 html:root[data-n5-custom-shape] :is(.n5-lookup-dialog,#sidebar,#mobileBottomNav,.n5-studio) {
@@ -87,48 +87,9 @@ html:root[data-n5-custom-palette] :is(#globalSearchInput,.n5-studio input,.n5-lo
 }
 
 /* Editorial cover, dictionary rows, reading page, and practice use distinct surfaces. */
-#dashboardPage.n5-bento .n5-bento-primary {
-  border-color: color-mix(in srgb,var(--n5-accent) 45%,#25374b);
-  min-height: clamp(14rem, 23vw, 19rem);
-}
-html:root.dark #dashboardPage.n5-bento .n5-bento-primary { background: linear-gradient(125deg,#15263c,#2b454a) !important; }
-html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary {
-  color: var(--n5-on-accent);
-  background: var(--n5-accent-strong) !important;
-}
-html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary > :is(h2,p) { color: var(--n5-on-accent); }
-#dashboardPage.n5-bento .n5-bento-primary :is(button,a):focus-visible { outline-color:#fff; }
-html:root[data-n5-custom-palette] #dashboardPage.n5-bento .n5-bento-primary :is(button,a):focus-visible {
-  outline-color:var(--n5-on-accent);
-}
-#dashboardPage.n5-bento .n5-bento-primary::after {
-  content:"";
-  position: absolute;
-  z-index:-1;
-  aspect-ratio: 1;
-  inset: auto -4% -36% auto;
-  inline-size: min(61%,26rem);
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  box-shadow: 0 0 0 18px currentColor;
-  opacity:.08;
-  pointer-events:none;
-}
-html:root #dashboardPage .n5-bento-primary .n5-japanese-title {
-  /* The short cover title uses the device font, so opening Home needs no course font subset. */
-  font-family: "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif !important;
-  font-size: clamp(.8rem,1.5vw,1rem);
-  letter-spacing: .16em;
-  margin: 0;
-}
-#dashboardPage .n5-bento-progress {
-  box-shadow: none;
-  background: var(--n5-surface) !important;
-  border-style: dashed;
-}
 #dashboardPage [data-n5-widget][hidden] { display: none !important; }
 @media (min-width: 768px) {
-  #dashboardPage.n5-bento[data-n5-arranged] .n5-bento-primary { grid-column: 1/-1;min-height:14rem; }
+  #dashboardPage.n5-bento[data-n5-arranged] .n5-study-collection { grid-column: 1/-1; }
   #dashboardPage.n5-bento[data-n5-arranged] [data-n5-widget] { grid-column: span 6; }
 }
 #mainContainer[data-n5-page=vocab] :is(.n5-word-detail,td:first-child .font-jp) { font-weight: 760; letter-spacing: -.02em; }
@@ -269,7 +230,7 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
 }
 
 /* The workspace groups work by intent. Reading and evidence use paper surfaces. */
-.n5-workspace-welcome,.n5-study-collection { grid-column:1/-1; }
+.n5-workspace-welcome { grid-column:1/-1; }
 .n5-workspace-welcome {
   display:flex;
   justify-content:space-between;
@@ -284,41 +245,99 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
 .n5-workspace-welcome h2,.n5-study-collection h2 { font-size:1.05rem;font-weight:750; }
 .n5-workspace-welcome p { font-size:.84rem;color:var(--n5-muted); }
 .n5-workspace-welcome > div:last-child { display:flex;flex-wrap:wrap;gap:.45rem; }
-.n5-study-collection { padding-block:.6rem;border-top:1px solid var(--n5-border); }
-.n5-study-collection h2 { margin-bottom:.65rem; }
-.n5-collection-links { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem; }
-#dashboardPage .n5-collection-links button {
+#dashboardPage .n5-study-collection {
+  grid-column: span 7;
+  padding: .65rem 0 0 1.25rem;
+  border-inline-start: 1px solid var(--n5-border);
+}
+#dashboardPage .n5-study-collection h2 { margin-bottom: .5rem; font-size: 1.22rem; }
+.n5-collection-links { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem; }
+html:root #mainContainer #dashboardPage .n5-collection-links button {
   display:grid;
-  grid-template-columns:1.2rem minmax(0,1fr) .9rem;
+  grid-template-columns:1.9rem minmax(0,1fr) .9rem;
   align-items:center;
   gap:.6rem;
   color:var(--n5-text);
-  min-height:55px;
-  padding:.7rem .8rem;
-  border:1px solid var(--n5-border);
-  border-radius:var(--n5-control-radius);
-  background:var(--n5-surface);
+  min-height:58px;
+  padding:.5rem .25rem;
+  background:transparent !important;
+  border:0 !important;
+  border-bottom:1px solid var(--n5-border) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
   text-align:start;
-  box-shadow:none;
 }
-.n5-collection-links button:hover { border-color:var(--n5-accent); }
-.n5-collection-links button span { display:grid;gap:.15rem; }
+html:root #mainContainer #dashboardPage .n5-collection-links button:hover { background:var(--n5-surface-soft) !important; }
+.n5-collection-links button > span:nth-child(2) { display:grid;gap:.14rem; }
+.n5-collection-glyph { font-size:1.5rem;color:var(--n5-accent-strong); }
 .n5-collection-links button small { color:var(--n5-muted);font-size:.74rem;overflow-wrap:anywhere; }
 .n5-collection-links button svg { width:100%;color:var(--n5-accent-strong); }
+#dashboardPage .n5-bento-card {
+  background: var(--n5-surface);
+  box-shadow: none;
+}
 #dashboardPage .n5-bento-continue { border-inline-start:3px solid var(--n5-accent); }
-#dashboardPage .n5-bento-review { background:var(--n5-surface-soft) !important; }
-#dashboardPage .n5-bento-recent { box-shadow:none; }
+#dashboardPage .n5-resume-card { background:transparent;padding:.15rem 0 .25rem; }
+#dashboardPage :is(.n5-bento-review,.n5-bento-recent,.n5-bento-tools) {
+  background: transparent !important;
+  border: 0;
+  border-block-start: 1px solid var(--n5-border);
+  border-radius: 0;
+  padding-inline: .2rem;
+}
 #dashboardPage .n5-bento-recent .n5-recent-line { border-bottom:1px solid var(--n5-border) !important;border-radius:0; }
-#sidebar [data-n5-nav-heading] { min-block-size:40px; }
+#dashboardPage .n5-bento-progress { border-style:dashed; }
+#sidebar [data-n5-nav-heading] { min-block-size:44px; }
 #n5LearningSettings,#themeToggleBtn { min-inline-size:40px;min-block-size:40px; }
 #n5LearningSettings[aria-current=page] { background:var(--n5-accent-soft);color:var(--n5-accent-strong); }
 #mobileBottomNav .mobile-tab[aria-current=page] { font-weight:760; }
 #mobileBottomNav .mobile-tab { min-height:44px; }
 
+.n5-sidebar-brand {
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  min-block-size:44px;
+  text-align:start;
+  color:var(--n5-text);
+}
+.n5-sidebar-brand img { border-radius:.62rem;flex:none; }
+.n5-sidebar-brand-text { display:grid;gap:.12rem;line-height:1.25; }
+.n5-sidebar-brand-text strong { font-size:.96rem;font-weight:760; }
+.n5-sidebar-brand-text span { font-size:.73rem;color:var(--n5-muted); }
+html:root #sidebar nav .nav-group[data-nav-group] {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+html:root #sidebar nav .nav-group[data-nav-group] > .n5-sidebar-heading {
+  background:transparent !important;
+  color:var(--n5-text) !important;
+  border-block-end:1px solid var(--n5-border);
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+html:root #sidebar nav :is(.nav-group[data-active] > .n5-sidebar-heading,.nav-item[aria-current=page]),
+html:root #sidebar .n5-sidebar-heading:hover {
+  color:var(--n5-accent-strong) !important;
+  background:var(--n5-accent-soft) !important;
+}
+html:root #sidebar nav .n5-sidebar-heading svg { color:inherit; }
+html:root[data-n5-theme=native] :is(#mainLayout > header,#sidebar,#mobileBottomNav) { border-color:var(--n5-border) !important; }
+html:root[data-n5-theme=native] #n5SearchBar { background:var(--n5-surface) !important; }
+html:root[data-n5-theme=native] #mainLayout > header :is(#handwritingSearchToggle,#n5LearningSettings,#themeToggleBtn,#backHeaderBtn,#desktopSidebarToggleBtn) {
+  color:var(--n5-text) !important;
+}
+html:root :is(.n5-sidebar-brand,#mainLayout > header button,#mobileBottomNav button):focus-visible {
+  outline:2px solid var(--n5-focus);
+  outline-offset:2px;
+}
+html:root #n5SearchBar:focus-within { outline:2px solid var(--n5-focus);outline-offset:2px; }
+
 .n5-appearance-page { max-width:58rem; }
 .n5-studio-gallery { padding-bottom:1.2rem; }
 .n5-studio-gallery h2 { margin-bottom:.65rem;font-size:1.1rem; }
-.n5-theme-gallery { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem; }
+.n5-theme-gallery { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.55rem; }
 .n5-theme-gallery button { display:grid;gap:.42rem;text-align:left;min-width:0; }
 .n5-studio .n5-theme-gallery button[aria-pressed=true] {
   border-color:var(--n5-focus);
@@ -327,6 +346,10 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
 .n5-studio-stage.n5-theme-tile { display:grid;grid-template-columns:1fr 1fr;padding:.35rem;gap:.3rem; }
 .n5-theme-tile :is(.n5-sample-hero,.n5-studio-content) { min-block-size:2.4rem;display:grid;place-items:center;padding:.25rem; }
 .n5-theme-tile .n5-sample-hero { font-weight:750; }
+.n5-studio-stage[data-n5-theme=native] .n5-sample-hero {
+  background:var(--n5-hero);
+  color:var(--n5-text);
+}
 .n5-studio-grid { padding-top:.9rem;border-top:1px solid var(--n5-border); }
 #mainContainer[data-n5-page=reading] .n5-reading-copy { max-inline-size:34ch;margin-inline:auto; }
 #mainContainer[data-n5-page=reading] .n5-learning-header h1,
@@ -345,9 +368,14 @@ html:root[data-n5-custom-palette] #mainContainer[data-n5-page=flashcard] .flashc
   .n5-theme-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (max-width:767px) {
-  #dashboardPage.n5-bento .n5-bento-primary { min-height:11rem; }
-  .n5-collection-links { grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem; }
-  #dashboardPage .n5-collection-links button { grid-template-columns:1rem minmax(0,1fr);gap:.4rem;padding:.55rem; }
+  #dashboardPage .n5-study-collection {
+    grid-column: 1/-1;
+    padding: .85rem 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--n5-border);
+  }
+  html:root #mainContainer #dashboardPage .n5-collection-links button { grid-template-columns:1.35rem minmax(0,1fr);gap:.4rem; }
+  .n5-collection-glyph { font-size:1.2rem; }
   .n5-collection-links button svg:last-child { display:none; }
   .n5-theme-gallery { gap:.4rem; }
   .n5-studio .n5-theme-gallery button { padding:.35rem;font-size:.78rem; }

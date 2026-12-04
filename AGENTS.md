@@ -74,3 +74,10 @@
 4. Với PWA, kiểm tra cài lần đầu, mở lại khi mất mạng, cập nhật với hai tab đang mở, giữ tiến độ qua cập nhật và đồng bộ khi kết nối lại. Kiểm tra cache chỉ có tài nguyên tĩnh. Khi có thiết bị, kiểm tra cài đặt từ Safari trên iPhone và từ Chrome/Edge trên Windows. Ghi rõ nội dung kiểm tra bằng mô phỏng và trên thiết bị thật.
 5. Cập nhật phiên bản trong tiêu đề, meta `n5-release`, chuỗi truy vấn tài nguyên và import UI tra cứu, nhãn Cloud Sync, nhãn bản sao lưu và hằng `RELEASE` trong `sw.js`. Liệt kê CSS, worker, các module nhập từ worker và JSON cần ngoại tuyến trong cache. Kiểm tra lần tra đầu sau reload khi máy chủ ngừng trả tệp.
 6. Ghi changelog, commit và mở Pull Request vào `main` với kết quả kiểm tra và giới hạn bằng tiếng Việt. Chủ repository duyệt và merge.
+
+## Japanese Native v6.0
+
+- Đọc [tiến độ](docs/v6.0/progress.md), [đặc tả](docs/v6.0/design-spec.md) và [ma trận tính năng](docs/v6.0/feature-parity-matrix.md) trước khi tiếp tục nhánh `upgrade/v6.0-japanese-native`. Lấy v5.56.1 tại `5af430e` làm mốc gốc. Lưu bằng chứng theo từng Alpha và Beta.
+- Khi chưa có ảnh Prototype 01–06, cần Product Owner xác nhận hình ảnh App Shell. Giữ các cổng duyệt Alpha 1, Alpha 2, Alpha 3, Beta và Release Candidate theo đặc tả. Tạo PR Release Candidate để chủ dự án duyệt.
+- Dùng `tools/preview-v6.cjs` trên origin riêng cho bản xem thử. Dữ liệu xem thử nằm trong trình duyệt riêng của origin đó, API dùng tuyến cục bộ trả lỗi có kiểm soát và không có ghi Supabase. Khi quay lại GitHub Pages, giữ tên và scope PWA.
+- Bảng màu Japanese Native có hai biến thể trong cùng chủ đề. Với tài khoản đã lưu Classic hoặc một chủ đề khác, dùng giá trị đã lưu. Dùng màu semantic và giữ Noto Sans JP cho mẫu học. Font Mincho gọn dành cho bìa và ký tự điều hướng.

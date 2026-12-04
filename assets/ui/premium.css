@@ -69,7 +69,7 @@ body h1, body h2, body h3, body h4, body h5, body h6, body summary, body [role="
   font-family: var(--n5-font-heading) !important;
   font-weight: 700;
 }
-body :is([lang="ja"], .font-jp, .n5-lookup-jp, rt):not(:is(svg,canvas)) {
+body :is([lang="ja"], .font-jp, .n5-lookup-jp, rt):not(svg,canvas,.n5-collection-glyph,.n5-workspace-cover [lang=ja]) {
   font-family: var(--n5-font-japanese) !important;
 }
 #app { background: var(--n5-bg) !important; }

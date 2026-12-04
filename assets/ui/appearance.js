@@ -5,6 +5,8 @@
   const root=document.documentElement;
   const system=matchMedia('(prefers-color-scheme: dark)');
   const themes={
+    native:{label:'Japanese Native',light:['#f4f1e9','#fffdf7','#26352e','#923b2c','#525e56','#fffdf7','#c8cdc2','#e4e8dc','#dce3d5','#eaece3'],
+      dark:['#1a2429','#26343a','#f6f1e8','#efb49b','#b5c4bf','#26343a','#43554f','#30433f','#28423f','#202d31']},
     classic:{label:'Giao diện hiện tại',light:['#f2f4fa','#fbfcff','#192538','#4146aa','#4d5c72','#ffffff','#d7dfed'],
       dark:['#101626','#182338','#eff3fb','#abb3ff','#b8c4da','#1f2c43','#34425d']},
     zen:{label:'Zen',light:['#f2eee6','#fffcf6','#37352f','#ad533b','#635b4e','#ffffff','#d7cebb'],
@@ -20,7 +22,7 @@
   };
   const widgets={continue:'Tiếp tục học',review:'Ôn tập',recent:'Tra cứu gần đây',tools:'Công cụ nhanh',progress:'Tiến độ giáo trình'};
   const order=Object.keys(widgets);
-  const defaults={schema:1,theme:'classic',mode:'system',accent:'',transparency:7,blur:4,glass:45,depth:45,
+  const defaults={schema:1,theme:'native',mode:'system',accent:'',transparency:7,blur:4,glass:45,depth:45,
     radius:22,wallpaper:'default',image:'',reader:'theme',order,hidden:[]};
   const modes=['system','light','dark'];
   const choice=(value,values,fallback)=>values.includes(value)?value:fallback;
@@ -75,17 +77,16 @@
   const darkMode=value=>value.mode==='dark' || value.mode==='system' && system.matches;
   function tokens(value) {
     const dark=darkMode(value);
-    const [bg,surface,text,seed,muted,elevated,border]=themes[value.theme][dark?'dark':'light'];
-    const soft=blend(surface,text,.07);
+    const [bg,surface,text,seed,muted,elevated,border,soft=blend(surface,text,.07),hero=soft,navigation=bg]=themes[value.theme][dark?'dark':'light'];
     const accentSoft=blend(surface,value.accent||seed,.10);
-    const accent=readable(value.accent||seed,[bg,surface,soft,elevated,accentSoft],dark);
+    const accent=readable(value.accent||seed,[bg,surface,soft,elevated,accentSoft,hero,navigation],dark);
     const ink=contrast(accent,'#ffffff')>=4.6?'#ffffff':'#000000';
     const glass=blend(surface,accent,.06+.07*value.glass/100);
-    return {bg,surface,text,muted,accent,ink,soft,accentSoft,glass,elevated,border,dark};
+    return {bg,surface,text,muted,accent,ink,soft,accentSoft,glass,elevated,border,hero,navigation,dark};
   }
   function paint(node,value,preview=false) {
     const theme=tokens(value);
-    const {bg,surface,text,muted,accent,ink,soft,accentSoft,glass,elevated,border,dark}=theme;
+    const {bg,surface,text,muted,accent,ink,soft,accentSoft,glass,elevated,border,hero,navigation,dark}=theme;
     node.dataset.n5Theme=value.theme;
     node.dataset.n5Wallpaper=value.wallpaper;
     node.dataset.n5Reader=value.reader;
@@ -95,8 +96,8 @@
     node.toggleAttribute('data-n5-custom-glass',preview || custom || ['transparency','glass','blur','depth'].some(key=>value[key]!==defaults[key]));
     node.toggleAttribute('data-n5-custom-shape',preview || value.radius!==defaults.radius);
     const variables={bg,surface,text,muted,accent,'accent-strong':accent,'on-accent':ink,'accent-soft':accentSoft,
-      'surface-soft':soft,'surface-elevated':elevated,border,focus:accent,'chrome-top':bg,sky:accent,
-      'studio-glass':blend(glass,bg,value.transparency*.004),'studio-highlight':accentSoft,
+      'surface-soft':soft,'surface-elevated':elevated,border,hero,navigation,focus:accent,'chrome-top':bg,sky:accent,
+      'studio-glass':blend(value.theme==='native'?navigation:glass,bg,value.transparency*.004),'studio-highlight':accentSoft,
       'studio-blur':value.blur+'px','studio-depth':String(value.depth/100),'studio-opacity':String(100-value.transparency*.18)+'%',
       'panel-radius':value.radius+'px','card-radius':Math.round(value.radius*.85)+'px',
       'control-radius':Math.max(4,Math.round(value.radius*.55))+'px',
@@ -135,6 +136,9 @@
       block.hidden=hidden.includes(id);
       // Use real DOM order so visual order, tab order and screen readers agree.
       container.append(block);
+    }
+    if (!customized && blocks.has('continue')) {
+      container.querySelector('.n5-study-collection')?.before(blocks.get('continue'));
     }
   }
   function save(value) {
