@@ -23,4 +23,8 @@ Chạy `node tools/preview-v6.cjs` và mở đường dẫn `/n5-master-hub-forb
 
 ## Biên nâng cấp và khôi phục
 
-Đây là bản pre-release `6.0.0-alpha.3`. Bản Alpha có mã cache riêng và giữ khóa, ID, schema và bảng từ của v5.56.1. Kiểm thử cục bộ phục vụ cùng origin giả lập khi đổi phiên bản để kiểm tra dữ liệu hiện có, tách với origin bản xem thử. Để trở về nền v5.56.1 trong một bản kiểm tra, tạo nhánh từ tag khôi phục. Bản v5.56.1 đọc một chủ đề mới không nhận diện thành Classic, giữ các trường tùy chỉnh còn biết. Việc duyệt quy trình rollback sản xuất thuộc Release Candidate.
+Đây là bản pre-release `6.0.0-alpha.4`. Bản Alpha có mã cache riêng và giữ khóa, ID, hợp đồng Cloud Sync và bảng từ của v5.56.1. `personalization.pins` là trường tùy chọn trong JSON thủ công. Kiểm thử cục bộ phục vụ cùng origin giả lập khi đổi phiên bản để đối chiếu dữ liệu hiện có. Origin của bản xem thử dùng bộ dữ liệu và tài khoản riêng của trình duyệt. Để trở về nền v5.56.1 trong một bản kiểm tra, tạo nhánh từ tag khôi phục. Bản v5.56.1 đọc một chủ đề mới không nhận diện thành Classic, giữ các trường tùy chỉnh còn biết. Việc duyệt quy trình rollback sản xuất thuộc Release Candidate.
+
+## Ngữ cảnh trong tab
+
+`index.html` ghi ngữ cảnh trước đổi trang, khôi phục bộ lọc và vị trí bằng renderer hiện hành. Các phiên luyện và thi tiếp tục quản lý điểm và thời hạn trong `practice-store.js`. Khi tra cứu mở bảng chi tiết, `lookup-ui.js` giữ chuỗi bảng, vị trí và DOM tương tác để có thể trở lại đúng mục. Giới hạn 24 mốc điều hướng và tối đa bốn chuỗi bảng chi tiết đang tạm giữ. Lịch sử điều hướng này chỉ nằm trong tab.

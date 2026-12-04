@@ -91,6 +91,7 @@ export function createLookupUI(app) {
   let activeArea;
   let dialog;
   let previousFocus;
+  let resizeDetailSheet;
   let frames = [];
   let composing = false;
   let dialogTimer;
@@ -664,6 +665,7 @@ export function createLookupUI(app) {
       <header class="n5-lookup-dialog-head">
         <h2 id="n5-lookup-dialog-title"></h2>
         ${button('detail-back','','Quay lại','class="n5-lookup-chip" hidden')}
+        ${button('detail-appearance','','Giao diện','class="n5-lookup-chip"')}
         ${button('detail-close','','Đóng','class="n5-lookup-chip" autofocus')}
       </header>
       <form class="n5-lookup-dialog-search" role="search" aria-label="Tra cứu trong cửa sổ" data-dialog-search>
@@ -680,6 +682,7 @@ export function createLookupUI(app) {
       handle.setAttribute('aria-expanded',String(expand));
       handle.setAttribute('aria-label',expand?'Thu gọn chi tiết':'Mở rộng chi tiết');
     }
+    resizeDetailSheet=resizeSheet;
     handle.addEventListener('pointerdown',event=>{
       if (!event.isPrimary || event.button!==0) return;
       dragStart=event.clientY;
@@ -772,21 +775,59 @@ export function createLookupUI(app) {
     });
     dialog.addEventListener('change', event => grammarView?.change(event));
     dialog.addEventListener('close', () => {
-      if (dialog.open) return;
-      clearTimeout(dialogTimer);
-      frames.at(-1)?.controller?.abort();
-      frames = [];
-      resizeSheet(false);
-      composing = false;
-      dialog.querySelector('.n5-lookup-detail').replaceChildren();
-      app.toolFrame?.('');
-      previousFocus?.focus({preventScroll:true});
-      previousFocus = null;
+      if (!dialog.open && (frames.length || previousFocus)) resetDetail();
     });
   }
 
+  function resetDetail() {
+    clearTimeout(dialogTimer);
+    frames.at(-1)?.controller?.abort();
+    frames=[];
+    resizeDetailSheet(false);
+    composing=false;
+    const body=dialog.querySelector('.n5-lookup-detail');
+    translationView?.cancelScope(body);
+    body.replaceChildren();
+    app.toolFrame?.('');
+    const origin=previousFocus;
+    previousFocus=null;
+    origin?.focus({preventScroll:true});
+  }
+
   function closeDetail() {
-    if (dialog?.open) dialog.close();
+    if (!dialog?.open) return;
+    dialog.close();
+    resetDetail();
+  }
+
+  function suspendDetail() {
+    const current=frames.at(-1);
+    if (!dialog?.open || !current) return null;
+    if (current.type==='palette') { closeDetail(); return null; }
+    const body=dialog.querySelector('.n5-lookup-detail');
+    const input=dialog.querySelector('[data-dialog-search] input');
+    const expanded=dialog.hasAttribute('data-expanded');
+    const saved=frames;
+    const origin=previousFocus;
+    current.controller?.abort();
+    current.input=input.value;
+    current.scroll=body.scrollTop;
+    if (current.ready) {
+      current.elements=[...body.childNodes];
+      current.heading=dialog.querySelector('h2').textContent;
+      current.control=document.activeElement;
+    }
+    frames=[];
+    previousFocus=null;
+    closeDetail();
+    return {origin,resume(focus){
+      if (dialog.open) return;
+      previousFocus=focus;
+      frames=saved;
+      dialog.showModal();
+      resizeDetailSheet(expanded);
+      void showFrame(current);
+    }};
   }
 
   function openDetail(type, id, origin, payload) {
@@ -825,6 +866,7 @@ export function createLookupUI(app) {
     const body = dialog.querySelector('.n5-lookup-detail');
     app.toolFrame?.(frames.slice().reverse().find(({type}) => type === 'builder' || type === 'checker')?.type || '');
     dialog.querySelector('[data-lookup="detail-back"]').hidden = frames.length < 2;
+    dialog.querySelector('[data-lookup="detail-appearance"]').hidden=frame.type==='palette';
     const search=dialog.querySelector('[data-dialog-search] input');
     dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge'].includes(frame.type));
     if (search.value!==frame.input) search.value=frame.input;
@@ -1250,6 +1292,7 @@ export function createLookupUI(app) {
     switch (action) {
       case 'form-result': openCompletion(frames.at(-1)?.model,value,control); break;
       case 'detail-close': closeDetail(); break;
+      case 'detail-appearance': app.goModule('appearance'); break;
       case 'detail-back':
         if (frames.length > 1) { clearTimeout(dialogTimer);frames.pop().controller?.abort();showFrame(frames.at(-1)); }
         break;
@@ -1364,15 +1407,12 @@ export function createLookupUI(app) {
         break;
       }
       case 'write':
-        closeDetail();
         app.openCourse(() => app.write(value));
         break;
       case 'course-vocab': case 'course-kanji': case 'course-grammar':
-        closeDetail();
         app.openCourse(() => app.course(action.slice(7),value));
         break;
       case 'lesson-vocab': case 'lesson-grammar':
-        closeDetail();
         app.openCourse(() => app.lesson(action.slice(7),value));
         break;
       default:
@@ -1447,7 +1487,11 @@ export function createLookupUI(app) {
     } catch { /* An unavailable preview leaves the current study page intact. */ }
   }
 
-  return {render,openDetail,focusFirstResult,preview,cancelPreview,inspectText,
+  return {render,openDetail,suspendDetail,focusFirstResult,preview,cancelPreview,inspectText,
+    restoreResultTab(key) {
+      const tab=[...(activeArea?.querySelectorAll('[data-result-tab]')||[])].find(node=>node.dataset.resultTab===key);
+      if (tab) selectKnowledge(tab);
+    },
     openPalette(origin) {openDetail('palette','',origin);},
     readingMatch(query) { return getClient().search(query,{limit:14}); },
     activatePreview(control,origin=control) {

@@ -14,11 +14,12 @@
     grammarChecker: {label:'Kiểm tra câu', icon:'spell-check', open:origin=>n5OpenLearningTool('checker',origin)},
     handwriting: {label:'Viết tay Kanji', icon:'pen-line', open:()=>toggleHandwritingSearch(true)},
   };
-  let pins = [];
-  try {
-    const saved=JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(saved)) pins=[...new Set(saved.filter(id=>Object.hasOwn(tools,id)))];
-  } catch { /* Preferences remain usable for the current tab. */ }
+  const normalizePins=value=>Array.isArray(value)?[...new Set(value.filter(id=>typeof id==='string' && Object.hasOwn(tools,id)))]:[];
+  function readPins() {
+    try { return normalizePins(JSON.parse(localStorage.getItem(key)||'[]')); }
+    catch { return []; }
+  }
+  let pins=readPins();
   let view = 'dashboard';
   let isFocused = false;
   let scrollFrame = 0;
@@ -55,6 +56,13 @@
       if (button.dataset.n5Tool===current) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     }
+  }
+
+  function savePins(value) {
+    const next=normalizePins(value);
+    localStorage.setItem(key,JSON.stringify(next));
+    pins=next;
+    renderPins(true);
   }
 
   function syncFocus() {
@@ -147,10 +155,10 @@
     if (!Object.hasOwn(tools,id)) return;
     if (button.dataset.n5Pin) {
       const pinned=!pins.includes(id);
-      pins=pinned?[...pins,id]:pins.filter(value=>value!==id);
-      try { localStorage.setItem(key,JSON.stringify(pins)); } catch {}
-      renderPins(true);
-      showToast((pinned?'Đã ghim ': 'Đã bỏ ghim ')+tools[id].label);
+      try {
+        savePins(pinned?[...pins,id]:pins.filter(value=>value!==id));
+        showToast((pinned?'Đã ghim ': 'Đã bỏ ghim ')+tools[id].label);
+      } catch { showToast('Thiết bị chưa lưu được công cụ ghim.'); }
     } else {
       closeRail();
       tools[id].open(button);
@@ -191,7 +199,16 @@
     },
     renderPins,
     renderRecentTranslations,
+    normalizePins,
+    snapshotPins:()=>[...pins],
+    pinOptions:Object.fromEntries(Object.entries(tools).map(([id,{label}])=>[id,label])),
+    savePins,
   };
+  window.addEventListener('storage',event=>{
+    if (event.key!==key) return;
+    pins=readPins();
+    renderPins(true);
+  });
   focusButton.addEventListener('click',()=>{
     if (!focusViews.has(view)) return;
     setFocus(!isFocused);

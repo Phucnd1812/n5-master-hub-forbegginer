@@ -1,6 +1,6 @@
 # Ma trận tính năng v6.0
 
-Các lối vào dưới đây tiếp tục dùng dữ liệu và bộ máy của phiên bản hiện hành. Xem [hồ sơ tra cứu và kiến thức Alpha 2](alpha-2-language.md) và [hồ sơ luồng học Alpha 3](alpha-3-learning.md).
+Các lối vào dưới đây tiếp tục dùng dữ liệu và bộ máy của phiên bản hiện hành. Xem [hồ sơ tra cứu và kiến thức Alpha 2](alpha-2-language.md), [hồ sơ luồng học Alpha 3](alpha-3-learning.md) và [kiểm tra tích hợp Alpha 4](alpha-4-integration.md).
 
 | Tính năng | Lối vào đang hoạt động | Dữ liệu và hành vi bảo toàn | Trạng thái duyệt |
 | --- | --- | --- | --- |
@@ -17,3 +17,14 @@ Các lối vào dưới đây tiếp tục dùng dữ liệu và bộ máy của
 | Thi JLPT | Luyện tập | Nộp, đánh dấu, khôi phục hạn nộp và chấm giữ engine hiện hành. | Alpha 3 tạm khóa tra cứu trong màn thi, cho mở Giao diện và cập nhật. Đáp án và bài liên quan mở sau nộp. |
 | Giao diện, tùy chỉnh, đọc và hình nền | Giao diện & Cá nhân hóa | Classic và năm bảng cũ còn chọn được, thêm Washi/Ink. | Alpha 1 duyệt chủ đề và Beta rà toàn bộ bề mặt. |
 | Supabase, Backup & Restore, PWA, kho ngoại tuyến | Sao lưu & khôi phục và PWA | Cùng hợp đồng và schema, cache Alpha riêng. | Beta kiểm thử khôi phục dữ liệu, tài khoản test được phép và PWA thiết bị thật. |
+
+## Các công cụ hỗ trợ đã đối chiếu trong Alpha 4
+
+| Công cụ | Lối vào | Hành vi đối chiếu |
+| --- | --- | --- |
+| Số đếm và lượng từ | Học kiến thức → Số đếm & cách đếm | Bộ chọn tình huống, bảng đọc và ví dụ có thể tra. |
+| Kiểm tra câu và Luyện đặt câu | Luyện tập hoặc công cụ ghim | Cùng bộ phân tích và nguồn bài. Lỗi đã lưu mở lại bài luyện. |
+| Smart Study | Tổng quan → Bắt đầu học hoặc Ôn tập → Smart Study | Dùng cùng buổi học, lịch và điểm lưu. |
+| Phím tra cứu và viết tay | Ctrl/⌘ K hoặc nút viết tay trên thanh tra cứu | Cùng đường mở bảng và phím điều hướng. Trong thi thử, tra cứu tạm khóa. |
+| Kho ngoài và dùng ngoại tuyến | Sao lưu & khôi phục → Kho từ điển mở rộng | Tệp từ điển nhập dùng IndexedDB. Tài nguyên ngoại tuyến dùng cache theo phiên bản. |
+| Ghim và cá nhân hóa nâng cao | Giao diện & Cá nhân hóa, hoặc ghim trực tiếp ở Tổng quan | Xem trước, áp dụng, hủy, ảnh nền cục bộ, bố cục và sao lưu tương thích được kiểm tra. |

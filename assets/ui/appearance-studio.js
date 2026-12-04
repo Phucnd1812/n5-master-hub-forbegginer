@@ -7,7 +7,7 @@ const colorChoices={'':'Theo chủ đề','#a04634':'Đỏ gạch','#437ab3':'Xa
 const panel=(label,content)=>'<details class="n5-studio-panel"><summary>'+label+'</summary><div>'+content+'</div></details>';
 const picker=(name,label,choices)=>'<label>'+label+'<select name="'+name+'">'+Object.entries(choices)
   .map(([key,value])=>'<option value="'+key+'">'+value+'</option>').join('')+'</select></label>';
-const slider=(name,label,min,max,step=1)=>'<label>'+label+'<output data-setting="'+name+'"></output><input name="'+name+
+const slider=(name,label,min,max,step=1)=>'<label>'+label+'<span data-setting="'+name+'" aria-hidden="true"></span><input name="'+name+
   '" type="range" min="'+min+'" max="'+max+'" step="'+step+'"></label>';
 const check=(name,label)=>'<label class="n5-studio-check"><input name="'+name+'" type="checkbox">'+label+'</label>';
 const widgetsMarkup=(order,hidden,widgets)=>order.map((id,index)=>'<li data-widget-row="'+id+'">'+
@@ -43,7 +43,9 @@ export function mountAppearanceStudio(root) {
   if (!root || root.dataset.n5Mounted) return;
   root.dataset.n5Mounted='true';
   const app=window.n5Appearance;
+  const workspace=window.n5Workspace;
   let value=app.snapshot(), reading=readReading(), motion=window.n5Effects.getMode(), photoRequest=0;
+  let pins=workspace.snapshotPins(), pinsChanged=false;
   root.innerHTML='<section class="n5-studio"><div class="n5-studio-gallery"><h2>Chủ đề</h2>'+
     '<div class="n5-theme-gallery" role="group" aria-label="Chọn chủ đề xem trước">'+Object.entries(app.themes).map(([id,theme])=>
       '<button type="button" data-theme-choice="'+id+'" aria-pressed="false"><span class="n5-studio-stage n5-theme-tile" aria-hidden="true">'+
@@ -65,12 +67,13 @@ export function mountAppearanceStudio(root) {
       '<label>Ảnh cá nhân trên thiết bị<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>'+
       '<button type="button" data-studio-action="removePhoto">Bỏ ảnh cá nhân</button>')+
     panel('Dashboard','<ul data-widget-settings></ul><button type="button" data-studio-action="layout">Khôi phục bố cục</button>')+
+    panel('Công cụ ghim',Object.entries(workspace.pinOptions).map(([id,label])=>check('pin-'+id,label)).join(''))+
     '<div class="n5-studio-actions"><button class="n5-studio-peek" type="button" data-studio-action="preview">Xem trước</button><button data-studio-action="apply" type="submit">Áp dụng</button>'+
     '<button type="button" data-studio-action="cancel">Hủy thay đổi</button><button type="button" data-studio-action="reset">Khôi phục mặc định</button></div>'+
     '<p role="status" data-studio-status></p></form>'+
     '<section class="n5-studio-sample" aria-label="Xem trước giao diện"><h2 tabindex="-1">Xem trước</h2>'+
     '<label>Màn hình<select data-studio-sample-select><option value="dashboard">Tổng quan</option><option value="vocab">Từ vựng</option>'+
-    '<option value="kanji">Kanji</option><option value="grammar">Ngữ pháp</option><option value="flashcard">Flashcard</option></select></label>'+
+    '<option value="kanji">Kanji</option><option value="grammar">Ngữ pháp</option><option value="flashcard">Flashcard</option><option value="reading">Đọc hiểu</option></select></label>'+
     '<div class="n5-studio-stage"><div class="n5-studio-content"></div><nav aria-label="Xem trước thanh điều hướng"><span>Tổng quan</span><span>Tra cứu</span><span>Học</span></nav></div>'+
     '</section></div></section>';
   const form=root.querySelector('form'), fields=form.elements;
@@ -101,13 +104,16 @@ export function mountAppearanceStudio(root) {
       (reading.roman?'<small>toshokan</small>':'')+'<p>Thư viện</p>';
     const views={
       dashboard:'<div class="n5-sample-hero"><p lang="ja">日本語の旅</p><h3>Tra cứu tiếng Nhật</h3></div><ul>'+
-        value.order.filter(id=>!value.hidden.includes(id)).map(id=>'<li>'+app.widgets[id]+'</li>').join('')+'</ul>',
+        value.order.filter(id=>!value.hidden.includes(id)).map(id=>'<li>'+app.widgets[id]+'</li>').join('')+'</ul>'+
+        (pins.length?'<ul aria-label="Công cụ ghim">'+pins.map(id=>'<li>'+workspace.pinOptions[id]+'</li>').join('')+'</ul>':''),
       vocab,
       kanji:'<strong class="n5-sample-kanji" lang="ja">学</strong><h3>Học</h3>'+(reading.furigana?'<p lang="ja">ガク · まなぶ</p>':'')+'<p>Học tập · 学生</p>',
       grammar:'<h3 lang="ja">～ながら</h3><p>Vừa làm việc này vừa làm việc khác</p><p lang="ja">音楽を聞き<mark>ながら</mark>、'+phrase+'</p>'+
         (reading.roman?'<small>Ongaku o kikinagara, nihongo o manabu.</small>':''),
       flashcard:'<button class="n5-sample-flashcard" type="button" aria-label="Lật thẻ xem trước">'+
         (flipped?'<span lang="vi">Thư viện</span>':'<span lang="ja">図書館</span>')+'</button>',
+      reading:'<h3>Ở thư viện</h3><p lang="ja"><ruby>図書館'+(reading.furigana?'<rt>としょかん</rt>':'')+
+        '</ruby>で本を読みます。</p><p lang="vi">Tôi đọc sách ở thư viện.</p>',
     };
     preview.innerHTML=views[picked];
   }
@@ -120,16 +126,25 @@ export function mountAppearanceStudio(root) {
     fields.accentChoice.value=Object.hasOwn(colorChoices,value.accent)?value.accent:'custom';
     fields.accent.value=value.accent||app.tokens(value).accent;
     fields.radiusPreset.value=[8,22,30].includes(value.radius)?String(value.radius):'custom';
-    for (const output of form.querySelectorAll('[data-setting]')) output.textContent=fields[output.dataset.setting].value;
+    for (const output of form.querySelectorAll('[data-setting]')) reflectSlider(fields[output.dataset.setting],output);
+    for (const id of Object.keys(workspace.pinOptions)) fields['pin-'+id].checked=pins.includes(id);
     list.innerHTML=widgetsMarkup(value.order,value.hidden,app.widgets);
     draw();
+  }
+  function reflectSlider(field,output=form.querySelector('[data-setting="'+field.name+'"]')) {
+    output.textContent=field.value;
+    field.setAttribute('aria-valuetext',field.value);
   }
   form.addEventListener('input',event=>{
     const field=event.target, name=field.name;
     if (!name) return;
     const input=field.type==='range'?field.valueAsNumber:field.type==='checkbox'?field.checked:field.value;
     if (name==='photo') return;
-    if (name==='motion') motion=input;
+    if (name.startsWith('pin-')) {
+      const id=name.slice(4);
+      pins=input?workspace.normalizePins([...pins,id]):pins.filter(item=>item!==id);
+      pinsChanged=true;
+    } else if (name==='motion') motion=input;
     else if (Object.hasOwn(reading,name)) reading={...reading,[name]:input};
     else if (name==='accentChoice') {
       value={...value,accent:input==='custom'?fields.accent.value:input};
@@ -137,13 +152,13 @@ export function mountAppearanceStudio(root) {
     } else if (name==='radiusPreset' && input!=='custom') {
       value={...value,radius:Number(input)};
       fields.radius.value=input;
-      form.querySelector('[data-setting="radius"]').textContent=input;
+      reflectSlider(fields.radius);
     } else if (Object.hasOwn(value,name)) {
       value={...value,[name]:input};
       if (name==='accent') fields.accentChoice.value='custom';
       if (name==='radius') fields.radiusPreset.value='custom';
     }
-    if (field.type==='range') form.querySelector('[data-setting="'+name+'"]').textContent=input;
+    if (field.type==='range') reflectSlider(field);
     status.textContent='';
     draw();
   });
@@ -186,13 +201,13 @@ export function mountAppearanceStudio(root) {
         break;
       case 'cancel':
         photoRequest++;
-        value=app.snapshot();reading=readReading();motion=window.n5Effects.getMode();
+        value=app.snapshot();reading=readReading();motion=window.n5Effects.getMode();pins=workspace.snapshotPins();pinsChanged=false;
         status.textContent='Đã hủy thay đổi trong bản xem trước.';
         refreshFields();
         break;
       case 'reset':
         photoRequest++;
-        value=app.normalize(app.defaults);reading={...readingDefaults};motion='auto';
+        value=app.normalize(app.defaults);reading={...readingDefaults};motion='auto';pins=[];pinsChanged=true;
         status.textContent='Đã đưa bản xem trước về mặc định. Bấm Áp dụng để lưu.';
         refreshFields();
         break;
@@ -214,9 +229,13 @@ export function mountAppearanceStudio(root) {
       app.save(value);
       saveReading(reading);
       if (motion!==priorMotion && !window.n5Effects.setMode(motion)) throw Error('Không lưu được chuyển động.');
+      if (pinsChanged && pins.join()!==workspace.snapshotPins().join()) workspace.savePins(pins);
+      pins=workspace.snapshotPins();
+      pinsChanged=false;
+      refreshFields();
       status.textContent='Đã áp dụng giao diện.';
     } catch {
-      try {app.save(prior);saveReading(priorReading);} catch {}
+      try {app.save(prior);saveReading(priorReading);if (motion!==priorMotion) window.n5Effects.setMode(priorMotion);} catch {}
       status.textContent='Thiết bị không lưu được thay đổi. Hãy thử lại hoặc giảm kích thước ảnh.';
     }
   });

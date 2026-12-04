@@ -22,6 +22,7 @@ function checkKanjiAssets(baseline) {
 async function snapshot(page) {
   return page.evaluate(() => {
     const {exportedAt,version,...data} = n5BackupPayload(true);
+    data.personalization.pins??=JSON.parse(localStorage.getItem('n5_workspace_pins_v1')||'[]');
     const exam=mockExamSession && [mockExamSession.id,mockExamSession.deadline,mockExamSession.selected[0],mockExamSession.marked.has(0)];
     return {data,exam,lookup:localStorage.getItem('n5_lookup_display_v1')};
   });
@@ -88,6 +89,8 @@ async function checkUpgrade() {
       toggleBookmark('v6c_028');
       saveFlashcardKnowledge('v6c_028',true);
       n5SmartSaveQuery('nomu');
+      localStorage.setItem('n5_workspace_pins_v1',JSON.stringify(['handwriting','translator']));
+      window.dispatchEvent(new StorageEvent('storage',{key:'n5_workspace_pins_v1'}));
       localStorage.setItem('n5_lookup_display_v1',JSON.stringify({roman:false,furigana:true}));
     });
     const quick=page.getByRole('button',{name:'Bắt đầu học 5 phút'});
@@ -119,6 +122,7 @@ async function checkUpgrade() {
     assert(before.data.reviewData.v6c_028);
     assert(before.data.smartStudy.plan.revealed);
     assert.equal(before.data.personalization.appearance.theme,'glacier');
+    assert.deepEqual(before.data.personalization.pins,['handwriting','translator']);
     assert.equal(before.exam[3],true);
     assert(before.data.mistakes.some(item => item.question === savedMistake));
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.0.0-alpha.4 — Japanese Native · Tích hợp và cá nhân hóa
+
+- Nút Quay lại khôi phục truy vấn, bộ lọc, vị trí, bảng chi tiết, thẻ đang học và nội dung đáp án đang nhập. Có thể mở Giao diện từ bảng tra cứu rồi trở về đúng mục đang xem.
+- Giao diện & Cá nhân hóa có thể xem trước kiểu trình bày bài đọc và công cụ ghim. Áp dụng hoặc hủy từ cùng một trang.
+- Bản sao lưu JSON thủ công có thêm danh sách công cụ ghim. Tệp cũ thiếu trường này giữ danh sách ghim trên thiết bị. Dữ liệu đồng bộ đám mây giữ hợp đồng hiện hành. [Chi tiết và kiểm thử](docs/v6.0/alpha-4-integration.md)
+
 ## v6.0.0-alpha.3 — Japanese Native · Luồng học tập
 
 - Trang đọc có bộ chọn bài, cỡ chữ, Furigana dạng ruby và bản dịch bật riêng. Người học đi từ từ trong đoạn văn đến mục đã lưu, Flashcard và danh sách chưa nhớ.
