@@ -2349,6 +2349,14 @@ test('sentence overview opens grammar in one step and returns with the query and
   });
   assert(first);
   const grammar=area.locator('[data-lookup="open-grammar"][data-value="obligation"]');
+  const ordered=await grammar.evaluate(button=>{
+    const overview=button.closest('[data-result-panel="overview"]');
+    const words=overview.firstElementChild;
+    const form=overview.querySelector('[data-lookup="part"].n5-lookup-chip');
+    return words.matches('.n5-lookup-phrases,.n5-lookup-terms') &&
+      form && Boolean(form.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  assert(ordered);
   await grammar.click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('heading',{name:'～なければならない',exact:true}).waitFor();

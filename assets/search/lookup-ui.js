@@ -187,7 +187,7 @@ export function createLookupUI(app) {
       (gloss?'<p>'+esc(gloss)+'</p>':'')+'</div>').join('');
     const grammarIds=analysis?.grammar || [];
     const grammar=grammarIds.map(key=>detailButton('grammar',key,grammarTitle(key))).join('');
-    const startWithGrammar=grammarIds.length?'<div class="n5-context-path"><h3>Ngữ pháp trong câu</h3><div class="n5-lookup-actions">'+
+    const grammarShortcuts=grammarIds.length?'<div class="n5-context-path"><h3>Ngữ pháp trong câu</h3><div class="n5-lookup-actions">'+
       grammarIds.slice(0,4).map(key=>detailButton('open-grammar',key,grammarTitle(key))).join('')+'</div></div>':'';
     const forms=parts.map((part,index)=>part.form ?
       '<div>'+formSummary(part.form)+detailButton('part',index,'Xem từng bước chia')+'</div>':'').join('');
@@ -207,7 +207,7 @@ export function createLookupUI(app) {
     const quickForm=mainForm ? formSummary(mainForm.form) +
       detailButton('part',parts.indexOf(mainForm),'Xem từng bước chia') : '';
     const sections={
-      overview:startWithGrammar+overview+quickForm+'<div data-result-ai-overview></div>',
+      overview:overview+quickForm+grammarShortcuts+'<div data-result-ai-overview></div>',
       vocab:'<div class="n5-result-knowledge-grid">'+vocabulary+'</div><div data-result-ai-vocab></div>',
       grammar:(grammar?'<div class="n5-lookup-actions">'+grammar+'</div>':'')+
         '<div class="n5-result-knowledge-grid">'+forms+'</div><div data-result-ai-grammar></div>',
