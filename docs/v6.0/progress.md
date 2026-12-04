@@ -13,6 +13,14 @@
 
 Product Owner đã đồng ý tiếp tục sau Alpha 1. Alpha 2 triển khai tra cứu câu, Dictionary Edition, Character Studio, Grammar Studio, phần quy tắc chia thể và Dịch. Tệp Prototype 01–06 chưa có trong workspace, nên bộ ảnh Alpha 2 đối chiếu với Alpha 1 và đặc tả. Production và nhánh `main` vẫn là v5.56.1. Đọc [thay đổi và phạm vi Alpha 2](alpha-2-language.md).
 
+## Kiểm thử và hồ sơ duyệt Alpha 2
+
+- Checkpoint chức năng `8a4511c`, kèm một commit kiểm thử liên kết, vị trí cuộn và báo cáo. Bản xem thử dùng `6.0.0-alpha.2`. So với `main`, các tệp Supabase, kho từ điển, kho giáo trình, manifest và mô-đun đăng ký PWA giữ nguyên.
+- Chromium đạt **115/115**. WebKit đạt **8/8** ca chọn lọc và **3/3** ca đối chiếu lại với bản cuối. Hai phép nâng cấp kiểm chứng dữ liệu, tùy chọn và ngoại tuyến. Kho từ điển qua 80.547 truy vấn kiểm định. Bộ ảnh 80 khung đã được đối chiếu trực quan ở hai chế độ.
+- Phép đo tra cứu Chromium khi máy rảnh cho trung vị mobile gần như ngang Alpha 1. Bách phân vị 95 mobile tăng từ 319 lên 401 ms. Mốc Beta cần đo lặp trên phần cứng thật và so trực tiếp với v5.56.1.
+- Gói ZIP mở thử trên Windows cần Node.js. Gói này dùng máy chủ cục bộ để tránh dùng Supabase thật. Chủ dự án có thể duyệt ảnh trước/sau ngay. Preview HTTP của Cloud chưa được cấp cổng cho trình duyệt bên ngoài.
+- Chờ duyệt giao diện để sang Alpha 3, nơi kiểm tra xuyên suốt các luồng Đọc, Nghe, Shadowing, Flashcard, Ôn tập và JLPT. Kiểm thử trên thiết bị thật, dịch có xác thực, đồng bộ đa thiết bị và PR ở cổng Release Candidate vẫn còn ở các mốc sau. Đọc [kiểm thử và giới hạn Alpha 2](alpha-2-language.md).
+
 ## Kiểm thử và hồ sơ duyệt Alpha 1
 
 - Checkpoint mã nguồn giao diện và preview ở `06794f5`. Commit này nối tiếp checkpoint đặc tả `8754204`.

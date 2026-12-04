@@ -2457,6 +2457,9 @@ test('Alpha 2 links the sample sentence to both roots and grammar while restorin
   await area.locator('[data-translation-result]').getByText(/Khi câu tiếng Nhật lược chủ thể/).waitFor();
   const overview=area.getByRole('tabpanel',{name:'Tổng hợp'});
   const bought=overview.locator('.n5-token').filter({hasText:'買った'}).first();
+  await bought.scrollIntoViewIfNeeded();
+  const mainScroll=()=>page.locator('#mainContainer').evaluate(node=>node.scrollTop);
+  const before=await mainScroll();
   await bought.click();
   const dialog=page.getByRole('dialog',{name:'買った',exact:true});
   await dialog.getByRole('tab',{name:'Dạng chia',selected:true}).waitFor();
@@ -2474,10 +2477,11 @@ test('Alpha 2 links the sample sentence to both roots and grammar while restorin
   assert.equal(await usage.getAttribute('aria-selected'),'true');
   await root.getByRole('button',{name:'Đóng',exact:true}).click();
   assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  assert.equal(await mainScroll(),before);
   assert(await bought.evaluate(node=>document.activeElement===node));
   await overview.locator('.n5-token').filter({hasText:'読んでいません'}).first().click();
-  await page.getByRole('dialog').getByRole('button',{name:'Mở mục từ gốc 読む'}).waitFor();
-  await page.getByRole('dialog').getByRole('button',{name:'Đóng',exact:true}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'Mở mục từ gốc 読む'}).click();
+  await page.getByRole('dialog',{name:'読む',exact:true}).getByRole('button',{name:'Đóng',exact:true}).click();
   for (const [id,title] of [['relative-clause','Mệnh đề bổ nghĩa danh từ'],['mada-teinai','まだ～ていません']]) {
     await overview.locator('[data-lookup="open-grammar"][data-value="'+id+'"]').click();
     await page.getByRole('dialog',{name:title,exact:true}).locator('.n5-grammar-chapter').waitFor();
