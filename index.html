@@ -2661,6 +2661,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       n5LookupReturn = null;
       if (position.view && state.currentView!==position.view) {
         state.currentView=position.view;
+        window.n5Practice?.setRoute(position.view);
         if (window.__n5NavStack?.at(-1)===position.view) window.__n5NavStack.pop();
         window.__n5GoingBack=true;
       }

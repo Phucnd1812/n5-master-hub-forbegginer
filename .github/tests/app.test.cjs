@@ -2225,6 +2225,14 @@ test('practice restores after reload, close and offline without regrading a form
   await main.getByRole('button',{name:'Kiểm tra',exact:true}).click();
   await main.locator('.n5-practice-result[data-correct=false]').waitFor();
   const key=await page.evaluate(()=>formSession.id+':0');
+  await lookup(page,'飲む');
+  await page.locator('#n5LearningSettings').click();
+  await page.getByRole('heading',{name:'Giao diện & Cá nhân hóa',exact:true}).waitFor();
+  await page.locator('#backHeaderBtn').click();
+  await main.locator('[data-lookup-query="飲む"]').waitFor();
+  await page.locator('#backHeaderBtn').click();
+  await main.locator('.n5-practice-result[data-correct=false]').waitFor();
+  assert.equal(await page.evaluate(()=>n5Practice.route()),'formPractice');
   await page.reload();
   await main.locator('.n5-practice-result[data-correct=false]').waitFor();
   assert.deepEqual(await page.evaluate(()=>formSession.items.map(row=>row[0])),original);
