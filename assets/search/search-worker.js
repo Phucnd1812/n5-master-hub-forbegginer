@@ -7,9 +7,8 @@ let sources;
 const requests = new Set();
 
 function getEngine() {
-  const catalog=getDictionaryCatalog();
-  initialized ??= Promise.all([loadBuiltInDictionary(),catalog.loadCore()]).then(([rows])=>
-    createSearchEngine({...sources,pack:[...rows,...sources.pack],catalog}))
+  initialized ??= loadBuiltInDictionary().then(rows =>
+    createSearchEngine({...sources,pack:[...rows,...sources.pack],catalog:getDictionaryCatalog()}))
     .catch(error => { initialized = null; throw error; });
   return initialized;
 }
@@ -20,7 +19,6 @@ self.onmessage = async ({data}) => {
     initialized = null;
     // Fetch the common pack while the client transfers any imported entries.
     void loadBuiltInDictionary().catch(()=>{});
-    void getDictionaryCatalog().loadCore().catch(()=>{});
     return;
   }
   if (data.type === 'pack') {
