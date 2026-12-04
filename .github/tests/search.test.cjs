@@ -161,7 +161,7 @@ test('deep grammar covers every old ID, authored answers, examples and learning 
     import('../../assets/search/grammar-data.js'),
   ]);
   assert.deepEqual(COURSE.map(row => row[0]).sort(),data.grammar.map(item => item.id).sort());
-  assert.equal(GRAMMAR_GUIDES.length,34);
+  assert.equal(GRAMMAR_GUIDES.length,36);
   for (const guide of GRAMMAR_GUIDES) {
     assert.equal(GUIDE_DISTRACTORS[guide.id]?.length,guide.exercise[1].length - 1,guide.id);
   }

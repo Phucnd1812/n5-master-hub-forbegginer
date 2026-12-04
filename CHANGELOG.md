@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.0-alpha.2 — Japanese Native · Tra cứu và kiến thức
+
+- Tra cứu câu nối từ đã chia với từ gốc, mệnh đề bổ nghĩa danh từ và mẫu まだ～ていません.
+- Mục từ có tab Cách dùng, Dạng chia và Ví dụ. Hồ sơ Kanji đặt nghĩa, cách đọc và nét KanjiVG trước từ ghép. Chi tiết dùng ngăn bên trên máy tính và sheet trên điện thoại.
+- Bài ngữ pháp có các lối Hiểu bài, Ví dụ, Phân biệt và Luyện tập. Bổ sung đối chiếu ～たことがある, quy tắc thể て và hai mục hỏi đáp theo cấu trúc đã nhận diện.
+- Giữ dịch cục bộ, Translation Memory và tùy chọn Gemini trong trang Dịch Nhật – Việt. [Kiểm thử và giới hạn](docs/v6.0/alpha-2-language.md)
+
 ## v6.0.0-alpha.1 — Japanese Native Edition
 
 - Bìa Nhật ngữ, Thư viện học dạng danh mục, Tổng quan và điều hướng Japanese Native để duyệt giao diện.

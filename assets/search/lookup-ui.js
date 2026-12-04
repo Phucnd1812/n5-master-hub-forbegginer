@@ -7,6 +7,7 @@ import {readAnnotations,saveAnnotations} from '../ui/reading.js';
 import {loadingMarkup} from '../ui/loading.js';
 import {getMode} from '../translation/client.js';
 import {readReports,writeReports,buildReport,exportReports,mountQualityReport} from '../ui/quality-report.js';
+import {collocationsFor} from './context-senses.js';
 
 const TYPES = {vocab:'Từ vựng', kanji:'Kanji', grammar:'Ngữ pháp', lesson:'Giáo trình'};
 const MATCH_LABELS = {
@@ -175,8 +176,18 @@ export function createLookupUI(app) {
     })).catch(error=>{translationModule=undefined;throw error;});
   }
 
-  function sentencePanel(analysis,query,selected='overview') {
+  function knowledgeTabs(label,tabs,selected) {
     const id='n5-knowledge-'+ ++nextTabsId;
+    return `<div data-n5-knowledge-tabs>
+      <div class="n5-result-tabs" role="tablist" aria-label="${label}">${tabs.map(([key,title])=>
+        `<button type="button" class="n5-lookup-chip" role="tab" id="${id}-${key}" aria-controls="${id}-${key}-panel"
+          aria-selected="${key===selected}" tabindex="${key===selected?0:-1}" data-result-tab="${key}">${title}</button>`).join('')}</div>
+      ${tabs.map(([key,,content])=>`<div class="n5-result-tabpanel" role="tabpanel" tabindex="0" data-result-panel="${key}"
+        id="${id}-${key}-panel" aria-labelledby="${id}-${key}" ${key===selected?'':'hidden'}>${content}</div>`).join('')}
+    </div>`;
+  }
+
+  function sentencePanel(analysis,query,selected='overview') {
     const parts=analysis?.parts || [];
     const term=(part,index)=>part.lemma || part.grammar ?
       button('part',index,rubric(part.jp,part.kana),'class="n5-token '+tokenClass(part)+'"') :
@@ -186,9 +197,16 @@ export function createLookupUI(app) {
       '<div>'+indices.map(index=>term(parts[index],index)).join('')+'</div>'+
       (gloss?'<p>'+esc(gloss)+'</p>':'')+'</div>').join('');
     const grammarIds=analysis?.grammar || [];
+    const patterns=(analysis?.patterns || []).reduce((map,pattern)=>map.set(pattern.id,pattern.indices),new Map());
+    const patternIds=[...patterns.keys(),...grammarIds.filter(id=>!patterns.has(id))];
     const grammar=grammarIds.map(key=>detailButton('grammar',key,grammarTitle(key))).join('');
     const grammarShortcuts=grammarIds.length?'<div class="n5-context-path"><h3>Ngữ pháp trong câu</h3><div class="n5-lookup-actions">'+
-      grammarIds.slice(0,4).map(key=>detailButton('open-grammar',key,grammarTitle(key))).join('')+'</div></div>':'';
+      patternIds.slice(0,4).map(key=>{
+        const indices=patterns.get(key);
+        const match=indices?.map((index,i)=>(i && index>indices[i-1]+1?'…':'')+parts[index].jp).join('');
+        return button('open-grammar',key,esc(grammarTitle(key))+
+          (match?' <span class="n5-pattern-match" lang="ja">'+esc(match)+'</span>':''),'class="n5-lookup-chip"');
+      }).join('')+'</div></div>':'';
     const forms=parts.map((part,index)=>part.form ?
       '<div>'+formSummary(part.form)+detailButton('part',index,'Xem từng bước chia')+'</div>':'').join('');
     const vocabulary=parts.map((part,index)=>part.kind==='word'?
@@ -219,22 +237,18 @@ export function createLookupUI(app) {
     return `<section class="n5-result-composite" data-lookup-analysis data-result-sentence="${esc(query)}">
       <div data-n5-translation-slot>${sentenceHeader(sentenceReading(query,analysis),settings)}</div>
       <section class="n5-result-surface n5-result-knowledge">
-        <div class="n5-result-tabs" role="tablist" aria-label="Kiến thức liên quan">${KNOWLEDGE_TABS.map(([key,label])=>
-          `<button type="button" class="n5-lookup-chip" role="tab" id="${id}-${key}" aria-controls="${id}-${key}-panel"
-            aria-selected="${key===selected}" tabindex="${key===selected?0:-1}" data-result-tab="${key}">${label}</button>`).join('')}</div>
-        ${KNOWLEDGE_TABS.map(([key])=>`<div class="n5-result-tabpanel" role="tabpanel" tabindex="0" data-result-panel="${key}"
-          id="${id}-${key}-panel" aria-labelledby="${id}-${key}" ${key===selected?'':'hidden'}>${sections[key]}</div>`).join('')}
+        ${knowledgeTabs('Kiến thức liên quan',KNOWLEDGE_TABS.map(([key,label])=>[key,label,sections[key]]),selected)}
       </section>
     </section>`;
   }
 
   function selectKnowledge(tab,focus=false) {
-    const sentence=tab.closest('[data-result-sentence]');
-    for (const item of sentence.querySelectorAll('[data-result-tab]')) {
+    const tabs=tab.closest('[data-n5-knowledge-tabs]');
+    for (const item of tabs.querySelectorAll('[data-result-tab]')) {
       item.setAttribute('aria-selected',String(item===tab));
       item.tabIndex=item===tab?0:-1;
     }
-    for (const panel of sentence.querySelectorAll('[data-result-panel]')) {
+    for (const panel of tabs.querySelectorAll('[data-result-panel]')) {
       panel.hidden=panel.dataset.resultPanel!==tab.dataset.resultTab;
     }
     if (focus) tab.focus({preventScroll:true});
@@ -812,7 +826,7 @@ export function createLookupUI(app) {
     app.toolFrame?.(frames.slice().reverse().find(({type}) => type === 'builder' || type === 'checker')?.type || '');
     dialog.querySelector('[data-lookup="detail-back"]').hidden = frames.length < 2;
     const search=dialog.querySelector('[data-dialog-search] input');
-    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative'].includes(frame.type));
+    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge'].includes(frame.type));
     if (search.value!==frame.input) search.value=frame.input;
     if (frame.elements) {
       title.textContent = frame.heading;
@@ -825,7 +839,7 @@ export function createLookupUI(app) {
     const entry = frame.model?.results.find(entry => entry.type === frame.type && entry.id === frame.id);
     const parts = frame.model?.analysis?.parts || [];
     const partIndex = frame.type === 'part' ? Number(frame.id) :
-      frame.type === 'vocab' ? parts.findIndex(part => part.lemma?.id === frame.id && part.form) : -1;
+      frame.type === 'vocab' && !frame.payload?.root ? parts.findIndex(part => part.lemma?.id === frame.id && part.form) : -1;
     const part = parts[partIndex];
     const alternative = frame.type === 'alternative' ? frame.id.split(':').map(Number) : null;
     const option = alternative ? parts[alternative[0]]?.alternatives[alternative[1]] : null;
@@ -1019,41 +1033,66 @@ export function createLookupUI(app) {
       .filter(([jp], index, all) => all.findIndex(example => example[0] === jp) === index).slice(0,3);
     const senses = term.description?.split(/[;；]/).map(value => value.trim()).filter(Boolean) || [];
     const readings = [...new Set([term.reading,...(term.readings || [])].filter(Boolean))];
+    const partOfSpeech=GROUP_LABELS[group] && term.pos?.startsWith('Động từ nhóm') ? 'Động từ' : term.pos;
     const source = term.sourceId ? term.source + ' · #' + term.sourceId : term.source || term.location || 'Kho học liệu N5 Master Hub';
+    const collocations=collocationsFor(term.title,term.reading);
     const flags=readReports();
     const flagged=flags.some(item=>item.id===term.id);
-    return `<div class="n5-lookup-word">
-      ${form ? formSummary(form) : ''}
-      <header class="n5-result-surface n5-result-word" data-result-tone="vocab">
-        <p class="n5-lookup-big">${rubric(term.title,term.reading)}</p>
-        <div class="n5-result-word-meta">
-          ${settings.furigana ? labelLine('Cách đọc',readings.join(' · ')) : ''}
-          ${settings.roman ? labelLine('Romaji',term.romaji) : ''}
-          ${labelLine('Từ loại',GROUP_LABELS[group] || term.pos)}
-        </div>
-        ${term.description?`<p class="n5-result-meaning">${esc(senses[0] || term.description)}</p>`:'<p>Chưa có nghĩa tiếng Việt trong mục này.</p>'}
-        ${!term.description ? englishReference(term) : ''}
-        ${sense ? `<section class="n5-basic-example" data-context-sense>
-          <p lang="ja">${esc(sense.phrase)}</p><p>${esc(sense.meaning)}</p>
-          <small class="n5-lookup-meta">${esc(sense.source)}</small></section>` : ''}
-        ${labelLine('Kho',studyLabel(term))}
-      </header>
-      ${form ? formSteps(form) +
-        (form.grammar ? detailButton('grammar',form.grammar,grammarTitle(form.grammar)) : '') : ''}
+    const usage=`${senses.length > 1 ? section('Các nghĩa khác',senses.slice(1)) : ''}
+      ${collocations.length ? `<section><h3>Cụm thường gặp</h3><ul>${collocations.map(({phrase,meaning})=>
+        '<li><span lang="ja" data-n5-tappable tabindex="0">'+esc(phrase)+'</span> · '+esc(meaning)+'</li>').join('')}</ul>
+        <p class="n5-lookup-meta">${esc(collocations[0].source)}</p></section>` : ''}
+      ${related.length ? `<section><h3>Từ dễ nhầm hoặc cùng cách đọc</h3><div class="n5-lookup-actions">${related.map(item =>
+        detailButton('related-vocab',item.id,item.kanji || item.kana)).join('')}</div></section>` : ''}`;
+    const attribution=`${labelLine('Nguồn',source)}
+      ${term.sourceId ? '<p><a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener noreferrer">Giấy phép JMdict · CC BY-SA 4.0</a></p>' : ''}
+      ${term.builtin || term.source?.startsWith('Wiktionary / Kaikki · Tích hợp') ?
+        `<p><a href="https://vi.wiktionary.org/wiki/${encodeURIComponent(term.title)}" target="_blank" rel="noopener noreferrer">Mục gốc và lịch sử tác giả trên Wiktionary</a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>` : ''}`;
+    const forms=`${form ? formSummary(form) +
+        detailButton('word-root',term.id,'Mở mục từ gốc ' + term.title) +
+        (form.grammar ? detailButton('grammar',form.grammar,grammarTitle(form.grammar)) : '') + formSteps(form) : ''}
       ${basicForms.length ? `<section class="n5-result-surface" data-result-tone="grammar" data-verb-conjugations><h3>Cách chia động từ</h3>
         <div class="n5-knowledge-branches">${basicForms.map(item => `<div>
           ${detailButton('inflection',JSON.stringify([term.id,item.key]),item.jp)}
           <span class="n5-lookup-meta">${esc(item.label)}</span>
         </div>`).join('')}</div></section>` : ''}
-      ${senses.length > 1 ? section('Các nghĩa khác',senses.slice(1)) : ''}
-      ${labelLine('Cách viết khác',(term.aliases || []).join(' · '))}
-      ${labelLine('Nguồn',source)}
-      ${term.sourceId ? '<p><a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener noreferrer">Giấy phép JMdict · CC BY-SA 4.0</a></p>' : ''}
-      ${term.builtin || term.source?.startsWith('Wiktionary / Kaikki · Tích hợp') ?
-        `<p><a href="https://vi.wiktionary.org/wiki/${encodeURIComponent(term.title)}" target="_blank" rel="noopener noreferrer">Mục gốc và lịch sử tác giả trên Wiktionary</a> ·
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>` : ''}
-      <div class="n5-lookup-actions">
+      ${group ? `<div class="n5-lookup-actions">${detailButton('forms',term.id,'Xem các dạng chia')}
+        ${group === 'i' || group === 'na' ? detailButton('grammar','adj-' + group,'Cách chia tính từ') : detailButton('grammar','masu','Chia thể ます')}</div>` : ''}`;
+    const samples=`${examples.length ? `<section><h3>Ví dụ sử dụng</h3>${examples.map(exampleBlock).join('')}</section>` : ''}
+      ${form && !guided.length && guideExamples.length ? `<section><h3>Ví dụ cùng mẫu</h3>${exampleBlock(guideExamples[0])}</section>` : ''}`;
+    const tabs=[['usage','Cách dùng',usage.trim() || '<p>Chưa có thông tin cách dùng bổ sung.</p>'],
+      ...(forms.trim()?[['forms','Dạng chia',forms]]:[]),...(samples.trim()?[['examples','Ví dụ',samples]]:[])];
+    return `<div class="n5-lookup-word n5-dictionary-edition">
+      <header class="n5-result-surface n5-result-word" data-result-tone="vocab">
+        <p class="n5-lookup-big">${rubric(term.title,term.reading)}</p>
+        ${term.description?`<p class="n5-result-meaning">${esc(senses[0] || term.description)}</p>`:'<p>Chưa có nghĩa tiếng Việt trong mục này.</p>'}
+        ${!term.description ? englishReference(term) : ''}
+        <div class="n5-result-word-meta">
+          ${settings.furigana ? labelLine('Cách đọc',readings.join(' · ')) : ''}
+          ${settings.roman ? labelLine('Romaji',term.romaji) : ''}
+          ${labelLine('Từ loại',partOfSpeech)}
+          ${labelLine('Nhóm',GROUP_LABELS[group])}
+        </div>
+        ${labelLine('Cách viết khác',(term.aliases || []).join(' · '))}
+        ${sense ? `<section class="n5-basic-example" data-context-sense>
+          <p lang="ja">${esc(sense.phrase)}</p><p>${esc(sense.meaning)}</p>
+          <small class="n5-lookup-meta">${esc(sense.source)}</small></section>` : ''}
+        ${labelLine('Kho',studyLabel(term))}
+      </header>
+      <div class="n5-lookup-actions n5-dictionary-actions">
         ${detailButton('audio',term.reading || term.title,'Nghe phát âm')}
+        ${vocab ? detailButton('review',term.id,app.isDue(term.id) ? 'Đã có trong danh sách ôn' : 'Thêm vào danh sách ôn') : ''}
+        ${vocab ? button('bookmark',term.id,app.bookmarked(term.id)?'Bỏ đánh dấu từ':'Đánh dấu từ',
+          `class="n5-lookup-chip" aria-pressed="${app.bookmarked(term.id)}"`) : ''}
+        ${term.description ? button('flashcard','', 'Thêm Flashcard cá nhân',`class="n5-lookup-chip" data-term="${esc(JSON.stringify(term))}"`) : ''}
+      </div>
+      ${knowledgeTabs('Mục từ',tabs,form || basicForms.length ? 'forms' : 'usage')}
+      ${chars.length ? `<section><h3>Kanji cấu thành</h3><div class="n5-lookup-actions">${chars.map(char =>
+        detailButton('kanji-char',char,char)).join('')}</div></section>` : ''}
+      ${alternatives.length ? `<section><h3>Cách phân tích khác</h3><div class="n5-lookup-actions">${alternatives.map((alt,index) =>
+        detailButton('alternative',partIndex + ':' + index,alt.lemma.jp + ' · ' + (alt.form?.label || alt.lemma.vi))).join('')}</div></section>` : ''}
+      <div class="n5-lookup-actions">
         ${detailButton('copy-word',form?.jp || term.title,'Sao chép từ')}
         ${detailButton('word-knowledge',term.id,'Sơ đồ kiến thức')}
         ${group ? detailButton('word-drill',term.id,'Luyện chia từ này') : ''}
@@ -1066,23 +1105,10 @@ export function createLookupUI(app) {
              content:term.description || term.referenceMeanings?.join(' · '),reason:term.description?'Kiểm tra nội dung':'Thiếu nghĩa Việt'}))}"`)}
         ${detailButton('report-word','','Báo lỗi chi tiết')}
         ${flags.length ? detailButton('export-flags','','Tải danh sách rà soát') : ''}
-        ${term.description ? button('flashcard','', 'Thêm Flashcard cá nhân',`class="n5-lookup-chip" data-term="${esc(JSON.stringify(term))}"`) : ''}
-        ${vocab ? button('bookmark',term.id,app.bookmarked(term.id)?'Bỏ đánh dấu từ':'Đánh dấu từ',
-          `class="n5-lookup-chip" aria-pressed="${app.bookmarked(term.id)}"`) : ''}
-        ${vocab ? detailButton('review',term.id,app.isDue(term.id) ? 'Đã có trong danh sách ôn' : 'Thêm vào danh sách ôn') : ''}
         ${vocab ? detailButton('course-vocab',term.id,'Mở trong giáo trình') : ''}
       </div>
+      <footer class="n5-edition-source">${attribution}</footer>
       <div data-word-quality></div>
-      ${chars.length ? `<section><h3>Kanji cấu thành</h3><div class="n5-lookup-actions">${chars.map(char =>
-        detailButton('kanji-char',char,char)).join('')}</div></section>` : ''}
-      ${examples.length ? `<section><h3>Ví dụ sử dụng</h3>${examples.map(exampleBlock).join('')}</section>` : ''}
-      ${form && !guided.length && guideExamples.length ? `<section><h3>Ví dụ cùng mẫu</h3>${exampleBlock(guideExamples[0])}</section>` : ''}
-      ${group ? `<div class="n5-lookup-actions">${detailButton('forms',term.id,'Xem các dạng chia')}
-        ${group === 'i' || group === 'na' ? detailButton('grammar','adj-' + group,'Cách chia tính từ') : detailButton('grammar','masu','Chia thể ます')}</div>` : ''}
-      ${related.length ? `<section><h3>Từ dễ nhầm hoặc cùng cách đọc</h3><div class="n5-lookup-actions">${related.map(item =>
-        detailButton('related-vocab',item.id,item.kanji || item.kana)).join('')}</div></section>` : ''}
-      ${alternatives.length ? `<section><h3>Cách phân tích khác</h3><div class="n5-lookup-actions">${alternatives.map((alt,index) =>
-        detailButton('alternative',partIndex + ':' + index,alt.lemma.jp + ' · ' + (alt.form?.label || alt.lemma.vi))).join('')}</div></section>` : ''}
     </div>`;
   }
 
@@ -1179,7 +1205,7 @@ export function createLookupUI(app) {
     const verifiedLinks = item.links?.length ? '<section><h3>Từ và dạng liên kết</h3><ul>'+item.links.map(([jp,kana,vi,forms=[]])=>
       '<li>'+detailButton('compound',jp,jp)+' '+esc(kana)+' · '+esc(vi)+' '+forms.map(form=>detailButton('compound',form,form)).join(' ')+'</li>')
       .join('')+'</ul></section>' : '';
-    return `<div class="n5-lookup-word">
+    return `<div class="n5-lookup-word n5-character-edition">
       <header class="n5-result-surface n5-result-kanji" data-result-tone="kanji">
         <p class="n5-lookup-big" lang="ja">${esc(item.kanji)}</p>
         <div>${item.meaning ? '<p class="n5-result-meaning">'+esc(item.meaning)+'</p>' : englishReference(item)}
@@ -1189,16 +1215,16 @@ export function createLookupUI(app) {
         ${labelLine('Số nét',item.strokes ? String(item.strokes) : '')}
         ${labelLine('Âm On',item.onyomi)}${labelLine('Âm Kun',item.kunyomi)}</div>
       </header>
-      ${verifiedLinks}
-      ${item.compounds?.length ? `<section><h3>Từ vựng liên quan</h3><ul>${item.compounds.map(word =>
-        `<li>${detailButton('compound',word.jp,word.jp)} ${esc(word.kana)} · ${esc(word.vi)}</li>`).join('')}</ul></section>` : ''}
-      ${extraWords}
       <div data-kanji-paths></div>
       <div class="n5-lookup-actions">
         ${detailButton('write',item.kanji,'Cách viết và thứ tự nét')}
         ${item.courseId || !item.source ? detailButton('course-kanji',item.courseId || item.id,'Mở trong giáo trình') : ''}
-        ${item.source ? '<a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener noreferrer" class="n5-lookup-meta">'+esc(item.source+' · '+(item.edition || 'CC BY-SA 4.0'))+'</a>' : ''}
       </div>
+      ${verifiedLinks}
+      ${item.compounds?.length ? `<section><h3>Từ vựng liên quan</h3><ul>${item.compounds.map(word =>
+        `<li>${detailButton('compound',word.jp,word.jp)} ${esc(word.kana)} · ${esc(word.vi)}</li>`).join('')}</ul></section>` : ''}
+      ${extraWords}
+      ${item.source ? '<a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener noreferrer" class="n5-lookup-meta">'+esc(item.source+' · '+(item.edition || 'CC BY-SA 4.0'))+'</a>' : ''}
     </div>`;
   }
 
@@ -1242,6 +1268,7 @@ export function createLookupUI(app) {
       case 'search': openDetail(action === 'search' ? 'dialog-search' : action,value,control); break;
       case 'inflection': openDetail(action,value,control,{lemma:frames.at(-1)?.lemma}); break;
       case 'word-knowledge': openDetail(action,value,control,{lemma:frames.at(-1)?.lemma}); break;
+      case 'word-root': openDetail('vocab',value,control,{lemma:frames.at(-1)?.lemma,root:true}); break;
       case 'qa-check': {
         const field = control.closest('[data-qa-practice]')?.querySelector('[data-qa-reply]');
         const sentence = field?.value.trim();

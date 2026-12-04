@@ -1,8 +1,8 @@
 # Tiến độ N5 Master Hub 6.0
 
-**Mốc hiện tại — Alpha 1, bản duyệt App Shell.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Khôi phục từ tag cục bộ `baseline/v6.0-v5.56.1`. Nhánh phát triển `upgrade/v6.0-japanese-native`.
+**Mốc hiện tại — Alpha 2, tra cứu và kiến thức.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Khôi phục từ tag cục bộ `baseline/v6.0-v5.56.1`. Nhánh phát triển `upgrade/v6.0-japanese-native`.
 
-## Đã dựng
+## Đã dựng trong Alpha 1
 
 - Bìa 日本語の旅 và tranh riêng, Tổng quan dùng bài và tiến độ thật, Thư viện học dạng danh mục.
 - Thanh điều hướng và hệ màu Washi/Ink, giữ chủ đề, dữ liệu và thao tác đã lưu.
@@ -11,9 +11,9 @@
 
 ## Cổng duyệt
 
-Ảnh hoặc mã nguồn của Prototype 01–06 chưa có trong workspace. Bản đặc tả yêu cầu Product Owner duyệt hình ảnh trước khi chốt App Shell. Dùng ảnh Alpha 1 và bản chạy thử để xác nhận hoặc cung cấp prototype gốc nếu cần chỉnh độ khớp. Alpha 2, Alpha 3 và Beta tiếp tục theo thứ tự sau khi cổng duyệt đạt. Production và nhánh `main` vẫn là v5.56.1.
+Product Owner đã đồng ý tiếp tục sau Alpha 1. Alpha 2 triển khai tra cứu câu, Dictionary Edition, Character Studio, Grammar Studio, phần quy tắc chia thể và Dịch. Tệp Prototype 01–06 chưa có trong workspace, nên bộ ảnh Alpha 2 đối chiếu với Alpha 1 và đặc tả. Production và nhánh `main` vẫn là v5.56.1. Đọc [thay đổi và phạm vi Alpha 2](alpha-2-language.md).
 
-## Kiểm thử và hồ sơ duyệt
+## Kiểm thử và hồ sơ duyệt Alpha 1
 
 - Checkpoint mã nguồn giao diện và preview ở `06794f5`. Commit này nối tiếp checkpoint đặc tả `8754204`.
 - Chromium chạy toàn bộ `npm test`, đạt **112/112**. WebKit chạy bảy ca định hướng và bốn ca xác nhận sau chỉnh giao diện, gồm chế độ sâu trên desktop, touch, bảng màu Washi/Ink và quy trình xem trước. Kiểm thử đầy đủ WebKit của Alpha 1 chưa được chạy ở máy này.

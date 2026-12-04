@@ -1,6 +1,16 @@
 // Authored examples for the existing lessons. Kana preserves the particle's
 // written form. Each answer keeps the social action and its register explicit.
 export const QUESTION_SETS = [
+  [['relative-clause'],'Hỏi về người được mô tả','đóng',
+    ['明日来る人を知っていますか。','あしたくるひとをしっていますか。','Bạn có biết người sẽ đến ngày mai không?'],
+    '明日来る bổ nghĩa cho 人. Câu hỏi chính là 知っていますか, nên câu trả lời ngắn xác nhận việc biết người ấy.',
+    [['Có biết','はい、知っています。','はい、しっています。','Vâng, tôi biết.'],
+     ['Chưa biết','いいえ、知りません。','いいえ、しりません。','Không, tôi không biết.']]],
+  [['mada-teinai'],'Hỏi việc đọc đã xong chưa','đóng',
+    ['もう読みましたか。','もうよみましたか。','Bạn đọc rồi à?'],
+    'Dùng もう読みました khi đã đọc và まだ読んでいません khi tới lúc này vẫn chưa đọc.',
+    [['Đã đọc','はい、もう読みました。','はい、もうよみました。','Vâng, tôi đọc rồi.'],
+     ['Vẫn chưa đọc','いいえ、まだ読んでいません。','いいえ、まだよんでいません。','Không, tôi vẫn chưa đọc.']]],
   [['g1a_2'],'Xác nhận danh từ','đóng',
     ['学生ですか。','がくせいですか。','Bạn là sinh viên phải không?'],
     'Xác nhận với はい + Nです. Phủ định với いいえ + Nではありません. Trong hội thoại lịch sự có thể dùng Nじゃありません.',

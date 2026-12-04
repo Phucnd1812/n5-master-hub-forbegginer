@@ -23,6 +23,30 @@ function isNominal(part) {
   return part?.kind === 'word' && !part.form && NOUN.test(part.pos || '');
 }
 
+const PLAIN_MODIFIERS = new Set(['dictionary','past','negative','negativePast']);
+const STILL_PENDING = new Set(['progressiveNegative','progressivePoliteNegative',
+  'progressiveNegativePast','progressivePoliteNegativePast']);
+
+export function collectPatterns(parts) {
+  const patterns=[];
+  let mada=-1;
+  for (const [index,part] of parts.entries()) {
+    const next=parts[index+1];
+    if (isNominal(next) && ['I','II','III'].includes(part.lemma?.group) &&
+        (PLAIN_MODIFIERS.has(part.form?.key) || !part.form && [part.lemma.jp,part.lemma.kana].includes(part.jp))) {
+      patterns.push({id:'relative-clause',indices:[index,index+1]});
+    }
+    if (part.jp==='まだ') {
+      mada=index;
+    } else if (mada>=0 && (isPredicate(part) || part.kind==='unknown' ||
+        part.kind==='punct' && SEPARATOR_BOUNDARY.test(part.text))) {
+      if (STILL_PENDING.has(part.form?.key)) patterns.push({id:'mada-teinai',indices:[mada,index]});
+      mada=-1;
+    }
+  }
+  return patterns;
+}
+
 function phraseRole(particle) {
   if (particle.jp === 'が') {
     return particle.role.includes('sở thích') ? {label:'Đối tượng của sở thích hoặc khả năng'} :

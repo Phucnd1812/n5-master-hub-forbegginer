@@ -23,9 +23,9 @@ const COMPARE = new Map(COMPARISONS.map(row => ['compare:' + row[0],row]));
 const MAP_SECTIONS = [
   ['Nền tảng và trợ từ',['g1a_1','topic','subject','object','particle-no','particle-mo','particle-ni','particle-de','particle-e','particle-to','particle-kara']],
   ['Nhóm từ và thể cơ sở',['g9a_1','masu','nai','te','ta','adj-i','adj-na']],
-  ['Từ thể て',['te','te-kara','request','permission','prohibition','progressive','compare:state']],
+  ['Từ thể て',['te','te-kara','request','permission','prohibition','progressive','mada-teinai','compare:state']],
   ['Từ thể ない',['nai','negative-request','optional','obligation','compare:duty-option']],
-  ['Từ thể た',['ta','experience','g10b_5','g10a_3','tara','compare:condition']],
+  ['Từ thể た',['ta','experience','relative-clause','g10b_5','g10a_3','tara','compare:condition']],
   ['Khả năng, ý định và cách nhìn',['potential','volitional','desire','ba','g14c_7','simultaneous','compare:giving','passive','causative']],
 ];
 const VISUAL_FORMS = {
@@ -194,30 +194,37 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
     const tables = formationContent(topic.id);
     const formation = (topic.formation ? steps(topic.formation) : '') + tables;
     const examples = [...topic.examples].sort((a,b) => a[0].length - b[0].length);
-    const sections = [...(formation || visual ? [['formation','Biến đổi']] : []),
-      ['examples','Ví dụ'],...(qa ? [['questions','Hỏi đáp']] : []),['practice','Luyện tập']];
+    const comparisonNotes=note('So với mẫu gần',topic.compare) +
+      (topic.contrast ? topic.contrast.map(row=>example(row)).join('') : '') +
+      (related.length ? links([...related,...(EXTRA_MAPS[topic.id] || [])]) : '');
+    const sections = [['rules','Hiểu bài'],...(formation || visual ? [['formation','Biến đổi']] : []),
+      ['examples','Ví dụ'],...(qa ? [['questions','Hỏi đáp']] : []),
+      ...(comparisonNotes?[['distinguish','Phân biệt']]:[]),['practice','Luyện tập']];
     return `<div class="n5-lookup-word n5-lookup-grammar n5-grammar-chapter">
       <section class="n5-chapter-intro">
         <p class="n5-chapter-title" lang="ja">${esc(topic.title)}</p>
         <p class="n5-result-meaning">${esc(topic.meaning)}</p>
-        ${note('Khi dùng',topic.usage)}
+        ${note('Tình huống',topic.usage)}
+        ${note('Khi dùng',topic.conditions)}
         <p class="n5-result-formula"><strong>Công thức</strong> ${esc(topic.formula)}</p>
         ${ADVANCED.has(topic.id) ? '<p class="n5-lookup-meta">Mẫu mở rộng</p>' : ''}
         ${examples[0] ? '<div class="n5-basic-example"><h3>Ví dụ cơ bản</h3>'+example(examples[0],'',topic.formula)+'</div>' : ''}</section>
-      ${group(sections.map(([id,label]) => detailButton('grammar-jump',id,label)).join(''))}
+      <nav class="n5-lookup-actions n5-grammar-sections" aria-label="Nội dung bài">
+        ${sections.map(([id,label]) => detailButton('grammar-jump',id,label)).join('')}
+      </nav>
       <details class="n5-learning-options"><summary>Hiển thị và mở các phần</summary>${readingControls()}
         ${group(detailButton('grammar-expand','','Mở rộng tất cả') + detailButton('grammar-collapse','','Thu gọn tất cả'))}</details>
       ${section('rules','Cách dùng và sắc thái',note('Cách hình thành',topic.principle) +
         note('Điều kiện',topic.conditions) + note('Khi cần tránh',topic.avoid) +
-        note('Lỗi dễ nhầm',topic.mistakes || topic.exercise[2]?.[1]) + note('So với mẫu gần',topic.compare))}
+        note('Lỗi dễ nhầm',topic.mistakes || topic.exercise[2]?.[1]))}
       ${section('formation','Hình thành từng bước',formation + (!tables && topic.groups ? steps(topic.groups) : '') + visual)}
       ${qa}
       ${section('examples','Ví dụ và phân tích',examples.map(row => example(row,topic.usage,topic.formula)).join(''))}
+      ${section('distinguish','Phân biệt các mẫu',comparisonNotes)}
       ${section('practice','Bài tập áp dụng',practice(topic))}
       ${section('related','Kiến thức nền và bài học',links([...topic.prerequisites,...(topic.course || [])]) +
         group(detailButton('grammar','library:map','Sơ đồ kiến thức') +
         (app.item('grammar',topic.id) ? detailButton('course-grammar',topic.id,'Mở trong giáo trình') : '')))}
-      ${related.length ? '<section><h3>Mẫu dễ nhầm</h3>' + links([...related,...(EXTRA_MAPS[topic.id] || [])]) + '</section>' : ''}
     </div>`;
   }
 

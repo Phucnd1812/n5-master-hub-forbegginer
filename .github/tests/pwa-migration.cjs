@@ -11,8 +11,6 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.p
   '.webmanifest':'application/manifest+json','.json':'application/json','.bin':'application/octet-stream',
   '.woff':'font/woff','.webp':'image/webp'};
 const release = root => readFileSync(join(root,'index.html'),'utf8').match(/name="n5-release" content="([^"]+)"/)[1];
-const previousRelease = '5.56.1';
-const savedMistake = 'Câu sai đã lưu trên v' + previousRelease;
 
 function checkKanjiAssets(baseline) {
   for (const asset of ['kanji-templates.bin','kanji-strokes.json']) {
@@ -45,10 +43,12 @@ async function measureOfflineLookup(page) {
 }
 
 async function checkUpgrade() {
-  if (!process.argv[2]) throw new Error('Provide a directory with the published v' + previousRelease + ' tree.');
+  if (!process.argv[2]) throw new Error('Provide a directory with the v5.56.1 or Alpha 1 tree.');
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
-  assert.equal(release(baseline),previousRelease);
+  const previousRelease=release(baseline);
+  assert(['5.56.1','6.0.0-alpha.1'].includes(previousRelease),previousRelease);
+  const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
   let source = baseline;

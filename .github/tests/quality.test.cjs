@@ -47,6 +47,23 @@ test('Vietnamese full glosses, gloss segments, synonyms and bounded typo matches
   }
 });
 
+test('sentence grammar links follow recognized modifiers and negative progressive forms',async ()=>{
+  const lookup=async query=>(await engine.search(query)).analysis;
+  const marked=async query=>{
+    const analysis=await lookup(query);
+    return Object.fromEntries(analysis.patterns.map(({id,indices})=>
+      [id,indices.map(index=>analysis.parts[index].jp)]));
+  };
+  assert.deepEqual(await marked('昨日買った本をまだ読んでいません。'),{
+    'relative-clause':['買った','本'],'mada-teinai':['まだ','読んでいません'],
+  });
+  assert.deepEqual(await marked('昨日作った料理をまだ食べていません。'),{
+    'relative-clause':['作った','料理'],'mada-teinai':['まだ','食べていません'],
+  });
+  assert.deepEqual(await marked('本をまだ読んでいます。'),{});
+  assert.deepEqual(await marked('まだです。宿題をしていません。'),{});
+});
+
 test('advanced conjugation finds the root, ordered transformations and alternative voices',async ()=>{
   const cases=[
     ['食べさせられました','食べる','causativePassivePolitePast'],['行かなければならない','行く','duty'],
@@ -248,6 +265,9 @@ test('literal spellings, symbols and extended Katakana use exact dictionary rout
 });
 
 test('contextual glosses disambiguate かける without replacing an explicit homophone',async ()=>{
+  const {collocationsFor}=await import('../../assets/search/context-senses.js');
+  assert(collocationsFor('切る','きる').some(item=>item.phrase==='紙を切る'));
+  assert.deepEqual(collocationsFor('着る','きる'),[]);
   for (const [query,meaning] of [
     ['電話をかける','gọi điện thoại'],['眼鏡をかけています。','đeo kính'],
     ['時間をかける','dành thời gian'],['腰をかける','ngồi xuống'],['迷惑をかける','gây phiền phức'],

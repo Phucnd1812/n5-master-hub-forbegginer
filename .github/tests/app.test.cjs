@@ -324,6 +324,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   const practice = dialog.locator('[data-section="practice"]');
   await practice.getByText('Xem đáp án tham khảo',{exact:true}).last().click();
   assert.equal(await page.evaluate(() => state.mistakes.length),1);
+  await dialog.getByRole('button',{name:'Phân biệt',exact:true}).click();
   await dialog.getByRole('button',{name:'～なければならない và ～なくてもいい',exact:true}).click();
   await dialog.getByRole('heading',{name:'Luyện phân biệt'}).waitFor();
   await dialog.getByRole('button',{name:'Quay lại',exact:true}).click();
@@ -1383,7 +1384,7 @@ test('shared result panels have clear contrast, responsive order and reduced mot
       assert(panel.body>=4.5,JSON.stringify(panel));
       assert(panel.heading>=4.5,JSON.stringify(panel));
     }
-    assert(measured.width<=measured.touchWidth);
+    assert(measured.width<=measured.touchWidth,JSON.stringify(measured));
     assert(measured.renderedTranslation<=measured.viewHeight);
     if (mobile) assert(measured.source.box.top>=measured.translation.box.bottom);
     else {
@@ -2081,7 +2082,8 @@ test('form practice separates rules from questions and retries the missed item',
   const main=page.locator('#mainContainer');
   await main.getByRole('button',{name:'Quy tắc',exact:true}).click();
   await main.locator('#formLessonSelect').selectOption('teForm');
-  await main.getByText('飲みます → 飲む →', {exact:false}).first().waitFor();
+  assert.deepEqual(await main.locator('.n5-transformation-track strong').allTextContents(),['飲みます','飲む','飲んで']);
+  await main.locator('.n5-transformation-lab').getByText(/行く → 行って/).waitFor();
   await main.getByRole('button',{name:'Luyện tập',exact:true}).click();
   await main.getByText('Số câu và cách trả lời',{exact:true}).click();
   await main.locator('[name="count"]').selectOption('5');
@@ -2444,4 +2446,66 @@ test('opening Appearance and returning preserves a translation draft while keepi
   await page.getByRole('button',{name:'Áp dụng',exact:true}).click();
   await page.locator('#backHeaderBtn').click();
   assert.deepEqual(await page.evaluate(()=>[state.fcIndex,state.fcFlipped,state.fcMode,state.fcFilterLesson]),before);
+});
+
+test('Alpha 2 links the sample sentence to both roots and grammar while restoring the lookup context', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{viewport:{width:1440,height:1000}});
+  const query='昨日買った本をまだ読んでいません。';
+  await lookup(page,query);
+  const area=page.locator('[data-result-sentence]');
+  await area.locator('.n5-translation-output').getByText('Tôi vẫn chưa đọc cuốn sách đã mua hôm qua.',{exact:true}).waitFor();
+  await area.locator('[data-translation-result]').getByText(/Khi câu tiếng Nhật lược chủ thể/).waitFor();
+  const overview=area.getByRole('tabpanel',{name:'Tổng hợp'});
+  const bought=overview.locator('.n5-token').filter({hasText:'買った'}).first();
+  await bought.click();
+  const dialog=page.getByRole('dialog',{name:'買った',exact:true});
+  await dialog.getByRole('tab',{name:'Dạng chia',selected:true}).waitFor();
+  const bounds=await dialog.boundingBox();
+  assert(bounds.x>600 && bounds.x+bounds.width>=1416);
+  await dialog.getByRole('button',{name:'Mở mục từ gốc 買う'}).click();
+  const root=page.getByRole('dialog',{name:'買う',exact:true});
+  const usage=root.getByRole('tab',{name:'Cách dùng'});
+  await root.getByRole('tab',{name:'Dạng chia',selected:true}).press('Home');
+  assert.equal(await usage.getAttribute('aria-selected'),'true');
+  await root.getByRole('button',{name:'買',exact:true}).click();
+  const character=page.getByRole('dialog',{name:'買',exact:true});
+  await character.locator('.n5-character-edition').waitFor();
+  await character.getByRole('button',{name:'Quay lại',exact:true}).click();
+  assert.equal(await usage.getAttribute('aria-selected'),'true');
+  await root.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  assert(await bought.evaluate(node=>document.activeElement===node));
+  await overview.locator('.n5-token').filter({hasText:'読んでいません'}).first().click();
+  await page.getByRole('dialog').getByRole('button',{name:'Mở mục từ gốc 読む'}).waitFor();
+  await page.getByRole('dialog').getByRole('button',{name:'Đóng',exact:true}).click();
+  for (const [id,title] of [['relative-clause','Mệnh đề bổ nghĩa danh từ'],['mada-teinai','まだ～ていません']]) {
+    await overview.locator('[data-lookup="open-grammar"][data-value="'+id+'"]').click();
+    await page.getByRole('dialog',{name:title,exact:true}).locator('.n5-grammar-chapter').waitFor();
+    await page.getByRole('dialog').getByRole('button',{name:'Đóng',exact:true}).click();
+    assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  }
+});
+
+test('Character and Grammar Studios open from study routes with verified strokes and a past-event comparison', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13']});
+  await go(page,'kanji');
+  const profile=page.getByRole('button',{name:'Xem nghĩa, âm On Kun và ví dụ chữ 水',exact:true});
+  await profile.click();
+  const panel=page.getByRole('dialog',{name:'水',exact:true});
+  await panel.locator('.n5-character-edition').getByText('Âm Hán Việt',{exact:true}).waitFor();
+  await panel.getByText('Thứ tự nét · 4 nét',{exact:true}).click();
+  assert.equal(await panel.locator('[data-kanji-paths] svg path').count(),4);
+  assert.equal(await panel.getByText(/Mẫu nét giản lược/).count(),0);
+  await panel.getByRole('button',{name:'Phát từng nét',exact:true}).click();
+  await panel.locator('[data-kanji-step]').filter({hasText:/[1-4] \/ 4 nét/}).waitFor();
+  await panel.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert(await profile.evaluate(node=>document.activeElement===node));
+  await go(page,'grammar');
+  await page.evaluate(()=>openGrammarStructureFromSearch('experience'));
+  const grammar=page.getByRole('dialog',{name:'～たことがある',exact:true});
+  await grammar.getByRole('navigation',{name:'Nội dung bài'}).getByRole('button',{name:'Phân biệt',exact:true}).click();
+  const compare=grammar.locator('[data-section="distinguish"][open]');
+  await compare.getByText('日本へ行きました。',{exact:true}).waitFor();
+  await compare.getByText('日本へ行ったことがあります。',{exact:true}).waitFor();
+  await compare.getByText('日本へ行ったことがありません。',{exact:true}).waitFor();
 });
