@@ -8,10 +8,9 @@ const scope = '/n5-master-hub-forbegginer/';
 const candidate = resolve(__dirname,'../..');
 const engine = process.env.N5_TEST_BROWSER || 'chromium';
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2',
-  '.webmanifest':'application/manifest+json','.json':'application/json','.bin':'application/octet-stream'};
+  '.webmanifest':'application/manifest+json','.json':'application/json','.bin':'application/octet-stream',
+  '.woff':'font/woff','.webp':'image/webp'};
 const release = root => readFileSync(join(root,'index.html'),'utf8').match(/name="n5-release" content="([^"]+)"/)[1];
-const previousRelease = '5.56';
-const savedMistake = 'Câu sai đã lưu trên v' + previousRelease;
 
 function checkKanjiAssets(baseline) {
   for (const asset of ['kanji-templates.bin','kanji-strokes.json']) {
@@ -23,6 +22,7 @@ function checkKanjiAssets(baseline) {
 async function snapshot(page) {
   return page.evaluate(() => {
     const {exportedAt,version,...data} = n5BackupPayload(true);
+    data.personalization.pins??=JSON.parse(localStorage.getItem('n5_workspace_pins_v1')||'[]');
     const exam=mockExamSession && [mockExamSession.id,mockExamSession.deadline,mockExamSession.selected[0],mockExamSession.marked.has(0)];
     return {data,exam,lookup:localStorage.getItem('n5_lookup_display_v1')};
   });
@@ -44,10 +44,12 @@ async function measureOfflineLookup(page) {
 }
 
 async function checkUpgrade() {
-  if (!process.argv[2]) throw new Error('Provide a directory with the published v' + previousRelease + ' tree.');
+  if (!process.argv[2]) throw new Error('Provide a directory containing v5.56.1 or an earlier 6.0 prerelease.');
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
-  assert.equal(release(baseline),previousRelease);
+  const previousRelease=release(baseline);
+  assert(previousRelease==='5.56.1' || /^6\.0\.0-(?:alpha|beta|rc)\.\d+$/u.test(previousRelease),previousRelease);
+  const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
   let source = baseline;
@@ -87,6 +89,8 @@ async function checkUpgrade() {
       toggleBookmark('v6c_028');
       saveFlashcardKnowledge('v6c_028',true);
       n5SmartSaveQuery('nomu');
+      localStorage.setItem('n5_workspace_pins_v1',JSON.stringify(['handwriting','translator']));
+      window.dispatchEvent(new StorageEvent('storage',{key:'n5_workspace_pins_v1'}));
       localStorage.setItem('n5_lookup_display_v1',JSON.stringify({roman:false,furigana:true}));
     });
     const quick=page.getByRole('button',{name:'Bắt đầu học 5 phút'});
@@ -118,14 +122,21 @@ async function checkUpgrade() {
     assert(before.data.reviewData.v6c_028);
     assert(before.data.smartStudy.plan.revealed);
     assert.equal(before.data.personalization.appearance.theme,'glacier');
+    assert.deepEqual(before.data.personalization.pins,['handwriting','translator']);
     assert.equal(before.exam[3],true);
     assert(before.data.mistakes.some(item => item.question === savedMistake));
 
     source = candidate;
     await page.getByRole('button',{name:'Kiểm tra cập nhật'}).click();
     await page.getByRole('button',{name:'Cập nhật và mở lại'}).click({timeout:20_000});
-    await page.waitForFunction(version => document.title.endsWith('v' + version),current);
+    await page.waitForFunction(version => document.title.endsWith('v' + version) && typeof n5BackupPayload === 'function',current);
     assert.deepEqual(await snapshot(page),before);
+    await page.getByRole('heading',{name:'Thi thử JLPT N5'}).waitFor();
+    assert(await page.locator('#globalSearchInput').isDisabled());
+    await page.getByRole('button',{name:'Nộp bài',exact:true}).click();
+    await page.getByRole('heading',{name:'Tổng kết JLPT'}).waitFor();
+    const afterExam=await snapshot(page);
+    assert.deepEqual(afterExam.exam,before.exam);
     await page.evaluate(() => navigateTo('backup'));
     await page.getByText('Phiên bản đang chạy v' + current,{exact:true}).waitFor();
     await page.evaluate(() => n5Effects.setMode('balanced'));
@@ -134,7 +145,7 @@ async function checkUpgrade() {
     const candidateOfflineMs = await measureOfflineLookup(page);
     const retainedShard=await page.evaluate(path=>fetch(path+'?v=3').then(response=>response.text()),shard);
     assert.equal(retainedShard,previousShard);
-    assert.deepEqual(await snapshot(page),{...before,data:{...before.data,uiEffects:'balanced'}});
+    assert.deepEqual(await snapshot(page),{...afterExam,data:{...afterExam.data,uiEffects:'balanced'}});
     assert.equal(await page.locator('html').getAttribute('data-n5-effect-mode'),'balanced');
     const input = page.locator('#globalSearchInput');
     await page.locator('#handwritingSearchToggle').click();
@@ -177,6 +188,12 @@ async function checkUpgrade() {
     await dialog.locator('[data-checker-status="error"]').waitFor();
     await dialog.locator('[data-checker-practice]').click();
     await dialog.locator('[data-sentence-builder] .n5-builder-card').first().waitFor();
+    await dialog.getByRole('button',{name:'Đóng',exact:true}).click();
+    await page.evaluate(()=>navigateTo('reading',false,'read01'));
+    await page.getByRole('button',{name:'Furigana',exact:true}).click();
+    await page.locator('[data-book-copy] ruby rt').first().waitFor();
+    await page.getByRole('button',{name:'Bản dịch',exact:true}).click();
+    await page.locator('#n5BookTranslation').getByText(/Mỗi sáng tôi thức dậy/).waitFor();
     assert.deepEqual(errors,[]);
     console.log(engine + ': v' + previousRelease + ' → v' + current +
       ', Kanji bytes verified, backup and preferences preserved, offline lookup and practice passed.');

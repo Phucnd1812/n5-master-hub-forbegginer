@@ -6,7 +6,8 @@ const http = require('node:http');
 const scope = '/n5-master-hub-forbegginer/';
 const engine = process.env.N5_TEST_BROWSER || 'chromium';
 const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.png':'image/png','.woff2':'font/woff2',
-  '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream'};
+  '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream',
+  '.woff':'font/woff','.webp':'image/webp'};
 const queries = ['na','owaranai','tabesasenai','ikanakerebanaranai','nondekara','tabetakotogaaru','không được làm','muốn làm',
   'nihongoo','学校','ﾃﾚﾋﾞ','高くなかった','飲まなければならない','食べられる','昨日、友達と映画を見てから、ご飯を食べました。',
   '天体物理学ではブラックホールを研究します。','owa','taberarenakatta','ikanakerebanarimasen','benkyoushiteimasu',
@@ -65,7 +66,7 @@ async function measure(browser, url, options, effectsMode) {
       await cdp.send('Performance.enable');
     }
     await page.goto(url,{waitUntil:'load'});
-    await page.locator('.dashboard-hero').waitFor();
+    await page.locator('.dashboard-hero,.n5-workspace-cover').waitFor();
     const result = await page.evaluate(async ({queries,url}) => {
       const input = document.getElementById('globalSearchInput');
       const content = document.getElementById('mainContainer');

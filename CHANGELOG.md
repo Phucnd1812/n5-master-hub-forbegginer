@@ -1,5 +1,51 @@
 # Changelog
 
+## v6.0.0 — Japanese Native
+
+- Giao diện Washi Light và Ink Dark, thư viện học tiếng Nhật, tùy chỉnh cỡ chữ và chế độ Tập trung.
+- Tra cứu từ, Kanji, câu và dạng chia với các lối mở giải thích. Quay lại đúng mục đang học sau khi xem bảng tra cứu hay đổi giao diện.
+- Hai mặt Flashcard, màu theo chủ đề và nút ôn dễ đọc. Luyện tập, JLPT và PWA tiếp tục dùng tiến độ, khóa lưu và dữ liệu giáo trình hiện có.
+- Đóng gói từ RC 1, với nhãn `6.0.0` và cache mới. [Hồ sơ và quy trình cập nhật](docs/v6.0/release-candidate.md)
+
+## v6.0.0-rc.1 — Japanese Native · Bản ứng viên phát hành
+
+- Rút thời gian chờ gợi ý tra cứu cục bộ từ 240 xuống 160 ms. Giữ quy trình nhập tiếng Nhật và thời gian chờ trước khi dịch tự động.
+- Giới hạn cập nhật biểu tượng khi thu gọn sidebar ở chính nút thu gọn. Giữ giao diện Flashcard đã duyệt ở Beta 1.
+- Kiểm tra nâng cấp, quay lại v5.56.1 và tra cứu ngoại tuyến trên dữ liệu thử. [Hồ sơ Release Candidate](docs/v6.0/release-candidate.md)
+
+## v6.0.0-beta.1 — Japanese Native · Kiểm định trước phát hành
+
+- Flashcard giáo trình, cá nhân và phiên ôn dùng màu của chủ đề cho hai mặt thẻ, Kana, nhãn, nút nghe, điều hướng và phản hồi.
+- Kana, chữ Hán và công thức dùng font Nhật. Nghĩa tiếng Việt dùng font giao diện. Cả hai làm theo thiết lập cỡ chữ. Bỏ vùng cuộn thừa bên trong tiêu đề thẻ.
+- Đổi dấu mở bộ lọc chương theo màu chủ đề và ẩn mặt không hoạt động khi lật, tránh chữ bị soi ngược trên WebKit.
+- Rà hiệu suất, khả năng truy cập, tương thích PWA và dữ liệu với mốc v5.56.1. [Hồ sơ Beta](docs/v6.0/beta-quality.md)
+
+## v6.0.0-alpha.4 — Japanese Native · Tích hợp và cá nhân hóa
+
+- Nút Quay lại khôi phục truy vấn, bộ lọc, vị trí, bảng chi tiết, thẻ đang học và nội dung đáp án đang nhập. Có thể mở Giao diện từ bảng tra cứu rồi trở về đúng mục đang xem.
+- Giao diện & Cá nhân hóa có thể xem trước kiểu trình bày bài đọc và công cụ ghim. Áp dụng hoặc hủy từ cùng một trang.
+- Bản sao lưu JSON thủ công có thêm danh sách công cụ ghim. Tệp cũ thiếu trường này giữ danh sách ghim trên thiết bị. Dữ liệu đồng bộ đám mây giữ hợp đồng hiện hành. [Chi tiết và kiểm thử](docs/v6.0/alpha-4-integration.md)
+
+## v6.0.0-alpha.3 — Japanese Native · Luồng học tập
+
+- Trang đọc có bộ chọn bài, cỡ chữ, Furigana dạng ruby và bản dịch bật riêng. Người học đi từ từ trong đoạn văn đến mục đã lưu, Flashcard và danh sách chưa nhớ.
+- Trang Nghe và Shadowing dùng điều khiển phát, phát lại, dừng và tốc độ. Phụ đề, từ có thể tra và bản dịch bài nghe chỉ mở sau khi kiểm tra đáp án.
+- Thư viện cá nhân gom mục đã lưu, Flashcard, SRS đến hạn, mục đã nhớ, mục chưa nhớ, Sổ tay và thống kê. Giữ các lịch và bộ thẻ hiện có.
+- Bài luyện có lối mở quy tắc hoặc mục từ sau khi trả lời. Sổ tay và kết quả thi nối về bài nguồn. Trong thi thử, tra cứu tạm khóa, hạn nộp và lựa chọn được giữ khi đổi giao diện hoặc tải lại.
+
+## v6.0.0-alpha.2 — Japanese Native · Tra cứu và kiến thức
+
+- Tra cứu câu nối từ đã chia với từ gốc, mệnh đề bổ nghĩa danh từ và mẫu まだ～ていません.
+- Mục từ có tab Cách dùng, Dạng chia và Ví dụ. Hồ sơ Kanji đặt nghĩa, cách đọc và nét KanjiVG trước từ ghép. Chi tiết dùng ngăn bên trên máy tính và sheet trên điện thoại.
+- Bài ngữ pháp có các lối Hiểu bài, Ví dụ, Phân biệt và Luyện tập. Bổ sung đối chiếu ～たことがある, quy tắc thể て và hai mục hỏi đáp theo cấu trúc đã nhận diện.
+- Giữ dịch cục bộ, Translation Memory và tùy chọn Gemini trong trang Dịch Nhật – Việt. [Kiểm thử và giới hạn](docs/v6.0/alpha-2-language.md)
+
+## v6.0.0-alpha.1 — Japanese Native Edition
+
+- Bìa Nhật ngữ, Thư viện học dạng danh mục, Tổng quan và điều hướng Japanese Native để duyệt giao diện.
+- Thêm Washi Light và Ink Dark cho chủ đề Japanese Native. Chủ đề đã lưu, tùy chọn đọc, widget và công cụ ghim tương thích với v5.56.1.
+- Bản xem thử dùng origin riêng, chạy dữ liệu học hiện có và tắt kết nối Supabase/Gemini. Cập nhật cache trước phát hành cho tranh WebP và bộ chữ Mincho. [Tiến độ và cổng duyệt](docs/v6.0/progress.md)
+
 ## v5.56.1 — Complete Experience Overhaul
 
 - Tổ chức lại Tổng quan thành vùng tra cứu, tiếp tục học, thư viện, ôn tập, hoạt động gần đây, công cụ và tiến độ. Cấu hình widget cũ được giữ.

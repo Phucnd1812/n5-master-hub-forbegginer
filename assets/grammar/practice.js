@@ -35,6 +35,8 @@ export function checkPractice(exercise,value) {
 
 // Reasons follow the order of incorrect options in the inherited guide exercises.
 export const GUIDE_DISTRACTORS = {
+  'relative-clause':['昨日 nêu lúc mua, không phải vật được mô tả.','買った nêu hành động mua trong mệnh đề bổ nghĩa.'],
+  'mada-teinai':['もう読みました nói đã đọc rồi.','まだ読んでいます nói quá trình đọc vẫn tiếp diễn.'],
   masu:['飲まない là phủ định hiện tại/thói quen ở thể thường.','飲みました là khẳng định quá khứ lịch sự.'],
   nai:['買い là thân trước ます, không phải thân phủ định.','Âm う cuối của nhóm I chuyển thành わ trước ない.'],
   te:['いて đi với nhiều động từ đuôi く; 泳ぐ kết thúc bằng ぐ.','って dùng với nhiều động từ đuôi う, つ, る.'],

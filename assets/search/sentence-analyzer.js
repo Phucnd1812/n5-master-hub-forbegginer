@@ -1,7 +1,7 @@
 import {FUNCTION_WORDS, CURATED_SENTENCES} from './lexicon.js';
 import {SEARCH_TOPICS,SEARCH_LESSONS} from '../grammar/search-data.js';
 import {describeForm,formRomaji,formSpellings} from './morphology.js';
-import {collectPhrases} from './syntax.js';
+import {collectPhrases,collectPatterns} from './syntax.js';
 import {senseAt} from './context-senses.js';
 import {HAS_HAN, HAS_JAPANESE, IS_ROMAN, hiragana, japaneseKey, romanize, romanAliases, romanKey} from './text.js';
 
@@ -326,7 +326,11 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
     if (detections.has('tara') || detections.has('ba')) notes.push('Vế điều kiện đặt mốc cho kết quả hoặc hành động ở vế còn lại.');
     if (detections.has('compare:state')) notes.push('Vて theo sau bởi ある có thể mô tả kết quả của việc đã làm có chủ ý. Cần xem động từ và hoàn cảnh để xác nhận.');
     const phrases = wordCount > 1 || parts.some(part => part.kind === 'function') ? collectPhrases(publicParts) : [];
-    if (phrases.some(phrase => phrase.label === 'Vị ngữ') && !parts.some(part => part.kind === 'function' && ['は','が'].includes(part.jp))) {
+    const patterns=collectPatterns(publicParts);
+    for (const {id} of patterns) detections.add(id);
+    const subjectMayBeOmitted=phrases.some(phrase=>phrase.label==='Vị ngữ') &&
+      !parts.some(part=>part.kind==='function' && ['は','が'].includes(part.jp));
+    if (subjectMayBeOmitted) {
       notes.push('Chủ thể có thể được lược bỏ. Cần ngữ cảnh để biết ai thực hiện.');
     }
     const ambiguousReading = publicParts.some(part =>
@@ -346,7 +350,7 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
     const reading = name => publicParts.map(part => part.kind === 'punct' ? part.text : part[name] || '[…]');
     return {original, japanese:isRoman ? example?.jp || publicParts.map(part => part.jp || part.text).join('') : original,
       readings:reading('kana').join(''), romaji:reading('romaji').join(' ').replace(/\s+([。、,.!?])/g,'$1').trim(),
-      coverage, parts:publicParts, phrases, clauses:clauseOutline(publicParts), grammar:[...detections], notes, translation:example?.vi || '',
+      coverage, parts:publicParts, phrases, patterns, subjectMayBeOmitted, clauses:clauseOutline(publicParts), grammar:[...detections], notes, translation:example?.vi || '',
       ...(example?.kana ? {referenceReading:{kana:example.kana}} : {})};
   }
   function complete(query, extra) {

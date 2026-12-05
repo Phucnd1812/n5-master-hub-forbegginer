@@ -1,4 +1,4 @@
-const RELEASE = '5.56.1';
+const RELEASE = '6.0.0';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -67,6 +67,9 @@ const assets = new Set([
   'assets/fonts/v1/vietnam-500.woff2',
   'assets/fonts/v1/vietnam-600.woff2',
   'assets/fonts/v1/jp-core.woff2',
+  'assets/fonts/v1/n5-editorial-jp.woff',
+  'assets/art/lakeside-small.webp',
+  'assets/art/lakeside-wide.webp',
   'assets/search/catalog-keys.js',
   'assets/search/dictionary-catalog.js',
   'assets/dictionary/v1/index.json',

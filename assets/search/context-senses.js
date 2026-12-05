@@ -24,6 +24,7 @@ const GROUPS=[
   ['とおる',['とおる','通る'],[['道','を','đi qua đường'],['審査','に','qua vòng xét duyệt']]],
 ];
 const byContext=new Map();
+const SOURCE='Cụm từ đối chiếu JMdict và ví dụ biên soạn';
 for (const [reading,spellings,uses] of GROUPS) {
   for (const [noun,particle,meaning] of uses) {
     const key=japaneseKey(noun)+particle;
@@ -32,6 +33,16 @@ for (const [reading,spellings,uses] of GROUPS) {
     byContext.get(key).push(record);
   }
 }
+
+export function collocationsFor(written,reading) {
+  const key=japaneseKey(written);
+  return GROUPS.flatMap(([kana,spellings,uses])=>{
+    if (reading!==kana || !spellings.some(spelling=>japaneseKey(spelling)===key)) return [];
+    const headword=spellings.length===2 ? spellings[1] : kana;
+    return uses.map(([noun,particle,meaning])=>({phrase:noun+particle+headword,meaning,source:SOURCE}));
+  });
+}
+
 export function senseAt(parts,index) {
   const noun=parts[index-2], particle=parts[index-1], current=parts[index];
   if (noun?.kind!=='word' || particle?.kind!=='function' || current?.kind!=='word') return null;
@@ -45,7 +56,7 @@ export function senseAt(parts,index) {
       rule.spellings.includes(japaneseKey(entry.ref.lemma.jp)) &&
       (!useWritten || japaneseKey(entry.jp)===literal));
     if (candidate) return {candidate,meaning:rule.meaning,
-      phrase:noun.text+particle.text+current.text,source:'Cụm từ đối chiếu JMdict và ví dụ biên soạn'};
+      phrase:noun.text+particle.text+current.text,source:SOURCE};
   }
   return null;
 }

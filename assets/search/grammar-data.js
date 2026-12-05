@@ -2,6 +2,43 @@
 // IDs. Keep these IDs stable and cover old, unenriched patterns through the course.
 export const GRAMMAR_GUIDES = [
   {
+    id:'relative-clause', title:'Mệnh đề bổ nghĩa danh từ', meaning:'Dùng một hành động hoặc tình trạng để xác định danh từ',
+    formula:'Mệnh đề thể thường + danh từ',
+    aliases:['mệnh đề bổ nghĩa danh từ','mệnh đề quan hệ','連体修飾'],
+    course:['g9c_8'], prerequisites:['ta','particle-no'],
+    conditions:'Danh từ nằm sau mệnh đề. Chọn thời và khẳng định hay phủ định theo ý của mệnh đề.',
+    principle:'Mệnh đề trước danh từ xác định người hoặc vật đang được nói tới.',
+    formation:['Chọn danh từ chính.','Đặt mệnh đề thể thường ngay trước danh từ chính.','Chia vị ngữ chính của câu độc lập với mệnh đề bổ nghĩa.'],
+    contexts:'Chỉ rõ cuốn sách đã mua, món ăn chưa thử hoặc người sẽ đến.',
+    avoid:'Trong cách nối cơ bản này, dùng thể thường thay cho thể lịch sự ngay trước danh từ.',
+    examples:[
+      ['昨日買った本を読みます。','きのうかったほんをよみます。','Tôi đọc cuốn sách đã mua hôm qua.','昨日買った bổ nghĩa cho 本. 読みます là vị ngữ chính.'],
+      ['昨日買った本をまだ読んでいません。','きのうかったほんをまだよんでいません。','Tôi vẫn chưa đọc cuốn sách đã mua hôm qua.','昨日買った xác định cuốn sách. Người nói có thể đang kể về mình. Câu tiếng Nhật lược chủ thể.'],
+      ['明日来る人を知っていますか。','あしたくるひとをしっていますか。','Bạn có biết người sẽ đến ngày mai không?','明日来る mô tả 人. Câu hỏi nằm ở 知っていますか.'],
+    ],
+    mistakes:'Trong mẫu cơ bản, đặt 買った trực tiếp trước 本.',
+    compare:'日本の本 dùng danh từ 日本 với の. 昨日買った本 dùng cả mệnh đề thể thường.',
+    exercise:['Đâu là danh từ chính trong 昨日買った本?',['本','昨日','買った'],0,'本 là danh từ chính. 昨日買った cho biết đó là cuốn sách nào.'],
+  },
+  {
+    id:'mada-teinai', title:'まだ～ていません', meaning:'Đến mốc đang nói, việc đó vẫn chưa xảy ra hoặc chưa làm xong',
+    formula:'まだ + Vて／Vで + いない／いません',
+    aliases:['まだ～ていません','まだていません','まだしていません','vẫn chưa','chưa làm xong'],
+    course:['g12b_3'], prerequisites:['progressive','te'],
+    conditions:'Mẫu phủ định có まだ đặt việc chưa xảy ra so với một mốc. Mốc có thể là hiện tại hoặc quá khứ.',
+    principle:'まだ nêu tính tiếp tục tới mốc đang nói. Dạng phủ định của ～ている cho biết việc còn dang dở hoặc chưa xảy ra.',
+    formation:['Chia động từ sang thể て hoặc で.','Dùng いない trong lối thường hoặc いません trong lối lịch sự.','Dùng まだ để nói “vẫn chưa”.'],
+    contexts:'Trả lời câu hỏi xem đã ăn, đã đọc hay đã nộp bài chưa.',
+    avoid:'Khi muốn nói việc vẫn đang tiếp diễn, dùng まだ với dạng khẳng định ～ています.',
+    examples:[
+      ['宿題はまだ終わっていません。','しゅくだいはまだおわっていません。','Bài tập vẫn chưa xong.','まだ đi với 終わっていません để nói tới lúc này bài vẫn chưa xong.'],
+      ['もう読みましたか。いいえ、まだ読んでいません。','もうよみましたか。いいえ、まだよんでいません。','Bạn đọc rồi à? Chưa, tôi vẫn chưa đọc.','Chủ thể dựa vào lời hỏi và đáp. 読む → 読んで → 読んでいません.'],
+    ],
+    mistakes:'Với động từ 読む, dùng 読んでいません và giữ で do thể nối là 読んで.',
+    compare:'もう読みました nói “đã đọc rồi”. まだ読んでいます nói “vẫn đang đọc”.',
+    exercise:['Chọn câu trả lời lịch sự để nói “chưa đọc”.',['まだ読んでいません','もう読みました','まだ読んでいます'],0,'まだ đi với 読んでいません để diễn đạt “vẫn chưa đọc”.'],
+  },
+  {
     id:'masu', title:'～ます／～ません', meaning:'Vị ngữ động từ lịch sự',
     formula:'Thân trước ます + ます／ません／ました／ませんでした',
     aliases:['ます','ません','ました','ませんでした','thể lịch sự','đã làm','đã không làm'],
@@ -319,6 +356,11 @@ export const GRAMMAR_GUIDES = [
     examples:[
       ['すしを食べたことがあります。','すしをたべたことがあります。','Tôi đã từng ăn sushi.','すしを là tân ngữ; 食べたこと chỉ kinh nghiệm ăn; があります xác nhận từng có.'],
       ['日本に行ったことがありますか。','にほんにいったことがありますか。','Bạn đã từng đến Nhật Bản chưa?','日本に là đích; 行ったことがある nêu kinh nghiệm; か tạo câu hỏi.'],
+    ],
+    contrast:[
+      ['日本へ行きました。','にほんへいきました。','Tôi đã đi Nhật Bản.','行きました tường thuật một chuyến đi đã xảy ra.'],
+      ['日本へ行ったことがあります。','にほんへいったことがあります。','Tôi đã từng đi Nhật Bản.','行ったことがあります nêu kinh nghiệm từng đi và không xác định chuyến cụ thể.'],
+      ['日本へ行ったことがありません。','にほんへいったことがありません。','Tôi chưa từng đến Nhật Bản.','ありません phủ định việc từng có trải nghiệm. 行った giữ nguyên thể た.'],
     ],
     mistakes:'Dùng 食べた; 食べましたことがあります không đúng công thức.',
     compare:'Vることがある diễn đạt đôi khi có việc xảy ra. Vたことがある diễn đạt kinh nghiệm đã có.',

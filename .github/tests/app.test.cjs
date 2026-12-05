@@ -12,7 +12,8 @@ const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const release = index.match(/<meta name="n5-release" content="([^"]+)">/)[1];
 const nextRelease = release + '-test';
 const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png','.woff2':'font/woff2',
-  '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream'};
+  '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream',
+  '.woff':'font/woff','.webp':'image/webp'};
 const engine = process.env.N5_TEST_BROWSER || 'chromium';
 const mockPath = project + 'mock-supabase';
 let mockCloud;
@@ -261,7 +262,7 @@ test('Universal Search connects sentence, dictionary, grammar, Kanji, review and
   await desktopPage.locator('#backHeaderBtn').click();
   await desktopPage.locator('[data-lookup-state="ready"]').waitFor();
   assert.equal(await desktopPage.locator('#globalSearchInput').inputValue(),'na');
-  await known.locator('button').click();
+  await desktopPage.getByRole('dialog').getByRole('button',{name:'Mở trong giáo trình'}).waitFor();
   await desktopPage.keyboard.press('Escape');
   await desktopPage.getByRole('dialog').waitFor({state:'hidden'});
   await desktopPage.waitForFunction(id =>
@@ -323,6 +324,7 @@ test('deep grammar builds forms, compares usage, saves a closed error and opens 
   const practice = dialog.locator('[data-section="practice"]');
   await practice.getByText('Xem đáp án tham khảo',{exact:true}).last().click();
   assert.equal(await page.evaluate(() => state.mistakes.length),1);
+  await dialog.getByRole('button',{name:'Phân biệt',exact:true}).click();
   await dialog.getByRole('button',{name:'～なければならない và ～なくてもいい',exact:true}).click();
   await dialog.getByRole('heading',{name:'Luyện phân biệt'}).waitFor();
   await dialog.getByRole('button',{name:'Quay lại',exact:true}).click();
@@ -605,7 +607,7 @@ test('effect settings, light and dark surfaces, desktop tilt and Flashcard faces
     assert.equal(await page.evaluate(() => localStorage.getItem('n5_effects_mode_v1')),mode);
   }
   await settings.selectOption('full');
-  const card = page.locator('.dashboard-feature-card[data-n5-tilt]').first();
+  const card = page.locator('.n5-collection-links button[data-n5-tilt]').first();
   await card.scrollIntoViewIfNeeded();
   await card.hover({position:{x:40,y:35}});
   await card.and(page.locator('[data-n5-tilting]')).waitFor();
@@ -629,6 +631,10 @@ test('effect settings, light and dark surfaces, desktop tilt and Flashcard faces
   await page.waitForFunction(() => document.querySelector('#flashcardElement').classList.contains('rotate-y-180'));
   assert.deepEqual(await flashcard.locator('.flashcard-face').evaluateAll(elements =>
     elements.map(element => getComputedStyle(element).pointerEvents)),['none','auto']);
+  const memoryFilters=page.locator('.n5-memory-settings');
+  await memoryFilters.getByText('Chương và thứ tự thẻ',{exact:true}).click();
+  await memoryFilters.getByRole('button',{name:'Xáo thứ tự thẻ',exact:true}).click();
+  await memoryFilters.getByRole('button',{name:'Đang xáo trộn',exact:true}).waitFor();
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
@@ -638,7 +644,7 @@ test('touch layout preserves full depth without pointer tilt or horizontal overf
   await page.locator('#n5-effects-select').selectOption('full');
   await page.locator('#sidebarOverlay').tap({position:{x:page.viewportSize().width - 8,y:100}});
   await page.waitForFunction(() => document.documentElement.dataset.n5Effects === 'full');
-  const stat = page.locator('.dashboard-stat-card[data-n5-tilt]').first();
+  const stat = page.locator('.n5-due-summary[data-n5-tilt]');
   await stat.scrollIntoViewIfNeeded();
   await stat.dispatchEvent('pointermove',{pointerType:'touch',clientX:12,clientY:34,bubbles:true});
   assert.equal(await page.locator('[data-n5-tilting]').count(),0);
@@ -1382,7 +1388,7 @@ test('shared result panels have clear contrast, responsive order and reduced mot
       assert(panel.body>=4.5,JSON.stringify(panel));
       assert(panel.heading>=4.5,JSON.stringify(panel));
     }
-    assert(measured.width<=measured.touchWidth);
+    assert(measured.width<=measured.touchWidth,JSON.stringify(measured));
     assert(measured.renderedTranslation<=measured.viewHeight);
     if (mobile) assert(measured.source.box.top>=measured.translation.box.bottom);
     else {
@@ -2080,7 +2086,8 @@ test('form practice separates rules from questions and retries the missed item',
   const main=page.locator('#mainContainer');
   await main.getByRole('button',{name:'Quy tắc',exact:true}).click();
   await main.locator('#formLessonSelect').selectOption('teForm');
-  await main.getByText('飲みます → 飲む →', {exact:false}).first().waitFor();
+  assert.deepEqual(await main.locator('.n5-transformation-track strong').allTextContents(),['飲みます','飲む','飲んで']);
+  await main.locator('.n5-transformation-lab').getByText(/行く → 行って/).waitFor();
   await main.getByRole('button',{name:'Luyện tập',exact:true}).click();
   await main.getByText('Số câu và cách trả lời',{exact:true}).click();
   await main.locator('[name="count"]').selectOption('5');
@@ -2136,9 +2143,9 @@ test('appearance preview applies five adaptive palettes with readable custom acc
   await form.locator('[name=theme]').selectOption('zen');
   const sample=root.locator('.n5-studio-sample .n5-studio-stage');
   assert.equal(await sample.getAttribute('data-n5-theme'),'zen');
-  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'classic');
+  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'native');
   await form.getByRole('button',{name:'Hủy thay đổi'}).click();
-  assert.equal(await sample.getAttribute('data-n5-theme'),'classic');
+  assert.equal(await sample.getAttribute('data-n5-theme'),'native');
   await form.getByText('Màu sắc',{exact:true}).click();
   await form.locator('[name=accent]').fill('#ffffff');
   await form.getByText('Chuyển động',{exact:true}).click();
@@ -2167,7 +2174,7 @@ test('appearance preview applies five adaptive palettes with readable custom acc
   assert.equal(await html.evaluate(node=>node.classList.contains('dark')),false);
   await go(page,'appearance');
   await form.getByRole('button',{name:'Khôi phục mặc định',exact:true}).click();
-  assert.equal(await sample.getAttribute('data-n5-theme'),'classic');
+  assert.equal(await sample.getAttribute('data-n5-theme'),'native');
   assert.equal(await html.getAttribute('data-n5-theme'),'midnight');
 });
 
@@ -2316,8 +2323,45 @@ test('an older marked translation stays intact until the user saves an offline c
   assert.match(result.result.translatedText,/đang đọc sách/iu);
 });
 
+test('Japanese Native paints both palettes on real surfaces, with a usable cover and sidebar', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{viewport:{width:1440,height:1000},colorScheme:'light'});
+  const cover=page.locator('.n5-workspace-cover');
+  await cover.getByRole('heading',{name:'日本語の旅 Tra cứu tiếng Nhật'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('.n5-workspace-landscape').naturalWidth>0);
+  const measure=()=>cover.evaluate(node=>{
+    const title=node.querySelector('[lang=ja]');
+    const hex=rgb=> '#'+rgb.match(/\d+/g).slice(0,3).map(value=>Number(value).toString(16).padStart(2,'0')).join('');
+    const background=hex(getComputedStyle(node).backgroundColor);
+    const foreground=hex(getComputedStyle(title).color);
+    return {background,foreground,ratio:n5Appearance.contrast(background,foreground)};
+  });
+  const light=await measure();
+  assert.equal(light.background,'#dce3d5');
+  assert.equal(light.foreground,'#26352e');
+  assert(light.ratio>=4.5);
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForFunction(()=>document.documentElement.classList.contains('dark'));
+  const dark=await measure();
+  assert.equal(dark.background,'#28423f');
+  assert.equal(dark.foreground,'#f6f1e8');
+  assert(dark.ratio>=4.5);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('n5_appearance_v1')),null);
+  await cover.getByRole('button',{name:/Từ, Kanji/}).click();
+  await page.locator('#globalSearchInput').evaluate(node=>{
+    if (document.activeElement!==node) throw new Error('Search did not receive focus');
+  });
+  const toggle=page.locator('#desktopSidebarToggleBtn');
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  assert.equal(await page.locator('.n5-collection-links button').count(),6);
+});
+
 test('the welcome is optional, the gallery is a separate route, and previews wait for Apply', {timeout:90_000},async t=>{
-  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'});
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'},()=>{
+    if (!localStorage.getItem('n5_appearance_v1')) localStorage.setItem('n5_appearance_v1',JSON.stringify({schema:1,theme:'classic'}));
+  });
   const dashboard=page.locator('#dashboardPage');
   await dashboard.getByRole('heading',{name:'Thư viện học'}).waitFor();
   assert.deepEqual(await page.locator('#mobileBottomNav button').evaluateAll(nodes=>nodes.map(node=>node.dataset.mobileTab)),
@@ -2332,7 +2376,10 @@ test('the welcome is optional, the gallery is a separate route, and previews wai
   await page.locator('#n5LearningSettings').click();
   await page.getByRole('heading',{name:'Giao diện & Cá nhân hóa',exact:true}).waitFor();
   const gallery=page.getByRole('group',{name:'Chọn chủ đề xem trước'});
-  assert.equal(await gallery.getByRole('button').count(),6);
+  assert.equal(await gallery.getByRole('button').count(),7);
+  await gallery.getByRole('button',{name:'Japanese Native',exact:true}).click();
+  assert.equal(await page.locator('.n5-studio-sample .n5-studio-stage').getAttribute('data-n5-theme'),'native');
+  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'classic');
   await gallery.getByRole('button',{name:'Zen',exact:true}).click();
   const sample=page.locator('.n5-studio-sample .n5-studio-stage');
   assert.equal(await sample.getAttribute('data-n5-theme'),'zen');
@@ -2403,4 +2450,441 @@ test('opening Appearance and returning preserves a translation draft while keepi
   await page.getByRole('button',{name:'Áp dụng',exact:true}).click();
   await page.locator('#backHeaderBtn').click();
   assert.deepEqual(await page.evaluate(()=>[state.fcIndex,state.fcFlipped,state.fcMode,state.fcFilterLesson]),before);
+});
+
+test('Alpha 2 links the sample sentence to both roots and grammar while restoring the lookup context', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{viewport:{width:1440,height:1000}});
+  const query='昨日買った本をまだ読んでいません。';
+  await lookup(page,query);
+  const area=page.locator('[data-result-sentence]');
+  await area.locator('.n5-translation-output').getByText('Tôi vẫn chưa đọc cuốn sách đã mua hôm qua.',{exact:true}).waitFor();
+  await area.locator('[data-translation-result]').getByText(/Khi câu tiếng Nhật lược chủ thể/).waitFor();
+  const overview=area.getByRole('tabpanel',{name:'Tổng hợp'});
+  const bought=overview.locator('.n5-token').filter({hasText:'買った'}).first();
+  await bought.scrollIntoViewIfNeeded();
+  const mainScroll=()=>page.locator('#mainContainer').evaluate(node=>node.scrollTop);
+  const before=await mainScroll();
+  await bought.click();
+  const dialog=page.getByRole('dialog',{name:'買った',exact:true});
+  await dialog.getByRole('tab',{name:'Dạng chia',selected:true}).waitFor();
+  const bounds=await dialog.boundingBox();
+  assert(bounds.x>600 && bounds.x+bounds.width>=1416);
+  await dialog.getByRole('button',{name:'Mở mục từ gốc 買う'}).click();
+  const root=page.getByRole('dialog',{name:'買う',exact:true});
+  const usage=root.getByRole('tab',{name:'Cách dùng'});
+  await root.getByRole('tab',{name:'Dạng chia',selected:true}).press('Home');
+  assert.equal(await usage.getAttribute('aria-selected'),'true');
+  await root.getByRole('button',{name:'買',exact:true}).click();
+  const character=page.getByRole('dialog',{name:'買',exact:true});
+  await character.locator('.n5-character-edition').waitFor();
+  await character.getByRole('button',{name:'Quay lại',exact:true}).click();
+  assert.equal(await usage.getAttribute('aria-selected'),'true');
+  await root.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  assert.equal(await mainScroll(),before);
+  assert(await bought.evaluate(node=>document.activeElement===node));
+  await overview.locator('.n5-token').filter({hasText:'読んでいません'}).first().click();
+  await page.getByRole('dialog').getByRole('button',{name:'Mở mục từ gốc 読む'}).click();
+  await page.getByRole('dialog',{name:'読む',exact:true}).getByRole('button',{name:'Đóng',exact:true}).click();
+  for (const [id,title] of [['relative-clause','Mệnh đề bổ nghĩa danh từ'],['mada-teinai','まだ～ていません']]) {
+    await overview.locator('[data-lookup="open-grammar"][data-value="'+id+'"]').click();
+    await page.getByRole('dialog',{name:title,exact:true}).locator('.n5-grammar-chapter').waitFor();
+    await page.getByRole('dialog').getByRole('button',{name:'Đóng',exact:true}).click();
+    assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  }
+});
+
+test('Character and Grammar Studios open from study routes with verified strokes and a past-event comparison', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13']});
+  await go(page,'kanji');
+  const profile=page.getByRole('button',{name:'Xem nghĩa, âm On Kun và ví dụ chữ 水',exact:true});
+  await profile.click();
+  const panel=page.getByRole('dialog',{name:'水',exact:true});
+  await panel.locator('.n5-character-edition').getByText('Âm Hán Việt',{exact:true}).waitFor();
+  await panel.getByText('Thứ tự nét · 4 nét',{exact:true}).click();
+  assert.equal(await panel.locator('[data-kanji-paths] svg path').count(),4);
+  assert.equal(await panel.getByText(/Mẫu nét giản lược/).count(),0);
+  await panel.getByRole('button',{name:'Phát từng nét',exact:true}).click();
+  await panel.locator('[data-kanji-step]').filter({hasText:/[1-4] \/ 4 nét/}).waitFor();
+  await panel.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert(await profile.evaluate(node=>document.activeElement===node));
+  await go(page,'grammar');
+  await page.evaluate(()=>openGrammarStructureFromSearch('experience'));
+  const grammar=page.getByRole('dialog',{name:'～たことがある',exact:true});
+  await grammar.getByRole('navigation',{name:'Nội dung bài'}).getByRole('button',{name:'Phân biệt',exact:true}).click();
+  const compare=grammar.locator('[data-section="distinguish"][open]');
+  await compare.getByText('日本へ行きました。',{exact:true}).waitFor();
+  await compare.getByText('日本へ行ったことがあります。',{exact:true}).waitFor();
+  await compare.getByText('日本へ行ったことがありません。',{exact:true}).waitFor();
+});
+
+test('Alpha 3 Book Edition saves a tapped word and reaches the same Flashcard and review record', {timeout:120_000}, async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],reducedMotion:'reduce'});
+  await go(page,'reading');
+  const main=page.locator('#mainContainer');
+  const picker=main.getByRole('combobox',{name:'Bài đọc'});
+  await picker.selectOption('read01');
+  const paragraph=main.locator('[data-book-copy]');
+  const original=await paragraph.textContent();
+  await main.getByRole('button',{name:'Furigana',exact:true}).click();
+  await paragraph.locator('ruby rt').first().waitFor();
+  assert.equal(await paragraph.evaluate(node=>{
+    const copy=node.cloneNode(true);
+    copy.querySelectorAll('rt').forEach(reading=>reading.remove());
+    return copy.textContent;
+  }),original);
+  await main.getByRole('button',{name:'Bản dịch',exact:true}).click();
+  await main.locator('#n5BookTranslation').getByText(/Mỗi sáng tôi thức dậy/).waitFor();
+  await main.getByRole('button',{name:'Furigana',exact:true}).click();
+  assert.equal(await paragraph.locator('ruby rt').first().isVisible(),false);
+  assert(await main.locator('#n5BookTranslation').isVisible());
+  await main.getByText('Cỡ chữ và khoảng cách dòng',{exact:true}).click();
+  const japaneseSize=main.getByRole('slider',{name:/^Chữ tiếng Nhật/});
+  await japaneseSize.press('ArrowRight');
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--n5-japanese-scale')),'1.05');
+  await paragraph.scrollIntoViewIfNeeded();
+  const point=await paragraph.evaluate(node=>{
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text=walker.currentNode;
+      if (text.parentElement.closest('rt')) continue;
+      const offset=text.textContent.indexOf('学校');
+      if (offset<0) continue;
+      const hit=document.createRange();
+      hit.setStart(text,offset);hit.setEnd(text,offset+1);
+      const target=hit.getBoundingClientRect(), box=node.getBoundingClientRect();
+      return {x:target.left-box.left+target.width/2,y:target.top-box.top+target.height/2};
+    }
+  });
+  assert(point);
+  await paragraph.tap({position:point});
+  const dialog=page.getByRole('dialog');
+  await dialog.getByRole('heading',{name:'学校',exact:true}).waitFor();
+  await dialog.getByRole('button',{name:'Đánh dấu từ',exact:true}).click();
+  await dialog.getByRole('button',{name:'Bỏ đánh dấu từ',exact:true}).waitFor();
+  const id=await page.evaluate(()=>state.bookmarks[0]);
+  assert(id);
+  assert.equal(await page.evaluate(id=>state.reviewData[id]??null,id),null);
+  assert.equal(await page.evaluate(id=>state.completedItems.includes(id),id),false);
+  await dialog.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert(await paragraph.evaluate(node=>node===document.activeElement));
+  assert(await main.locator('#n5BookTranslation').isVisible());
+  await go(page,'bookmarks');
+  const saved=main.getByRole('region',{name:'Từ vựng đã lưu'}).locator('article');
+  await saved.getByRole('button',{name:'Học bằng Flashcard'}).click();
+  const card=main.locator('.flashcard-stage');
+  assert.equal(await card.getAttribute('data-card-id'),id);
+  assert.equal(await card.locator('.flashcard-back-face').getAttribute('inert'),'');
+  await card.press('Space');
+  const forgot=card.getByRole('button',{name:'Chưa nhớ',exact:true});
+  await forgot.evaluate(button=>{button.click();button.click();});
+  await page.waitForFunction(id=>state.reviewData[id]?.remembered===false,id);
+  await go(page,'review');
+  await main.getByText('学校',{exact:true}).waitFor();
+  await main.getByRole('button',{name:/Ôn luyện lại những mục này/}).click();
+  assert.equal(await card.getAttribute('data-card-id'),id);
+  assert.equal(await page.evaluate(id=>n5SmartStudy.snapshot().events.filter(event=>event.contentId===id&&event.drill==='card').length,id),1);
+  await card.press('Space');
+  await card.getByRole('button',{name:'Đã nhớ',exact:true}).click();
+  await page.waitForFunction(id=>state.reviewData[id]?.remembered===true,id);
+  await go(page,'bookmarks');
+  await main.getByText('Đã nhớ (1)',{exact:true}).click();
+  await main.locator('[data-library-remembered]').getByRole('heading',{name:'学校',exact:true}).waitFor();
+  await page.reload();
+  await main.getByRole('button',{name:'Mở bài học gần nhất'}).click();
+  assert.equal(await picker.inputValue(),'read01');
+});
+
+test('Alpha 3 Audio Studio follows playback events and gates listening help until checking', {timeout:90_000}, async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13']},()=>{
+    let current;
+    window.n5SpeechCalls=[];
+    window.n5SpeechVoices=[{lang:'ja-JP',localService:true}];
+    Object.defineProperty(window,'speechSynthesis',{value:{
+      cancel(){const last=current;current=null;last?.onerror?.({error:'canceled'});},
+      getVoices(){return window.n5SpeechVoices;},
+      speak(utterance){current=utterance;window.n5SpeechCalls.push({text:utterance.text,rate:utterance.rate});},
+    }});
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class { constructor(text){this.text=text;} }});
+    window.n5SpeechStart=()=>current?.onstart?.();
+    window.n5SpeechEnd=()=>current?.onend?.();
+  });
+  await go(page,'listening');
+  const main=page.locator('#mainContainer');
+  assert.equal(await main.getByText('Phụ đề tiếng Nhật',{exact:true}).count(),0);
+  await main.getByRole('combobox',{name:'Tốc độ'}).selectOption('0.8');
+  await main.getByRole('button',{name:'Phát bài nghe',exact:true}).click();
+  const player=main.locator('[data-studio-audio]');
+  assert.equal(await player.getAttribute('data-playback'),'pending');
+  await page.evaluate(()=>n5SpeechStart());
+  assert.equal(await player.getAttribute('data-playback'),'playing');
+  await page.evaluate(()=>n5SpeechEnd());
+  assert.equal(await player.getAttribute('data-playback'),'ended');
+  assert.deepEqual(await page.evaluate(()=>n5SpeechCalls),await page.evaluate(()=>[{text:currentListeningPassage().audio,rate:.8}]));
+  await player.getByRole('button',{name:'Nghe lại',exact:true}).click();
+  await player.getByRole('button',{name:'Dừng',exact:true}).click();
+  assert.equal(await player.getAttribute('data-playback'),'stopped');
+  await main.locator('.n5-practice-options button').first().click();
+  assert.equal(await main.getByText('Phụ đề tiếng Nhật',{exact:true}).count(),0);
+  await main.getByRole('button',{name:'Kiểm tra',exact:true}).click();
+  await main.getByText('Phụ đề tiếng Nhật',{exact:true}).click();
+  await main.locator('[data-n5-tappable]').waitFor();
+  assert.equal(await main.getByText('Bản dịch tiếng Việt',{exact:true}).locator('..').getAttribute('open'),null);
+  await main.getByRole('button',{name:'Bài nghe tiếp theo'}).click();
+  assert.equal(await main.getByText('Phụ đề tiếng Nhật',{exact:true}).count(),0);
+  await go(page,'shadowing');
+  await page.setViewportSize({width:320,height:700});
+  assert(await page.evaluate(()=>{
+    const root=document.getElementById('mainContainer');
+    return document.documentElement.scrollWidth<=innerWidth+1 && root.scrollWidth<=root.clientWidth+1;
+  }));
+  await page.evaluate(()=>{n5SpeechVoices=[{lang:'en-US',localService:true}];});
+  await main.getByRole('button',{name:'Nghe mẫu',exact:true}).click();
+  await player.getByText('Hãy thêm giọng đọc tiếng Nhật trong cài đặt thiết bị.').waitFor();
+});
+
+test('Alpha 3 Exam Studio blocks study and search during a timed session and restores the deadline from appearance', {timeout:90_000}, async t=>{
+  const {page}=await openApp(t);
+  const main=page.locator('#mainContainer');
+  await go(page,'mockExam');
+  await main.getByRole('button',{name:'Thi thử · 25 phút'}).click();
+  const input=page.locator('#globalSearchInput');
+  assert(await input.isDisabled());
+  assert(await page.locator('#handwritingSearchToggle').isDisabled());
+  await page.keyboard.press('Control+k');
+  assert.equal(await page.locator('.n5-lookup-dialog[open]').count(),0);
+  const snapshot=await page.evaluate(()=>[mockExamSession.id,mockExamSession.deadline]);
+  await main.locator('.n5-practice-options button').first().click();
+  await main.getByRole('button',{name:'Đánh dấu xem lại'}).click();
+  await page.locator('.n5-sidebar-brand').click();
+  assert.equal(await main.getAttribute('data-n5-page'),'mockExam');
+  await page.locator('#n5LearningSettings').click();
+  await main.getByRole('heading',{name:'Giao diện & Cá nhân hóa'}).waitFor();
+  assert(await input.isDisabled());
+  await page.locator('#themeToggleBtn').click();
+  await page.locator('#backHeaderBtn').click();
+  assert.deepEqual(await page.evaluate(()=>[mockExamSession.id,mockExamSession.deadline]),snapshot);
+  assert.deepEqual(await page.evaluate(()=>[mockExamSession.selected[0],mockExamSession.marked.has(0)]),[0,true]);
+  await main.getByRole('button',{name:'Nộp bài'}).click();
+  await main.getByRole('heading',{name:'Tổng kết JLPT'}).waitFor();
+  assert(await input.isEnabled());
+  await main.getByText(/Điểm JLPT chính thức dùng thang điểm quy đổi riêng/).waitFor();
+});
+
+test('Alpha 3 Focus Studio resumes a checked exercise after reading its rule and retains the notebook entry', {timeout:90_000}, async t=>{
+  const {page}=await openApp(t);
+  const main=page.locator('#mainContainer');
+  await go(page,'formPractice');
+  await main.getByRole('combobox',{name:'Thể muốn luyện'}).selectOption('teForm');
+  await main.getByRole('button',{name:'Bắt đầu luyện tập'}).click();
+  await main.getByRole('textbox',{name:'Đáp án'}).fill('テスト');
+  await main.getByRole('button',{name:'Kiểm tra',exact:true}).click();
+  await main.getByRole('heading',{name:'Cần ôn lại'}).waitFor();
+  const source=await page.evaluate(()=>[formSession.id,formSession.index,formSession.results[0].entered]);
+  await main.getByRole('button',{name:'Xem quy tắc',exact:true}).click();
+  await main.getByRole('heading',{name:'Từ thể lịch sự sang thể て'}).waitFor();
+  await main.getByRole('button',{name:'Luyện tập',exact:true}).click();
+  assert.deepEqual(await page.evaluate(()=>[formSession.id,formSession.index,formSession.results[0].entered]),source);
+  await main.getByRole('button',{name:'Câu tiếp theo'}).click();
+  await go(page,'mistakes');
+  const notes=main.locator('article');
+  assert.equal(await notes.count(),1);
+  await notes.getByRole('button',{name:'Xem quy tắc chia'}).click();
+  await main.getByRole('heading',{name:'Từ thể lịch sự sang thể て'}).waitFor();
+  await page.locator('#backHeaderBtn').click();
+  assert.equal(await notes.count(),1);
+});
+
+test('Alpha 4 reopens a nested grammar detail from Appearance with its section and parent result intact', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13']});
+  const query='昨日買った本をまだ読んでいません。';
+  await lookup(page,query);
+  const result=page.locator('[data-result-sentence]');
+  await result.getByRole('tabpanel',{name:'Tổng hợp'}).locator('[data-lookup=open-grammar][data-value=relative-clause]').click();
+  const grammar=page.getByRole('dialog',{name:'Mệnh đề bổ nghĩa danh từ'});
+  const nav=grammar.getByRole('navigation',{name:'Nội dung bài'});
+  await nav.getByRole('button',{name:'Ví dụ',exact:true}).click();
+  const examples=grammar.locator('[data-section=examples]');
+  assert(await examples.evaluate(node=>node.open));
+  await grammar.getByRole('button',{name:'Mở rộng chi tiết'}).click();
+  const before=await grammar.locator('.n5-lookup-detail').evaluate(node=>node.scrollTop);
+  await grammar.getByRole('button',{name:'Giao diện',exact:true}).click();
+  await page.getByRole('heading',{name:'Giao diện & Cá nhân hóa',exact:true}).waitFor();
+  await page.locator('[data-theme-choice=zen]').click();
+  await page.getByRole('button',{name:'Áp dụng',exact:true}).click();
+  await page.locator('#backHeaderBtn').click();
+  await grammar.waitFor();
+  assert(await examples.evaluate(node=>node.open));
+  assert.equal(await grammar.locator('.n5-lookup-detail').evaluate(node=>node.scrollTop),before);
+  assert.equal(await grammar.getByRole('button',{name:'Thu gọn chi tiết'}).getAttribute('aria-expanded'),'true');
+  await grammar.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  assert.equal(await page.locator('html').getAttribute('data-n5-theme'),'zen');
+});
+
+test('Alpha 4 Back restores a filter, scroll, a typed practice answer and a flipped Flashcard', {timeout:120_000},async t=>{
+  const {page}=await openApp(t,{viewport:{width:1280,height:800},reducedMotion:'reduce'});
+  const main=page.locator('#mainContainer');
+  const back=page.locator('#backHeaderBtn');
+  await go(page,'vocab');
+  await main.getByText('Bộ lọc',{exact:true}).click();
+  const vocab=main.getByRole('combobox',{name:'Lọc kho từ vựng'});
+  await vocab.selectOption('Bài 3A');
+  const row=main.locator('[id^="search-item-"]').nth(4);
+  await row.scrollIntoViewIfNeeded();
+  const scroll=()=>main.evaluate(node=>node.scrollTop);
+  const initial=await scroll();
+  await go(page,'kanji');
+  await page.evaluate(()=>{state.selectedLesson='Bài 1A';});
+  await back.click();
+  assert.equal(await vocab.inputValue(),'Bài 3A');
+  await page.waitForFunction(top=>Math.abs(document.getElementById('mainContainer').scrollTop-top)<=1,initial);
+  await go(page,'formPractice');
+  await main.locator('#formLessonSelect').selectOption('teForm');
+  await main.getByRole('button',{name:'Bắt đầu luyện tập'}).click();
+  const answer=main.getByRole('textbox',{name:'Đáp án'});
+  await answer.fill('飲んで');
+  await lookup(page,'飲む');
+  await page.locator('#n5LearningSettings').click();
+  await page.getByRole('heading',{name:'Giao diện & Cá nhân hóa',exact:true}).waitFor();
+  await back.click();
+  await main.locator('[data-lookup-query="飲む"]').waitFor();
+  await back.click();
+  await answer.waitFor();
+  await page.waitForFunction(()=>document.getElementById('formPracticeAnswer')?.value==='飲んで');
+  assert.equal(await page.evaluate(()=>formSession.results.length),0);
+  await go(page,'flashcard');
+  await main.getByRole('button',{name:'Thẻ tiếp'}).click();
+  const card=main.locator('.flashcard-stage');
+  const identity=await card.getAttribute('data-card-id');
+  await card.press('Space');
+  await go(page,'bookmarks');
+  await back.click();
+  assert.equal(await card.getAttribute('data-card-id'),identity);
+  assert.equal(await card.locator('.flashcard-back-face').getAttribute('aria-hidden'),'false');
+});
+
+test('Alpha 4 Appearance previews pins locally and manual restore rolls back a failed write', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{viewport:{width:1366,height:850}});
+  await page.locator('#dashboardPage [data-n5-pin="translator"]').click();
+  await go(page,'appearance');
+  const studio=page.locator('[data-n5-appearance-studio]');
+  const group=studio.locator('form').getByText('Công cụ ghim',{exact:true});
+  await group.click();
+  const pin=studio.getByRole('checkbox',{name:'Viết tay Kanji'});
+  await pin.check();
+  await studio.getByRole('list',{name:'Công cụ ghim'}).getByText('Viết tay Kanji',{exact:true}).waitFor();
+  assert.deepEqual(await page.evaluate(()=>n5Workspace.snapshotPins()),['translator']);
+  await studio.getByRole('button',{name:'Hủy thay đổi'}).click();
+  assert.equal(await pin.isChecked(),false);
+  await pin.check();
+  await studio.getByRole('button',{name:'Áp dụng',exact:true}).click();
+  const result=await page.evaluate(()=>{
+    const saved=n5BackupPayload(true);
+    const older=structuredClone(saved);
+    delete older.personalization.pins;
+    n5RestoreSnapshot(n5ValidateBackup(older));
+    const before=n5Workspace.snapshotPins();
+    const candidate=structuredClone(saved);
+    candidate.personalization.appearance.theme='midnight';
+    candidate.personalization.pins=['grammarChecker'];
+    candidate.bookmarks=[VOCAB_DATA[0].id];
+    const write=n5Workspace.savePins;
+    n5Workspace.savePins=()=>{n5Workspace.savePins=write; throw Error('simulated write failure');};
+    let interrupted=false;
+    try {n5RestoreSnapshot(n5ValidateBackup(candidate));} catch {interrupted=true;}
+    return {before,actual:n5Workspace.snapshotPins(),theme:n5Appearance.snapshot().theme,oldTheme:saved.personalization.appearance.theme,
+      bookmarks:n5BackupPayload().bookmarks,oldBookmarks:saved.bookmarks,interrupted,
+      cloudIncludesPersonalization:Object.hasOwn(n5CloudSnapshot(),'personalization')};
+  });
+  assert.deepEqual(result.before,['translator','handwriting']);
+  assert.deepEqual(result.actual,result.before);
+  assert.deepEqual(result.bookmarks,result.oldBookmarks);
+  assert.equal(result.interrupted,true);
+  assert.equal(result.theme,result.oldTheme);
+  assert.equal(result.cloudIncludesPersonalization,false);
+});
+
+test('Beta Flashcards use the selected palette and readable typography on every built-in theme', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],reducedMotion:'reduce'});
+  await page.evaluate(()=>{
+    const term=VOCAB_DATA.find(item=>item.kanji==='韓国');
+    studyVocabInFlashcards(term.id);
+  });
+  const main=page.locator('#mainContainer');
+  const card=main.locator('.flashcard-stage');
+  await card.getByRole('heading',{name:'韓国',exact:true}).waitFor();
+  const filters=main.locator('.n5-memory-settings');
+  const summary=filters.locator('summary');
+  await summary.press('Enter');
+  assert.equal(await filters.evaluate(node=>node.open),true);
+  await page.addStyleTag({content:'.n5-memory-page * { transition: none !important; }'});
+  const colors=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=1;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const hex=color=>{
+      ctx.clearRect(0,0,1,1);
+      ctx.fillStyle=color;
+      ctx.fillRect(0,0,1,1);
+      return '#'+[...ctx.getImageData(0,0,1,1).data].slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join('');
+    };
+    const color=(selector,property)=>hex(getComputedStyle(document.querySelector(selector))[property]);
+    const probe=document.createElement('div');
+    probe.hidden=true;
+    document.body.append(probe);
+    const token=name=>{
+      probe.style.setProperty('color',getComputedStyle(document.documentElement).getPropertyValue('--n5-'+name),'important');
+      return hex(getComputedStyle(probe).color);
+    };
+    const readings=[];
+    for (const theme of Object.keys(n5Appearance.themes)) {
+      for (const mode of ['light','dark']) {
+        n5Appearance.save({...n5Appearance.defaults,theme,mode});
+        const front=color('.flashcard-front-face','backgroundColor');
+        const kana=color('.flashcard-front-face .n5-memory-kana','color');
+        const primary=color('.n5-memory-page button[onclick="nextFlashcard()"]','backgroundColor');
+        const primaryText=color('.n5-memory-page button[onclick="nextFlashcard()"]','color');
+        const badge=color('.flashcard-face-header .n5-memory-badge','backgroundColor');
+        const badgeText=color('.n5-memory-badge','color');
+        const chapterBackground=color('#flashcardChapterSelect','backgroundColor');
+        const chapterText=color('#flashcardChapterSelect','color');
+        const font=getComputedStyle(document.querySelector('.n5-memory-kana')).fontFamily;
+        toggleCardFlip();
+        const back=color('.flashcard-back-face','backgroundColor');
+        const meaning=color('.n5-memory-meaning','color');
+        const translationFont=getComputedStyle(document.querySelector('.n5-memory-meaning')).fontFamily;
+        const palette={front:[front,token('surface-elevated')],back:[back,token('accent-soft')],kana:[kana,token('accent-strong')],
+          meaning:[meaning,token('text')],primary:[primary,token('accent-strong')],primaryText:[primaryText,token('on-accent')],
+          chapterBackground:[chapterBackground,token('surface')],chapterText:[chapterText,token('text')]};
+        readings.push({theme,mode,palette,
+          ratios:[n5Appearance.contrast(kana,front),n5Appearance.contrast(meaning,back),
+            n5Appearance.contrast(primaryText,primary),n5Appearance.contrast(badgeText,badge),
+            n5Appearance.contrast(chapterText,chapterBackground)],font,translationFont});
+        toggleCardFlip();
+      }
+    }
+    probe.remove();
+    return readings;
+  });
+  assert.equal(colors.length,14);
+  for (const style of colors) {
+    assert(Object.values(style.palette).every(([actual,expected])=>actual===expected) && style.ratios.every(ratio=>ratio>=4.5),JSON.stringify(style));
+    assert.match(style.font,/Noto Sans JP/);
+    assert.match(style.translationFont,/Be Vietnam Pro/);
+  }
+  console.log('Contrast across built-in flashcard themes:',Math.min(...colors.flatMap(style=>style.ratios)).toFixed(2)+':1');
+  const active=main.getByRole('button',{name:'Từ vựng',exact:true});
+  assert.equal(await active.getAttribute('aria-pressed'),'true');
+  const [marker,caption]=await summary.evaluate(node=>[getComputedStyle(node.firstElementChild).borderLeftColor,getComputedStyle(node).color]);
+  assert.equal(marker,caption);
+  await summary.press('Enter');
+  assert.equal(await filters.evaluate(node=>node.open),false);
+  assert.equal(await card.locator('.flashcard-front-face').isVisible(),true);
+  assert.equal(await card.locator('.flashcard-back-face').isVisible(),false);
+  await card.press('Space');
+  assert.equal(await card.locator('.flashcard-back-face').getAttribute('aria-hidden'),'false');
+  assert.equal(await card.locator('.flashcard-front-face').isVisible(),false);
+  assert.equal(await card.locator('.flashcard-back-face').isVisible(),true);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 });

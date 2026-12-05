@@ -382,6 +382,7 @@ export function localTranslation(text,direction,analysis) {
   if (analysis?.translation) return {
     source:'verified',version:'reference-1',origin:'Câu đối chiếu N5 Master Hub',translatedText:analysis.translation,
     japaneseText:analysis.japanese,kanaReading:analysis.readings,romaji:analysis.romaji,
+    ...(analysis.subjectMayBeOmitted ? {contextualNotes:['Khi câu tiếng Nhật lược chủ thể, cách gọi trong bản dịch tùy ngữ cảnh.']} : {}),
   };
   return translateRule(analysis);
 }

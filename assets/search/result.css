@@ -238,3 +238,92 @@
 .n5-context-path h3 { font-size:.9rem;margin-bottom:.45rem;color:var(--n5-text); }
 .n5-context-path button { min-height:40px; }
 .n5-result-sentence { overflow-wrap:anywhere; }
+
+/* Editorial detail uses paper, keeping the modal's focus and navigation stack. */
+@media (min-width: 768px) {
+  .n5-lookup-dialog[data-native-sheet] {
+    position: fixed;
+    inset: 1rem 1rem 1rem auto;
+    margin: 0;
+    width: min(38rem,calc(100vw - 2rem));
+    height: calc(100dvh - 2rem);
+    max-width: none;
+    max-height: none;
+  }
+  .n5-lookup-dialog[data-native-sheet] .n5-lookup-sheet {
+    height: 100%;
+    max-height: none;
+  }
+  .n5-lookup-dialog[data-native-sheet] .n5-lookup-detail { flex: 1; }
+}
+.n5-lookup-dialog[data-native-sheet] .n5-lookup-dialog-head { border-color: var(--n5-border); }
+.n5-dictionary-edition, .n5-character-edition {
+  display: grid;
+  gap: 1rem;
+}
+[data-n5-knowledge-tabs] { min-width: 0; }
+.n5-edition-source { border-top: 1px solid var(--n5-border); padding-top: .5rem; font-size: .82rem; }
+.n5-dictionary-edition > .n5-result-word,
+.n5-character-edition > .n5-result-kanji,
+.n5-character-edition [data-kanji-paths] > .n5-result-surface {
+  border: 0;
+  border-bottom: 1px solid var(--n5-border);
+  border-radius: 0;
+  background: var(--n5-surface);
+  padding-inline: 0;
+  box-shadow: none;
+}
+.n5-dictionary-edition .n5-lookup-big {
+  color: var(--n5-text);
+  font-size: clamp(2rem,6vw,3.2rem);
+  font-weight: 720;
+  line-height: 1.35;
+}
+.n5-dictionary-edition .n5-dictionary-actions {
+  margin: 0;
+  padding-block-end: .45rem;
+}
+.n5-dictionary-edition .n5-result-tabpanel > :is(section,.n5-lookup-steps,.n5-lookup-actions) { margin-block: .75rem; }
+.n5-dictionary-edition [data-verb-conjugations] {
+  border: 0;
+  border-radius: 0;
+  border-block: 1px solid var(--n5-border);
+  background: var(--n5-surface);
+  padding-inline: 0;
+  box-shadow: none;
+}
+.n5-character-edition .n5-result-kanji .n5-lookup-big {
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.4em;
+  font-size: clamp(3.1rem,14vw,6rem);
+  font-weight: 500;
+  color: var(--n5-text);
+}
+.n5-character-edition .n5-result-kanji .n5-result-meaning { font-size: 1.28rem; }
+.n5-character-edition [data-kanji-paths] > .n5-result-surface { padding-block: .5rem; }
+.n5-context-path .n5-pattern-match { color: var(--n5-accent-strong); overflow-wrap: anywhere; }
+.n5-grammar-sections { border-block: 1px solid var(--n5-border); padding-block: .55rem; }
+.n5-grammar-sections .n5-lookup-chip, .n5-dictionary-edition [role="tab"] { min-height: 44px; }
+.n5-transformation-lab {
+  display: grid;
+  gap: .8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--n5-border);
+}
+.n5-transformation-track {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .4rem;
+  margin: 0;
+  padding: .7rem .35rem;
+  border-radius: var(--n5-control-radius);
+  background: var(--n5-surface-soft);
+  list-style: none;
+}
+.n5-transformation-track li { position: relative; display: grid; text-align: center; gap: .2rem; }
+.n5-transformation-track li + li::before { content: '→'; position: absolute; inset-inline-start: -.5rem; inset-block-start: .5em; color: var(--n5-muted); }
+.n5-transformation-track strong { font-size: clamp(1.05rem,4vw,1.85rem); color: var(--n5-text); }
+.n5-transformation-track span { font-size: .72rem; color: var(--n5-muted); }
+.n5-transformation-track mark { color: var(--n5-accent-strong); background: var(--n5-accent-soft); border-radius: .16em; }
+.n5-translation-workspace { max-width: 55rem; }
