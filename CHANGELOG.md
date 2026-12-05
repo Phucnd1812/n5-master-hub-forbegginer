@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.0 — Japanese Native
+
+- Giao diện Washi Light và Ink Dark, thư viện học tiếng Nhật, tùy chỉnh cỡ chữ và chế độ Tập trung.
+- Tra cứu từ, Kanji, câu và dạng chia với các lối mở giải thích. Quay lại đúng mục đang học sau khi xem bảng tra cứu hay đổi giao diện.
+- Hai mặt Flashcard, màu theo chủ đề và nút ôn dễ đọc. Luyện tập, JLPT và PWA tiếp tục dùng tiến độ, khóa lưu và dữ liệu giáo trình hiện có.
+- Đóng gói từ RC 1, với nhãn `6.0.0` và cache mới. [Hồ sơ và quy trình cập nhật](docs/v6.0/release-candidate.md)
+
 ## v6.0.0-rc.1 — Japanese Native · Bản ứng viên phát hành
 
 - Rút thời gian chờ gợi ý tra cứu cục bộ từ 240 xuống 160 ms. Giữ quy trình nhập tiếng Nhật và thời gian chờ trước khi dịch tự động.

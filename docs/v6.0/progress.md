@@ -1,6 +1,13 @@
 # Tiến độ N5 Master Hub 6.0
 
-**Mốc hiện tại — Release Candidate 1.** Bản cơ sở v5.56.1 tại `5af430e` có cùng HTML với GitHub Pages. Tag cục bộ `baseline/v6.0-v5.56.1` trỏ tới mốc khôi phục. Nhánh phát triển `upgrade/v6.0-japanese-native`.
+**Mốc hiện tại — gói phát hành 6.0.0.** GitHub Pages đang phục vụ bản cơ sở v5.56.1 tại `5af430e`. Tag cục bộ `baseline/v6.0-v5.56.1` trỏ tới mốc khôi phục. Nhánh phát triển `upgrade/v6.0-japanese-native`.
+
+## Gói xem thử 6.0.0
+
+Đóng gói mã ứng dụng từ RC 1 với nhãn phát hành và cache riêng. Gói Windows chạy cục bộ tại cổng 3067 và dùng tiến độ thử trên trình duyệt. Việc phát hành lên GitHub Pages chờ quy trình duyệt PR và quyền ghi của kết nối. [Hồ sơ cập nhật và quay lại bản ổn định](release-candidate.md)
+
+- Chromium đạt 6/6 ca chọn lọc trên gói phát hành. Nâng cấp từ v5.56.1 bằng Chromium và từ RC 1 bằng WebKit giữ được bản sao lưu, phiên học, thiết lập và tra cứu ngoại tuyến.
+- Giải nén gói Windows và chạy máy chủ bằng Node.js trên Linux để đối chiếu HTML, cache worker và tuyến Cloud Sync mô phỏng. Đã xác nhận HTML công khai của GitHub Pages có cùng hàm băm với v5.56.1.
 
 ## Bản xem thử Release Candidate 1
 

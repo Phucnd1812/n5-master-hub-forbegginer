@@ -23,7 +23,7 @@ Chạy `node tools/preview-v6.cjs` và mở đường dẫn `/n5-master-hub-forb
 
 ## Biên nâng cấp và khôi phục
 
-Đây là bản pre-release `6.0.0-rc.1`, có mã cache riêng và giữ khóa, ID, hợp đồng Cloud Sync và bảng từ của v5.56.1. `personalization.pins` là trường tùy chọn trong JSON thủ công. Phép thử cùng origin đối chiếu dữ liệu trước và sau khi đổi phiên bản. Origin bản xem thử dùng tiến độ riêng của trình duyệt. Bản v5.56.1 đọc một chủ đề không nhận diện thành Classic và giữ các trường tùy chỉnh còn biết. [Quy trình nâng cấp và quay lại v5.56.1](release-candidate.md#nâng-cấp-và-quay-lại-v5561)
+Bản `6.0.0` có mã cache riêng và giữ khóa, ID, hợp đồng Cloud Sync và bảng từ của v5.56.1. `personalization.pins` là trường tùy chọn trong JSON thủ công. Phép thử cùng origin đối chiếu dữ liệu trước và sau khi đổi phiên bản. Origin bản xem thử dùng tiến độ riêng của trình duyệt. Bản v5.56.1 đọc một chủ đề không nhận diện thành Classic và giữ các trường tùy chỉnh còn biết. [Quy trình nâng cấp và quay lại v5.56.1](release-candidate.md#nâng-cấp-và-quay-lại-v5561)
 
 ## Ngữ cảnh trong tab
 
