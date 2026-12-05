@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.0.0-rc.1 — Japanese Native · Bản ứng viên phát hành
+
+- Rút thời gian chờ gợi ý tra cứu cục bộ từ 240 xuống 160 ms. Giữ quy trình nhập tiếng Nhật và thời gian chờ trước khi dịch tự động.
+- Giới hạn cập nhật biểu tượng khi thu gọn sidebar ở chính nút thu gọn. Giữ giao diện Flashcard đã duyệt ở Beta 1.
+- Kiểm tra nâng cấp, quay lại v5.56.1 và tra cứu ngoại tuyến trên dữ liệu thử. [Hồ sơ Release Candidate](docs/v6.0/release-candidate.md)
+
 ## v6.0.0-beta.1 — Japanese Native · Kiểm định trước phát hành
 
 - Flashcard giáo trình, cá nhân và phiên ôn dùng màu của chủ đề cho hai mặt thẻ, Kana, nhãn, nút nghe, điều hướng và phản hồi.

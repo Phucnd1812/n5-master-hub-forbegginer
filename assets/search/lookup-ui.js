@@ -1482,7 +1482,8 @@ export function createLookupUI(app) {
           const view=await getTranslationView();
           if (controller.signal.aborted || previewModel?.query!==query || !slot.isConnected) return;
           previewModel.translationSlot=slot;
-          view.inline(slot,{text:query,analysis:model.analysis,compact:true,initialDelay:560,settings});
+          // Preserve the pause before automatic translation when the local preview appears sooner.
+          view.inline(slot,{text:query,analysis:model.analysis,compact:true,initialDelay:640,settings});
         });
     } catch { /* An unavailable preview leaves the current study page intact. */ }
   }

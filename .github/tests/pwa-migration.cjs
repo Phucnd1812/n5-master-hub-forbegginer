@@ -44,11 +44,11 @@ async function measureOfflineLookup(page) {
 }
 
 async function checkUpgrade() {
-  if (!process.argv[2]) throw new Error('Provide a directory containing v5.56.1 or an earlier 6.0 alpha.');
+  if (!process.argv[2]) throw new Error('Provide a directory containing v5.56.1 or an earlier 6.0 alpha or beta.');
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
   const previousRelease=release(baseline);
-  assert(previousRelease==='5.56.1' || /^6\.0\.0-alpha\.\d+$/u.test(previousRelease),previousRelease);
+  assert(previousRelease==='5.56.1' || /^6\.0\.0-(?:alpha|beta)\.\d+$/u.test(previousRelease),previousRelease);
   const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
