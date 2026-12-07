@@ -87,3 +87,11 @@
 - `rememberNavigation` giữ ngữ cảnh trình bày trước khi rời trang. `restoreNavigation` dùng lại renderer và bộ lưu phiên hiện có. Giữ điểm số, dữ liệu đã chấm và hạn nộp ngoài lịch sử điều hướng. Bảng tra cứu dùng `suspendDetail` để giữ chuỗi bảng chi tiết trong cùng tab, có giới hạn để tránh giữ DOM quá nhiều. Nút Quay lại khôi phục ngữ cảnh và focus.
 - Studio đọc và lưu công cụ ghim bằng `n5Workspace`, dùng lại `n5_workspace_pins_v1`. Trường `personalization.pins` chỉ có trong bản sao lưu JSON thủ công. Tệp cũ thiếu trường này giữ công cụ ghim của thiết bị. Kiểm thử trả lại bản lưu cũ khi khôi phục bị gián đoạn và kiểm tra hồ sơ gửi lên Supabase để giữ nguyên cấu trúc.
 - Flashcard và các nút ôn dùng token trong `assets/ui/learning.css`. Khi đổi kiểu thẻ, kiểm tra hai mặt, Kana, công thức, nghĩa tiếng Việt, nút nghe, nút điều hướng, phản hồi và bản xem trước trên Washi/Ink, Classic và các chủ đề giữ lại. Dùng chữ và biểu tượng để phân biệt đánh giá. Giữ màu chữ/nền theo chủ đề, lang `ja`/`vi`, cỡ chữ, focus và mặt chưa lật có `inert`.
+
+## Language Intelligence v6.1
+
+- Đọc [hồ sơ v6.1](docs/v6.1/progress.md) trước khi thay đổi tra cứu câu hoặc vuốt bảng chi tiết. Giữ hai mốc so sánh về từ điển và tốc độ với `v6.0.0`.
+- Đối chiếu mục JMdict theo mã nguồn, chữ, cách đọc và nghĩa trong nguồn. Chỉ bổ sung `glosses.tsv` hoặc `kanji-vi.json` khi đã kiểm chứng. Cập nhật các gói sinh tự động và chạy kiểm kê theo hướng dẫn trong `docs/v6.1`.
+- Quy tắc phân tích dùng cấu trúc và ngữ cảnh. Mỗi mẫu mới cần câu khác ngoài ví dụ đặc tả và trường hợp thiếu căn cứ. Nếu thay đổi kết quả dịch của quy tắc, tăng phiên bản quy tắc và kiểm tra lịch sử, dấu đã lưu và đường dịch ngoại tuyến.
+- Dùng bộ nhận cử chỉ chung trong `assets/ui/sheet-gesture.js` cho các bảng tra cứu mobile. Kiểm tra đóng từng lớp, khôi phục focus, chuyển giữa kéo và cuộn, giảm chuyển động và Side Panel desktop trên Chromium và WebKit.
+- Brand mới cần tài nguyên do Product Owner duyệt. Giữ định danh và phạm vi cài đặt PWA khi cập nhật icon. Giữ cache gói từ điển qua bản nâng cấp, kể cả URL phiên bản cũ cần đọc khi mất mạng.

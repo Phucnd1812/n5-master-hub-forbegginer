@@ -198,7 +198,8 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
 
   function addWord(ref,weight,spellings = [],extraRoman = []) {
     const {lemma} = ref;
-    if (!lemma.jp || lemma.jp.length > 36 || /Tên riêng|Romanization|Ký tự|Phụ tố|Tiền tố|Hậu tố/i.test(lemma.pos)) return;
+    if (!lemma.jp || lemma.jp.length > 36 || /[（(](?:Adv|Adj|N|V)\.$/iu.test(lemma.jp) ||
+        /Tên riêng|Romanization|Ký tự|Phụ tố|Tiền tố|Hậu tố/i.test(lemma.pos)) return;
     const signature = lemma.jp + ':' + lemma.kana;
     const token = {kind:'word',jp:lemma.jp,kana:lemma.kana,romaji:lemma.romaji,id:lemma.id,pos:lemma.pos,vi:lemma.vi,
       signature,ref,weight};
@@ -297,6 +298,9 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
       const sense=senseAt(parts,i);
       if (sense && sense.candidate!==part) part={...sense.candidate,text:part.text,candidates:part.candidates};
       let grammar = part.grammar;
+      const terminalNo=part.jp==='の' && part.kind==='function' && (parts[i-1]?.form || parts[i-1]?.jp==='だ') &&
+        parts.slice(i+1).every(token=>token.kind==='punct') && /[?？]\s*$/u.test(original);
+      if (terminalNo) grammar='question-no';
       if (part.jp === 'から' && parts[i - 1]?.form?.key === 'te') grammar = 'te-kara';
       else if (part.jp === 'から' && parts[i - 1]?.ref?.lemma.group) grammar = 'compare:reasons';
       else if (part.jp === 'が' && parts[i - 1]?.form) grammar = '';
@@ -308,12 +312,14 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
         !(part.form && !candidate.form && !candidate.ref.lemma.group && candidate.jp===part.jp && candidate.kana===part.kana) &&
         (!HAS_HAN.test(part.text) || candidate.written === part.written ||
           candidate.ref.lemma.jp === part.ref.lemma.jp)).slice(0, PREVIEW_ALTERNATIVES);
-      for (const option of options) if (option.form?.grammar) detections.add(option.form.grammar);
+      // A phrase sense resolves the main reading. Keep alternative forms in the word detail.
+      if (!sense) for (const option of options) if (option.form?.grammar) detections.add(option.form.grammar);
       const form = part.form ? describeForm(part.ref.lemma,part.ref.forms,part.form.key) : null;
       return {
-        kind:part.kind, text:part.text, jp:part.jp, kana:part.kana, romaji:part.romaji ?? form?.romaji, vi:sense?.meaning || part.vi,
+        kind:part.kind, text:part.text, jp:part.jp, kana:part.kana, romaji:part.romaji ?? form?.romaji,
+        vi:terminalNo?'Hỏi thân mật, thường muốn biết tình huống hoặc lý do.':sense?.meaning || part.vi,
         pos:part.pos, id:part.id, grammar, ending:part.form?.ending,
-        role:part.kind === 'function' ? grammarForPart(part, parts, i) : '',
+        role:terminalNo?'Kết thúc câu hỏi thân mật.':part.kind === 'function' ? grammarForPart(part, parts, i) : '',
         lemma:part.ref?.lemma,
         form, ...(sense ? {sense:{phrase:sense.phrase,meaning:sense.meaning,source:sense.source}} : {}),
         alternatives:options.map(candidate => ({
@@ -325,9 +331,15 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
     if (detections.has('te-kara') && wordCount > 1) notes.push('Vế có ～てから nêu hành động trước. Vị ngữ ở vế sau nêu hành động tiếp theo.');
     if (detections.has('tara') || detections.has('ba')) notes.push('Vế điều kiện đặt mốc cho kết quả hoặc hành động ở vế còn lại.');
     if (detections.has('compare:state')) notes.push('Vて theo sau bởi ある có thể mô tả kết quả của việc đã làm có chủ ý. Cần xem động từ và hoàn cảnh để xác nhận.');
-    const phrases = wordCount > 1 || parts.some(part => part.kind === 'function') ? collectPhrases(publicParts) : [];
     const patterns=collectPatterns(publicParts);
+    const phrases = wordCount > 1 || parts.some(part => part.kind === 'function') ? collectPhrases(publicParts,patterns) : [];
     for (const {id} of patterns) detections.add(id);
+    if (publicParts.some(part=>part.form?.key==='appearanceReason')) notes.push('～そうなので nêu lý do dựa trên dấu hiệu quan sát được, không khẳng định việc đó chắc chắn xảy ra.');
+    if (publicParts.some((part,index)=>part.form?.key==='prepareBa' &&
+      ['adjPast','adjPastPolite'].includes(publicParts[index+1]?.form?.key) && publicParts[index+1]?.lemma?.kana==='いい')) {
+      notes.push('～ておけばよかった bày tỏ tiếc vì đã không làm trước hoặc chuẩn bị sớm hơn.');
+    }
+    if (detections.has('question-no')) notes.push('～の？ là cách hỏi thân mật. Chủ thể và sắc thái chính xác tùy ngữ cảnh.');
     const subjectMayBeOmitted=phrases.some(phrase=>phrase.label==='Vị ngữ') &&
       !parts.some(part=>part.kind==='function' && ['は','が'].includes(part.jp));
     if (subjectMayBeOmitted) {
@@ -393,6 +405,7 @@ export function createSentenceAnalyzer(wordExamples = [], layer = false) {
 }
 
 const clauseForms={afterTe:'Hành động trước',before:'Hành động làm mốc',simultaneous:'Hành động đồng thời',
+  appearanceReason:'Nguyên nhân dựa trên dấu hiệu',prepareBa:'Điều kiện giả định',
   tara:'Điều kiện',ba:'Điều kiện'};
 const clauseWords={ので:'Nguyên nhân',のに:'Nhượng bộ',けれど:'Đối lập',けど:'Đối lập',ても:'Nhượng bộ'};
 

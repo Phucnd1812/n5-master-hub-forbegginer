@@ -8,6 +8,7 @@ import {loadingMarkup} from '../ui/loading.js';
 import {getMode} from '../translation/client.js';
 import {readReports,writeReports,buildReport,exportReports,mountQualityReport} from '../ui/quality-report.js';
 import {collocationsFor} from './context-senses.js';
+import {bindSheetGesture} from '../ui/sheet-gesture.js';
 
 const TYPES = {vocab:'Từ vựng', kanji:'Kanji', grammar:'Ngữ pháp', lesson:'Giáo trình'};
 const MATCH_LABELS = {
@@ -92,6 +93,7 @@ export function createLookupUI(app) {
   let dialog;
   let previousFocus;
   let resizeDetailSheet;
+  let resetSheetGesture;
   let frames = [];
   let composing = false;
   let dialogTimer;
@@ -188,15 +190,15 @@ export function createLookupUI(app) {
     </div>`;
   }
 
-  function sentencePanel(analysis,query,selected='overview') {
+  function sentencePanel(analysis,query,selected='overview',expanded=false) {
     const parts=analysis?.parts || [];
     const term=(part,index)=>part.lemma || part.grammar ?
       button('part',index,rubric(part.jp,part.kana),'class="n5-token '+tokenClass(part)+'"') :
       '<span lang="ja">'+esc(part.text || part.jp)+'</span>';
     const phrases=(analysis?.phrases || []).map(({label,indices,tentative,gloss})=>
-      '<div><strong>'+esc(label)+'</strong>'+(tentative?' <small>theo ngữ cảnh</small>':'')+
-      '<div>'+indices.map(index=>term(parts[index],index)).join('')+'</div>'+
-      (gloss?'<p>'+esc(gloss)+'</p>':'')+'</div>').join('');
+      '<div class="n5-insight-phrase"><div><strong>'+esc(label)+'</strong>'+(tentative?'<small>Tùy ngữ cảnh</small>':'')+
+      '</div><div>'+indices.map(index=>term(parts[index],index)).join('')+
+      (gloss?'<p>'+esc(gloss)+'</p>':'')+'</div></div>').join('');
     const grammarIds=analysis?.grammar || [];
     const patterns=(analysis?.patterns || []).reduce((map,pattern)=>map.set(pattern.id,pattern.indices),new Map());
     const patternIds=[...patterns.keys(),...grammarIds.filter(id=>!patterns.has(id))];
@@ -211,8 +213,9 @@ export function createLookupUI(app) {
     const forms=parts.map((part,index)=>part.form ?
       '<div>'+formSummary(part.form)+detailButton('part',index,'Xem từng bước chia')+'</div>':'').join('');
     const vocabulary=parts.map((part,index)=>part.kind==='word'?
-      '<article class="n5-result-surface" data-result-tone="vocab">'+term(part,index)+labelLine('',part.vi)+
-      labelLine('Từ loại',part.pos)+'</article>':'').join('');
+      '<div class="n5-insight-word">'+term(part,index)+'<div>'+labelLine('',part.vi || 'Chưa có nghĩa tiếng Việt trong kho.')+
+      (part.sense?labelLine('Cụm dùng theo ngữ cảnh',part.sense.phrase):'')+
+      '</div></div>':'').join('');
     const details=parts.map((part,index)=>part.kind==='punct'?'':part.kind==='unknown'?
       '<div class="n5-lookup-term"><span lang="ja">'+esc(part.text)+'</span><p>Chưa nhận diện</p></div>':
       '<div class="n5-lookup-term">'+term(part,index)+'<div>'+labelLine('Vai trò',part.role)+
@@ -220,22 +223,24 @@ export function createLookupUI(app) {
       (part.alternatives?.length?detailButton('part',index,'Xem cách phân tích khác'):'')+'</div></div>').join('');
     const clauses=(analysis?.clauses || []).map(({text,label})=>'<li><strong>'+esc(label)+'</strong> '+
       '<span lang="ja" data-n5-tappable tabindex="0">'+esc(text)+'</span></li>').join('');
-    const overview=phrases?'<div class="n5-lookup-phrases">'+phrases+'</div>':(parts.length?
+    const overview=phrases?'<div class="n5-lookup-phrases"><h3>Phân tích cụm từ</h3>'+phrases+'</div>':(parts.length?
       '<div class="n5-lookup-terms">'+parts.map(term).join('')+'</div>':'');
     const mainForm=parts.findLast(part=>part.form);
     const quickForm=mainForm ? formSummary(mainForm.form) +
       detailButton('part',parts.indexOf(mainForm),'Xem từng bước chia') : '';
     const sections={
-      overview:overview+quickForm+grammarShortcuts+'<div data-result-ai-overview></div>',
-      vocab:'<div class="n5-result-knowledge-grid">'+vocabulary+'</div><div data-result-ai-vocab></div>',
+      overview:overview+(quickForm?'<section class="n5-insight-forms"><h3>Từ gốc và dạng chia</h3>'+quickForm+'</section>':'')+
+        grammarShortcuts+'<div data-result-ai-overview></div>',
+      vocab:'<div class="n5-insight-lexicon">'+vocabulary+'</div><div data-result-ai-vocab></div>',
       grammar:(grammar?'<div class="n5-lookup-actions">'+grammar+'</div>':'')+
         '<div class="n5-result-knowledge-grid">'+forms+'</div><div data-result-ai-grammar></div>',
-      detail:'<div data-result-reading-detail>'+readingDifferences(sentenceReading(query,analysis))+'</div>'+
-        (clauses?'<section class="n5-lookup-card"><h3>Các mệnh đề nhận diện được</h3><ol>'+clauses+'</ol></section>':'')+
-        details+(analysis?.notes || []).map(note=>'<p class="n5-lookup-meta">'+esc(note)+'</p>').join('')+
+      detail:(analysis?.notes || []).map(note=>'<p class="n5-result-note">'+esc(note)+'</p>').join('')+
+        '<div data-result-reading-detail>'+readingDifferences(sentenceReading(query,analysis))+'</div>'+
+        '<details class="n5-insight-detail" data-insight-detail'+(expanded?' open':'')+'><summary>Cấu trúc và vai trò từng từ</summary>'+
+        (clauses?'<section><h3>Các mệnh đề nhận diện được</h3><ol>'+clauses+'</ol></section>':'')+details+'</details>'+
         '<div data-result-ai-detail></div>',
     };
-    return `<section class="n5-result-composite" data-lookup-analysis data-result-sentence="${esc(query)}">
+    return `<section class="n5-result-composite n5-insight" data-lookup-analysis data-result-sentence="${esc(query)}">
       <div data-n5-translation-slot>${sentenceHeader(sentenceReading(query,analysis),settings)}</div>
       <section class="n5-result-surface n5-result-knowledge">
         ${knowledgeTabs('Kiến thức liên quan',KNOWLEDGE_TABS.map(([key,label])=>[key,label,sections[key]]),selected)}
@@ -427,7 +432,8 @@ export function createLookupUI(app) {
     const rankedTypes = [...new Set(results.map(entry => entry.type))];
     const previous=rendered?.sentence;
     const selected=previous?.querySelector('[aria-selected="true"][data-result-tab]')?.dataset.resultTab;
-    const preview=sentence && ['all','sentence'].includes(filter) ? sentencePanel(analysis,query,selected) : '';
+    const preview=sentence && ['all','sentence'].includes(filter) ?
+      sentencePanel(analysis,query,selected,previous?.querySelector('[data-insight-detail]')?.open) : '';
     const legacy=expanded=>sentence?'':analysisPanel(analysis,expanded,results.length && !expanded?'':kanaSuggestion,query);
     const visible = filter === 'sentence' ? legacy(true) :
       filter === 'all' ? (lead?resultCard(lead,query):'') + legacy(false) + completionCards(model) +
@@ -676,33 +682,14 @@ export function createLookupUI(app) {
     </div>`;
     document.body.append(dialog);
     const handle=dialog.querySelector('.n5-sheet-grab');
-    let dragStart=null,dragged=false;
     function resizeSheet(expand) {
       dialog.toggleAttribute('data-expanded',expand);
       handle.setAttribute('aria-expanded',String(expand));
       handle.setAttribute('aria-label',expand?'Thu gọn chi tiết':'Mở rộng chi tiết');
     }
     resizeDetailSheet=resizeSheet;
-    handle.addEventListener('pointerdown',event=>{
-      if (!event.isPrimary || event.button!==0) return;
-      dragStart=event.clientY;
-      dragged=false;
-      if (event.isTrusted) handle.setPointerCapture(event.pointerId);
-    });
-    handle.addEventListener('pointerup',event=>{
-      if (dragStart===null) return;
-      const distance=event.clientY-dragStart;
-      dragStart=null;
-      if (Math.abs(distance)<42) return;
-      dragged=true;
-      if (distance>140 || distance>0 && !dialog.hasAttribute('data-expanded')) closeDetail();
-      else resizeSheet(distance<0);
-    });
-    handle.addEventListener('pointercancel',()=>{dragStart=null;dragged=false;});
-    handle.addEventListener('click',()=>{
-      if (!dragged) resizeSheet(!dialog.hasAttribute('data-expanded'));
-      dragged=false;
-    });
+    resetSheetGesture=bindSheetGesture({dialog,handle,content:dialog.querySelector('.n5-lookup-detail'),
+      dismiss:()=>{if (!backDetail()) closeDetail();},resize:resizeSheet});
     dialog.addEventListener('click', event => {
       const tab=event.target.closest('[data-result-tab]');
       if (tab) {selectKnowledge(tab);return;}
@@ -783,6 +770,7 @@ export function createLookupUI(app) {
     clearTimeout(dialogTimer);
     frames.at(-1)?.controller?.abort();
     frames=[];
+    resetSheetGesture();
     resizeDetailSheet(false);
     composing=false;
     const body=dialog.querySelector('.n5-lookup-detail');
@@ -798,6 +786,14 @@ export function createLookupUI(app) {
     if (!dialog?.open) return;
     dialog.close();
     resetDetail();
+  }
+
+  function backDetail() {
+    if (frames.length<2) return false;
+    clearTimeout(dialogTimer);
+    frames.pop().controller?.abort();
+    void showFrame(frames.at(-1));
+    return true;
   }
 
   function suspendDetail() {
@@ -868,7 +864,7 @@ export function createLookupUI(app) {
     dialog.querySelector('[data-lookup="detail-back"]').hidden = frames.length < 2;
     dialog.querySelector('[data-lookup="detail-appearance"]').hidden=frame.type==='palette';
     const search=dialog.querySelector('[data-dialog-search] input');
-    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge'].includes(frame.type));
+    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge','dialog-search'].includes(frame.type));
     if (search.value!==frame.input) search.value=frame.input;
     if (frame.elements) {
       title.textContent = frame.heading;
@@ -1293,9 +1289,7 @@ export function createLookupUI(app) {
       case 'form-result': openCompletion(frames.at(-1)?.model,value,control); break;
       case 'detail-close': closeDetail(); break;
       case 'detail-appearance': app.goModule('appearance'); break;
-      case 'detail-back':
-        if (frames.length > 1) { clearTimeout(dialogTimer);frames.pop().controller?.abort();showFrame(frames.at(-1)); }
-        break;
+      case 'detail-back': backDetail(); break;
       case 'audio': app.audio(value); break;
       case 'open-grammar': openDetail('grammar',value,control); break;
       case 'part':

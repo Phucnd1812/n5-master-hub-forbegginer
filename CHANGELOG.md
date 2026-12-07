@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.1.0-rc.1 — Language Intelligence & UX Refinement
+
+- Bổ sung nghĩa Việt cho 61 mục JMdict và nâng độ phủ nghĩa hoặc âm Hán Việt trong tập Kanji tham chiếu lên 79/79 ở N5 và 166/166 ở N4.
+- Phân tích mệnh đề bổ nghĩa, dự đoán với ～そう, tiếc nuối với ～ておけばよかった và câu hỏi thân mật kết thúc bằng の. Hiển thị bản dịch, cụm từ, dạng chia và đường dẫn ngữ pháp trong một cột đọc.
+- Cải thiện vuốt để đóng bảng tra cứu trên điện thoại. Bảng đi theo ngón tay, ưu tiên cuộn khi đang đọc và giữ truy vấn cùng ngữ cảnh khi quay lại.
+- Làm mới cache PWA và giữ đường đọc các gói từ điển đã lưu khi ngoại tuyến. [Hồ sơ ứng viên phát hành](docs/v6.1/progress.md)
+
 ## v6.0.0 — Japanese Native
 
 - Giao diện Washi Light và Ink Dark, thư viện học tiếng Nhật, tùy chỉnh cỡ chữ và chế độ Tập trung.

@@ -316,10 +316,19 @@
 [data-n5-tappable] rt { text-decoration: none; }
 
 @media (max-width: 767px) {
+  .n5-lookup-dialog[data-native-sheet] { translate: 0 var(--n5-sheet-offset,0px); }
+  .n5-lookup-dialog[data-native-sheet]::backdrop { opacity: var(--n5-lookup-shade,1); }
+  .n5-lookup-dialog[data-native-sheet] .n5-lookup-detail { overscroll-behavior-y: contain; }
+  .n5-lookup-dialog[data-native-sheet][data-sheet-motion] { animation: none; }
+  @media (prefers-reduced-motion:no-preference) {
+    .n5-lookup-dialog[data-sheet-motion=settle] { transition: translate 200ms cubic-bezier(.2,.8,.25,1.04); }
+    .n5-lookup-dialog[data-sheet-motion=exit] { transition: translate 200ms ease-in; }
+    .n5-lookup-dialog:is([data-sheet-motion=settle],[data-sheet-motion=exit])::backdrop { transition: opacity 200ms ease; }
+  }
   .n5-lookup-dialog[data-native-sheet] .n5-sheet-grab {
     display: grid;
     place-items: center;
-    min-height: 28px;
+    min-height: 44px;
     flex: none;
     touch-action: none;
     background: var(--n5-surface-soft);

@@ -181,5 +181,945 @@
     "Điểm, chấm",
     "ĐIỂM",
     []
+  ],
+  "悪": [
+    "xấu, tồi; điều ác",
+    "ÁC"
+  ],
+  "医": [
+    "y học; thầy thuốc",
+    "Y"
+  ],
+  "映": [
+    "phản chiếu; chiếu hình",
+    "ÁNH"
+  ],
+  "英": [
+    "nổi trội, anh tài; nước Anh",
+    "ANH"
+  ],
+  "屋": [
+    "nhà; cửa hàng, người buôn bán trong từ ghép",
+    "ỐC"
+  ],
+  "夏": [
+    "mùa hè",
+    "HẠ"
+  ],
+  "開": [
+    "mở; mở ra, khai mạc",
+    "KHAI"
+  ],
+  "漢": [
+    "Hán, Trung Hoa; chữ Hán trong từ ghép",
+    "HÁN"
+  ],
+  "起": [
+    "thức dậy, đứng dậy; bắt đầu",
+    "KHỞI"
+  ],
+  "究": [
+    "nghiên cứu, tìm hiểu đến cùng",
+    "CỨU"
+  ],
+  "去": [
+    "rời đi; đã qua",
+    "KHỨ"
+  ],
+  "強": [
+    "mạnh",
+    "CƯỜNG"
+  ],
+  "建": [
+    "xây dựng",
+    "KIẾN"
+  ],
+  "研": [
+    "mài; nghiên cứu",
+    "NGHIÊN"
+  ],
+  "公": [
+    "chung, công cộng; chính thức",
+    "CÔNG"
+  ],
+  "工": [
+    "thủ công; xây dựng, kỹ thuật",
+    "CÔNG"
+  ],
+  "広": [
+    "rộng, rộng rãi",
+    "QUẢNG"
+  ],
+  "考": [
+    "suy nghĩ; cân nhắc",
+    "KHẢO"
+  ],
+  "黒": [
+    "màu đen",
+    "HẮC"
+  ],
+  "作": [
+    "làm, tạo ra; tác phẩm",
+    "TÁC"
+  ],
+  "仕": [
+    "làm việc; phục vụ",
+    "SĨ"
+  ],
+  "使": [
+    "sử dụng; sai đi",
+    "SỬ"
+  ],
+  "始": [
+    "bắt đầu",
+    "THỦY"
+  ],
+  "姉": [
+    "chị gái",
+    "TỶ"
+  ],
+  "思": [
+    "suy nghĩ",
+    "TƯ"
+  ],
+  "止": [
+    "dừng lại; ngăn lại",
+    "CHỈ"
+  ],
+  "死": [
+    "chết; cái chết",
+    "TỬ"
+  ],
+  "私": [
+    "riêng, cá nhân; tôi",
+    "TƯ"
+  ],
+  "紙": [
+    "giấy",
+    "CHỈ"
+  ],
+  "室": [
+    "phòng, gian nhà",
+    "THẤT"
+  ],
+  "質": [
+    "chất, đặc tính; chất lượng",
+    "CHẤT"
+  ],
+  "写": [
+    "chép lại; chụp ảnh; mô tả",
+    "TẢ"
+  ],
+  "者": [
+    "người (trong từ ghép)",
+    "GIẢ"
+  ],
+  "主": [
+    "chủ, người đứng đầu; chính, chủ yếu",
+    "CHỦ"
+  ],
+  "終": [
+    "kết thúc; làm xong",
+    "CHUNG"
+  ],
+  "集": [
+    "tụ họp; thu thập",
+    "TẬP"
+  ],
+  "住": [
+    "sống, cư trú",
+    "TRÚ"
+  ],
+  "春": [
+    "mùa xuân",
+    "XUÂN"
+  ],
+  "真": [
+    "thật; sự thật",
+    "CHÂN"
+  ],
+  "図": [
+    "bản đồ, sơ đồ; hình vẽ",
+    "ĐỒ"
+  ],
+  "正": [
+    "đúng, chính xác; ngay thẳng",
+    "CHÍNH"
+  ],
+  "青": [
+    "màu xanh lam; có thể chỉ xanh lục theo cách dùng",
+    "THANH"
+  ],
+  "赤": [
+    "màu đỏ",
+    "XÍCH"
+  ],
+  "走": [
+    "chạy",
+    "TẨU"
+  ],
+  "送": [
+    "gửi; đưa đi, tiễn",
+    "TỐNG"
+  ],
+  "代": [
+    "thay thế; đời, thế hệ",
+    "ĐẠI"
+  ],
+  "台": [
+    "bệ, giá đỡ; lượng từ đếm máy móc và xe",
+    "ĐÀI"
+  ],
+  "注": [
+    "rót, đổ vào; chú ý (trong từ ghép)",
+    "CHÚ"
+  ],
+  "鳥": [
+    "chim",
+    "ĐIỂU"
+  ],
+  "弟": [
+    "em trai",
+    "ĐỆ"
+  ],
+  "天": [
+    "trời, bầu trời; thuộc trời",
+    "THIÊN"
+  ],
+  "冬": [
+    "mùa đông",
+    "ĐÔNG"
+  ],
+  "堂": [
+    "sảnh, hội trường",
+    "ĐƯỜNG"
+  ],
+  "特": [
+    "đặc biệt, riêng biệt",
+    "ĐẶC"
+  ],
+  "品": [
+    "hàng hóa, vật phẩm; phẩm chất",
+    "PHẨM"
+  ],
+  "風": [
+    "gió; phong cách",
+    "PHONG"
+  ],
+  "服": [
+    "quần áo; tuân theo",
+    "PHỤC"
+  ],
+  "勉": [
+    "cố gắng, gắng sức",
+    "MIỄN"
+  ],
+  "妹": [
+    "em gái",
+    "MUỘI"
+  ],
+  "味": [
+    "mùi vị, hương vị",
+    "VỊ"
+  ],
+  "野": [
+    "đồng, vùng hoang; hoang dã",
+    "DÃ"
+  ],
+  "有": [
+    "có; tồn tại",
+    "HỮU"
+  ],
+  "洋": [
+    "đại dương; phương Tây (trong từ ghép)",
+    "DƯƠNG"
+  ],
+  "用": [
+    "dùng, sử dụng; việc cần làm",
+    "DỤNG"
+  ],
+  "力": [
+    "sức lực, năng lực",
+    "LỰC"
+  ],
+  "安": [
+    "Rẻ",
+    "AN"
+  ],
+  "以": [
+    "Từ ~ trở đi; lấy ~ làm mốc",
+    "DĨ"
+  ],
+  "意": [
+    "Ý; ý nghĩ",
+    "Ý"
+  ],
+  "一": [
+    "Một",
+    "NHẤT"
+  ],
+  "員": [
+    "Nhân viên; thành viên",
+    "VIÊN"
+  ],
+  "飲": [
+    "Uống",
+    "ẨM"
+  ],
+  "院": [
+    "Cơ sở; viện; học viện",
+    "VIỆN"
+  ],
+  "右": [
+    "Bên phải",
+    "HỮU"
+  ],
+  "雨": [
+    "Mưa",
+    "VŨ"
+  ],
+  "運": [
+    "Vận chuyển",
+    "VẬN"
+  ],
+  "駅": [
+    "Nhà ga",
+    "DỊCH"
+  ],
+  "円": [
+    "Yên",
+    "VIÊN"
+  ],
+  "音": [
+    "Âm thanh",
+    "ÂM"
+  ],
+  "下": [
+    "Dưới, bên dưới",
+    "HẠ"
+  ],
+  "何": [
+    "Cái gì",
+    "HÀ"
+  ],
+  "家": [
+    "Nhà; gia đình; chuyên gia",
+    "GIA"
+  ],
+  "歌": [
+    "Bài hát",
+    "CA"
+  ],
+  "火": [
+    "Lửa",
+    "HỎA"
+  ],
+  "花": [
+    "Hoa",
+    "HOA"
+  ],
+  "画": [
+    "Phim (ảnh)",
+    "HỌA"
+  ],
+  "会": [
+    "Gặp",
+    "HỘI"
+  ],
+  "海": [
+    "Biển",
+    "HẢI"
+  ],
+  "界": [
+    "Thế giới",
+    "GIỚI"
+  ],
+  "外": [
+    "Bên ngoài",
+    "NGOẠI"
+  ],
+  "学": [
+    "Du học sinh",
+    "HỌC"
+  ],
+  "楽": [
+    "Vui; âm nhạc; dễ chịu",
+    "LẠC/NHẠC"
+  ],
+  "間": [
+    "Ở giữa",
+    "GIAN"
+  ],
+  "館": [
+    "Tòa nhà; quán; nơi công cộng",
+    "QUÁN"
+  ],
+  "帰": [
+    "Về, trở về (nhà)",
+    "QUY"
+  ],
+  "気": [
+    "Thời tiết",
+    "KHÍ"
+  ],
+  "休": [
+    "Nghỉ, vắng mặt",
+    "HƯU"
+  ],
+  "牛": [
+    "Con bò",
+    "NGƯU"
+  ],
+  "魚": [
+    "Cá",
+    "NGƯ"
+  ],
+  "京": [
+    "Kyoto",
+    "KINH"
+  ],
+  "教": [
+    "Dạy; chỉ; tôn giáo",
+    "GIÁO"
+  ],
+  "業": [
+    "Nghề nghiệp",
+    "NGHIỆP"
+  ],
+  "近": [
+    "Gần",
+    "CẬN"
+  ],
+  "金": [
+    "Tiền",
+    "KIM"
+  ],
+  "銀": [
+    "Ngân hàng",
+    "NGÂN"
+  ],
+  "九": [
+    "Chín",
+    "CỬU"
+  ],
+  "空": [
+    "Trống; bầu trời",
+    "KHÔNG"
+  ],
+  "兄": [
+    "Anh trai (mình)",
+    "HUYNH"
+  ],
+  "計": [
+    "Đo; tính; kế hoạch",
+    "KẾ"
+  ],
+  "月": [
+    "Mặt trăng",
+    "NGUYỆT"
+  ],
+  "犬": [
+    "Con chó",
+    "KHUYỂN"
+  ],
+  "験": [
+    "Kiểm tra; trải nghiệm",
+    "NGHIỆM"
+  ],
+  "元": [
+    "Khỏe mạnh",
+    "NGUYÊN"
+  ],
+  "言": [
+    "Nói",
+    "NGÔN"
+  ],
+  "古": [
+    "Cũ",
+    "CỔ"
+  ],
+  "五": [
+    "Năm",
+    "NGŨ"
+  ],
+  "午": [
+    "Sáng (trước 12h)",
+    "NGỌ"
+  ],
+  "後": [
+    "Buổi chiều",
+    "HẬU"
+  ],
+  "口": [
+    "Miệng",
+    "KHẨU"
+  ],
+  "校": [
+    "Trường học",
+    "HIỆU"
+  ],
+  "行": [
+    "Đi",
+    "HÀNH"
+  ],
+  "高": [
+    "Cao; đắt",
+    "CAO"
+  ],
+  "国": [
+    "Đất nước; quốc gia",
+    "QUỐC"
+  ],
+  "今": [
+    "Bây giờ",
+    "KIM"
+  ],
+  "左": [
+    "Bên trái",
+    "TẢ"
+  ],
+  "三": [
+    "Ba",
+    "TAM"
+  ],
+  "山": [
+    "Núi",
+    "SƠN"
+  ],
+  "四": [
+    "Bốn",
+    "TỨ"
+  ],
+  "子": [
+    "Con trai",
+    "TỬ"
+  ],
+  "試": [
+    "Thử; kiểm tra",
+    "THÍ"
+  ],
+  "事": [
+    "Việc; chuyện; sự việc",
+    "SỰ"
+  ],
+  "字": [
+    "Chữ Hán",
+    "TỰ"
+  ],
+  "持": [
+    "Cầm; mang; có",
+    "TRÌ"
+  ],
+  "時": [
+    "Đồng hồ",
+    "THỜI"
+  ],
+  "自": [
+    "Xe đạp",
+    "TỰ"
+  ],
+  "七": [
+    "Bảy",
+    "THẤT"
+  ],
+  "社": [
+    "Xã hội",
+    "XÃ"
+  ],
+  "車": [
+    "Xe ô tô",
+    "XA"
+  ],
+  "借": [
+    "Mượn",
+    "TÁ"
+  ],
+  "手": [
+    "Tay",
+    "THỦ"
+  ],
+  "秋": [
+    "Mùa thu",
+    "THU"
+  ],
+  "習": [
+    "Học; luyện tập",
+    "TẬP"
+  ],
+  "週": [
+    "Tuần",
+    "CHU"
+  ],
+  "十": [
+    "Mười",
+    "THẬP"
+  ],
+  "重": [
+    "Nặng",
+    "TRỌNG"
+  ],
+  "出": [
+    "Xuất hiện, ra khỏi",
+    "XUẤT"
+  ],
+  "女": [
+    "Cô gái",
+    "NỮ"
+  ],
+  "小": [
+    "Nhỏ, bé",
+    "TIỂU"
+  ],
+  "少": [
+    "Một chút",
+    "THIỂU"
+  ],
+  "上": [
+    "Trên, bên trên",
+    "THƯỢNG"
+  ],
+  "場": [
+    "Nơi chốn; địa điểm",
+    "TRÀNG"
+  ],
+  "色": [
+    "Màu sắc",
+    "SẮC"
+  ],
+  "心": [
+    "Trái tim; tâm trạng",
+    "TÂM"
+  ],
+  "新": [
+    "Mới",
+    "TÂN"
+  ],
+  "人": [
+    "Người",
+    "NHÂN"
+  ],
+  "水": [
+    "Nước",
+    "THỦY"
+  ],
+  "世": [
+    "Thế giới; đời; thế hệ",
+    "THẾ"
+  ],
+  "生": [
+    "Nghệ thuật cắm hoa",
+    "SINH"
+  ],
+  "西": [
+    "Hướng Tây",
+    "TÂY"
+  ],
+  "切": [
+    "Cắt; hết; thân thiết",
+    "THIẾT"
+  ],
+  "先": [
+    "Giáo viên",
+    "TIÊN"
+  ],
+  "千": [
+    "2,000",
+    "THIÊN"
+  ],
+  "川": [
+    "Sông",
+    "XUYÊN"
+  ],
+  "前": [
+    "Phía trước",
+    "TIỀN"
+  ],
+  "早": [
+    "Sớm",
+    "TẢO"
+  ],
+  "足": [
+    "Cái chân",
+    "TÚC"
+  ],
+  "族": [
+    "Gia đình",
+    "TỘC"
+  ],
+  "多": [
+    "Nhiều",
+    "ĐA"
+  ],
+  "体": [
+    "Cơ thể",
+    "THỂ"
+  ],
+  "待": [
+    "Chờ, đợi",
+    "ĐÃI"
+  ],
+  "貸": [
+    "Cho mượn",
+    "THẢI"
+  ],
+  "大": [
+    "To, lớn",
+    "ĐẠI"
+  ],
+  "題": [
+    "Chủ đề; đề bài",
+    "ĐỀ"
+  ],
+  "男": [
+    "Cậu bé",
+    "NAM"
+  ],
+  "地": [
+    "Đất; mặt đất; địa phương",
+    "ĐỊA"
+  ],
+  "茶": [
+    "Trà",
+    "TRÀ"
+  ],
+  "中": [
+    "Ở giữa, bên trong",
+    "TRUNG"
+  ],
+  "昼": [
+    "Buổi trưa; ban ngày",
+    "TRÚ"
+  ],
+  "朝": [
+    "Buổi sáng",
+    "TRIỀU"
+  ],
+  "町": [
+    "Thành phố",
+    "ĐINH"
+  ],
+  "長": [
+    "Dài",
+    "TRƯỜNG"
+  ],
+  "通": [
+    "Qua; thông",
+    "THÔNG"
+  ],
+  "店": [
+    "Cửa hàng; tiệm",
+    "ĐIẾM"
+  ],
+  "転": [
+    "Lăn; chuyển",
+    "CHUYỂN"
+  ],
+  "田": [
+    "Ruộng (lúa)",
+    "ĐIỀN"
+  ],
+  "電": [
+    "Điện, bóng đèn",
+    "ĐIỆN"
+  ],
+  "度": [
+    "Mức; lần; độ",
+    "ĐỘ"
+  ],
+  "土": [
+    "Thứ Bảy",
+    "THỔ"
+  ],
+  "東": [
+    "Hướng Đông",
+    "ĐÔNG"
+  ],
+  "答": [
+    "Trả lời",
+    "ĐÁP"
+  ],
+  "動": [
+    "Chuyển động; di chuyển",
+    "ĐỘNG"
+  ],
+  "同": [
+    "Giống nhau",
+    "ĐỒNG"
+  ],
+  "道": [
+    "Đường; con đường; đạo",
+    "ĐẠO"
+  ],
+  "読": [
+    "Đọc",
+    "ĐỘC"
+  ],
+  "南": [
+    "Hướng Nam",
+    "NAM"
+  ],
+  "二": [
+    "Hai",
+    "NHỊ"
+  ],
+  "肉": [
+    "Thịt",
+    "NHỤC"
+  ],
+  "日": [
+    "Ngày của mẹ",
+    "NHẬT"
+  ],
+  "入": [
+    "Cho vào, bật (điện, công tắc)",
+    "NHẬP"
+  ],
+  "年": [
+    "Năm ～",
+    "NIÊN"
+  ],
+  "買": [
+    "Mua",
+    "MÃI"
+  ],
+  "売": [
+    "Quầy bán hàng",
+    "MẠI"
+  ],
+  "白": [
+    "Màu trắng",
+    "BẠCH"
+  ],
+  "八": [
+    "Tám",
+    "BÁT"
+  ],
+  "発": [
+    "Xuất phát; phát ra",
+    "PHÁT"
+  ],
+  "半": [
+    "Một nửa, nửa phần",
+    "BÁN"
+  ],
+  "飯": [
+    "Bữa sáng",
+    "PHẠN"
+  ],
+  "百": [
+    "100",
+    "BÁCH"
+  ],
+  "病": [
+    "Bệnh, ốm",
+    "BỆNH"
+  ],
+  "不": [
+    "Sự bất tiện",
+    "BẤT"
+  ],
+  "父": [
+    "Bố (mình)",
+    "PHỤ"
+  ],
+  "物": [
+    "Đồ vật",
+    "VẬT"
+  ],
+  "文": [
+    "Văn; câu; chữ nghĩa",
+    "VĂN"
+  ],
+  "歩": [
+    "Đi bộ; bước đi",
+    "BỘ"
+  ],
+  "母": [
+    "Mẹ (mình)",
+    "MẪU"
+  ],
+  "方": [
+    "Ngài ấy, vị ấy",
+    "PHƯƠNG"
+  ],
+  "北": [
+    "Hướng Bắc",
+    "BẮC"
+  ],
+  "本": [
+    "Nhật Bản",
+    "BẢN"
+  ],
+  "毎": [
+    "Mỗi sáng",
+    "MỖI"
+  ],
+  "万": [
+    "1 vạn = 10,000",
+    "VẠN"
+  ],
+  "名": [
+    "Tên",
+    "DANH"
+  ],
+  "明": [
+    "Sáng",
+    "MINH"
+  ],
+  "木": [
+    "Cây",
+    "MỘC"
+  ],
+  "目": [
+    "Đồng hồ báo thức",
+    "MỤC"
+  ],
+  "問": [
+    "Hỏi",
+    "VẤN"
+  ],
+  "夜": [
+    "Ban đêm; buổi tối",
+    "DẠ"
+  ],
+  "友": [
+    "Bạn bè",
+    "HỮU"
+  ],
+  "夕": [
+    "Chiều tối",
+    "TỊCH"
+  ],
+  "曜": [
+    "Ngày trong tuần",
+    "DIỆU"
+  ],
+  "来": [
+    "Mang đến",
+    "LAI"
+  ],
+  "理": [
+    "Lẽ; nguyên lý",
+    "LÝ"
+  ],
+  "立": [
+    "Đứng",
+    "LẬP"
+  ],
+  "旅": [
+    "Du lịch",
+    "LỮ"
+  ],
+  "料": [
+    "Nguyên liệu; phí",
+    "LIỆU"
+  ],
+  "六": [
+    "Sáu",
+    "LỤC"
+  ],
+  "話": [
+    "Nói chuyện",
+    "THOẠI"
   ]
 }

@@ -1,6 +1,15 @@
 // Authored examples for the existing lessons. Kana preserves the particle's
 // written form. Each answer keeps the social action and its register explicit.
 export const QUESTION_SETS = [
+  [['question-no'],'Xác nhận đã tới nơi','đóng',
+    ['もう着いたの？','もうついたの？','Đến rồi à?'],
+    'Dùng うん hoặc ううん trong hội thoại thân mật. まだ着いてない cho biết người nói vẫn chưa đến.',
+    [['Đã đến','うん、もう着いたよ。','うん、もうついたよ。','Ừ, đến rồi.'],
+     ['Chưa đến','ううん、まだ着いてない。','ううん、まだついてない。','Chưa, vẫn chưa đến.']]],
+  [['question-no'],'Hỏi nơi người nghe sẽ đến','mở',
+    ['どこに行くの？','どこにいくの？','Đi đâu vậy?'],
+    'Trả lời bằng nơi đến với に hoặc へ. Khi địa điểm đủ rõ, có thể đáp ngắn bằng tên địa điểm.',
+    [['Nói điểm đến','駅に行くよ。','えきにいくよ。','Mình đi ra ga.']]],
   [['relative-clause'],'Hỏi về người được mô tả','đóng',
     ['明日来る人を知っていますか。','あしたくるひとをしっていますか。','Bạn có biết người sẽ đến ngày mai không?'],
     '明日来る bổ nghĩa cho 人. Câu hỏi chính là 知っていますか, nên câu trả lời ngắn xác nhận việc biết người ấy.',

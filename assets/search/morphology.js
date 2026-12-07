@@ -96,6 +96,8 @@ const FORM_LABELS = {
   permitQuestion:'Xin phép ～てもいいですか', optional:'Không bắt buộc ～なくてもいい',
   prepare:'Chuẩn bị trước ～ておく', preparePolite:'Chuẩn bị trước, lịch sự ～ておきます',
   preparePast:'Đã làm trước ～ておいた',
+  prepareBa:'Điều kiện với hành động chuẩn bị ～ておけば',
+  appearance:'Dự đoán từ dấu hiệu ～そう', appearanceReason:'Lý do dựa trên dấu hiệu ～そうなので',
   finish:'Hoàn tất hoặc tiếc nuối ～てしまう', finishPast:'Hoàn tất hoặc tiếc nuối, quá khứ ～てしまった',
   finishPolite:'Hoàn tất hoặc tiếc nuối, lịch sự ～てしまいます',
   finishPolitePast:'Hoàn tất hoặc tiếc nuối, lịch sự quá khứ ～てしまいました',
@@ -150,7 +152,8 @@ const FORM_GRAMMAR = {
   dutyNakute:'obligation', dutyNakutePolite:'obligation',
   negativeNakya:'g11b_5', dutyNakya:'g11b_6',
   negativeDe:'compare:negative-connect', negativeTe:'compare:negative-connect', causativePassiveShort:'causative-passive',
-  prepare:'te-oku', preparePast:'te-oku', finish:'te-shimau', finishPast:'te-shimau', finishShort:'te-shimau', finishShortPast:'te-shimau',
+  prepare:'te-oku', preparePast:'te-oku', prepareBa:'te-oku', appearance:'verb-appearance', appearanceReason:'verb-appearance',
+  finish:'te-shimau', finishPast:'te-shimau', finishShort:'te-shimau', finishShortPast:'te-shimau',
   continue:'verb-continue', continueProgressive:'verb-continue',
   receiveFavorPast:'g13b_7', passiveProgressive:'passive',
   permit:'permission', permitShort:'permission', permitPolite:'permission', permitQuestion:'permission', optional:'optional', optionalPolite:'optional',
@@ -341,6 +344,9 @@ export function generateForms(lemma,{basic=false}={}) {
   attach('prepare','te','おく','Thêm おく sau thể て để nói làm trước hoặc giữ nguyên trạng thái.');
   replace('preparePolite','prepare',1,'きます','おく là động từ nhóm I. Đổi く thành き rồi thêm ます.');
   replace('preparePast','prepare',1,'いた','Chia おく sang quá khứ おいた.');
+  replace('prepareBa','prepare',1,'けば','Chia おく sang thể điều kiện おけば để nói nếu đã làm trước.','ておけば');
+  attach('appearance','stem','そう','Thêm そう vào thân trước ます để dự đoán hành động từ dấu hiệu.','そう','そう');
+  attach('appearanceReason','appearance','なので','Thêm なので sau そう để nêu lý do dựa trên nhận định.','なので','そうなので');
   attach('finish','te','しまう','Thêm しまう sau thể て để nói làm xong hoặc nêu kết quả đáng tiếc.');
   replace('finishPast','finish',1,'った','Chia しまう sang quá khứ しまった.');
   replace('finishPolite','finish',1,'います','Chia しまう sang thể lịch sự しまいます.');
