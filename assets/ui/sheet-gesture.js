@@ -1,7 +1,6 @@
 export function bindSheetGesture({dialog,handle,content,dismiss,resize}) {
   const mobile=matchMedia('(max-width: 767px)');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const root=document.documentElement;
   let gesture, timer, frame, offset=0, height=1, suppressClickUntil=0;
 
   function reset() {
@@ -12,7 +11,7 @@ export function bindSheetGesture({dialog,handle,content,dismiss,resize}) {
     offset=0;
     dialog.removeAttribute('data-sheet-motion');
     dialog.style.removeProperty('--n5-sheet-offset');
-    root.style.removeProperty('--n5-lookup-shade');
+    dialog.style.removeProperty('--n5-lookup-shade');
   }
 
   const available=()=>dialog.open && mobile.matches && dialog.hasAttribute('data-native-sheet') && !timer;
@@ -26,7 +25,7 @@ export function bindSheetGesture({dialog,handle,content,dismiss,resize}) {
     cancelAnimationFrame(frame);
     frame=requestAnimationFrame(()=>{
       dialog.style.setProperty('--n5-sheet-offset',offset+'px');
-      root.style.setProperty('--n5-lookup-shade',String(Math.max(0,1-offset/height)));
+      dialog.style.setProperty('--n5-lookup-shade',String(Math.max(0,1-offset/height)));
     });
   }
 
