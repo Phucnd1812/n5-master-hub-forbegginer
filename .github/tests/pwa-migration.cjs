@@ -48,7 +48,7 @@ async function checkUpgrade() {
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
   const previousRelease=release(baseline);
-  assert(previousRelease==='5.56.1' || /^6\.0\.0-(?:alpha|beta|rc)\.\d+$/u.test(previousRelease),previousRelease);
+  assert(previousRelease==='5.56.1' || /^6\.0\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
   const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
@@ -145,6 +145,10 @@ async function checkUpgrade() {
     const candidateOfflineMs = await measureOfflineLookup(page);
     const retainedShard=await page.evaluate(path=>fetch(path+'?v=3').then(response=>response.text()),shard);
     assert.equal(retainedShard,previousShard);
+    if (current.startsWith('6.1.') && !previousRelease.startsWith('6.1.')) {
+      const fallback=await page.evaluate(path=>fetch(path+'?v=4').then(response=>response.text()),shard);
+      assert.equal(fallback,previousShard);
+    }
     assert.deepEqual(await snapshot(page),{...afterExam,data:{...afterExam.data,uiEffects:'balanced'}});
     assert.equal(await page.locator('html').getAttribute('data-n5-effect-mode'),'balanced');
     const input = page.locator('#globalSearchInput');

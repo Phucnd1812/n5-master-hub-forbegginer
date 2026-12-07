@@ -64,6 +64,41 @@ test('sentence grammar links follow recognized modifiers and negative progressiv
   assert.deepEqual(await marked('まだです。宿題をしていません。'),{});
 });
 
+test('6.1 derives readings and translations for new sentence combinations',async ()=>{
+  const cases=[
+    ['昨日買った本をまだ読んでいません。','mada-teinai',/vẫn chưa đọc.*mua hôm qua/iu],
+    ['薬を飲んでから寝なければなりません。','obligation',/sau khi uống thuốc.*phải đi ngủ/iu],
+    ['日本へ行ったことがあります。','experience',/từng đi Nhật Bản/iu],
+    ['雨が降りそうなので、傘を持っていきます。','verb-appearance',/sắp mưa.*mang theo ô/iu],
+    ['もっと早く勉強を始めておけばよかったです。','te-oku',/giá mà.*bắt đầu.*sớm hơn/iu],
+    ['もう帰っちゃったの？','question-no',/về rồi à/iu],
+    ['何してるの？','question-no',/đang làm gì vậy/iu],
+    ['雪が降りそうなので、駅まで歩きます。','verb-appearance',/tuyết rơi.*đi bộ đến nhà ga/iu],
+    ['もう食べちゃったの？','question-no',/ăn rồi à/iu],
+    ['何読んでるの？','question-no',/đang đọc gì vậy/iu],
+    ['さっき借りた雑誌をまだ返していません。','relative-clause',/chưa trả lại tạp chí.*mượn lúc nãy/iu],
+  ];
+  for (const [jp,grammar,vi] of cases) {
+    const {analysis}=await engine.search(jp);
+    assert.equal(analysis?.coverage,1,jp);
+    assert(analysis.grammar.includes(grammar),jp);
+    assert(analysis.readings && !analysis.readings.includes('[…]'),jp);
+    assert.match(rules.localTranslation(jp,'ja-vi',analysis)?.translatedText || '',vi,jp);
+  }
+  const {analysis}=await engine.search('もっと早く勉強を始めておけばよかったです。');
+  assert.deepEqual(analysis.parts.find(part=>part.form?.key==='prepareBa').form.steps.map(step=>step.jp),
+    ['始める','始めて','始めておく','始めておけば']);
+  assert.match(rules.localTranslation(analysis.original,'ja-vi',analysis).literalTranslation,/nếu.*thì tốt rồi/iu);
+  const {analysis:relative}=await engine.search('昨日買った本をまだ読んでいません。');
+  const clause=relative.phrases.find(phrase=>phrase.label==='Mệnh đề bổ nghĩa danh từ');
+  assert.deepEqual(clause.indices.map(index=>relative.parts[index].jp),['昨日','買った','本']);
+  const {analysis:call}=await engine.search('電話をかける');
+  assert(call.parts.some(part=>part.sense?.meaning==='gọi điện thoại'));
+  assert(!call.grammar.includes('potential'));
+  const {analysis:unknown}=await engine.search('未登録語'.repeat(70)+'を調べています。');
+  assert(unknown && rules.localTranslation(unknown.original,'ja-vi',unknown)==null);
+});
+
 test('advanced conjugation finds the root, ordered transformations and alternative voices',async ()=>{
   const cases=[
     ['食べさせられました','食べる','causativePassivePolitePast'],['行かなければならない','行く','duty'],
@@ -294,7 +329,6 @@ test('conversation and causal meaning survive offline, with ambiguous sentences 
   for (const jp of [
     '雨が降りそうだったので、出かける前に傘を持っていくことにしました。',
     '昨日先生に勧められた本を読んでみました。',
-    'もっと早く勉強を始めておけばよかったです。',
     '日本語が上手になったからといって、勉強をやめるわけにはいきません。',
   ]) {
     const {analysis}=await engine.search(jp);

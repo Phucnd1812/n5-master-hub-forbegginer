@@ -1,6 +1,6 @@
 import {HAS_JAPANESE,fold,hiragana,japaneseKey,romanize} from '../search/text.js';
 
-export const RULE_VERSION = 'rules-3';
+export const RULE_VERSION = 'rules-4';
 const subjectWords = new Map(Object.entries({
   私:'tôi',私たち:'chúng tôi',僕:'tôi',彼:'anh ấy',彼女:'cô ấy',先生:'giáo viên',学生:'học sinh',友達:'bạn',
   子供:'trẻ em',子ども:'trẻ em',風:'gió',雨:'mưa',雪:'tuyết',猫:'mèo',犬:'chó',
@@ -14,11 +14,11 @@ const nouns = new Map(Object.entries({
   紙:'giấy',神:'thần linh',髪:'tóc',玄関:'lối vào nhà',
   財布:'ví tiền',宿題:'bài tập',作文:'bài văn',電車:'tàu',傘:'ô',言葉:'từ ngữ',富士山:'núi Phú Sĩ',
   昼ご飯:'cơm trưa',子供:'trẻ em',子ども:'trẻ em',
-  約束:'cuộc hẹn',時間:'thời gian',
+  約束:'cuộc hẹn',時間:'thời gian',勉強:'việc học',雑誌:'tạp chí',
 }));
 const times = new Map(Object.entries({
   毎日:'mỗi ngày',毎朝:'mỗi sáng',今:'bây giờ',今日:'hôm nay',明日:'ngày mai',昨日:'hôm qua',明後日:'ngày kia',
-  今朝:'sáng nay',今晩:'tối nay',来週:'tuần sau',来年:'năm sau',昨夜:'tối qua',先週:'tuần trước',
+  今朝:'sáng nay',今晩:'tối nay',来週:'tuần sau',来年:'năm sau',昨夜:'tối qua',先週:'tuần trước',さっき:'lúc nãy',
 }));
 const verbs = new Map(Object.entries({
   見る:'xem',観る:'xem',飲む:'uống',食べる:'ăn',読む:'đọc',勉強する:'học',寝る:'đi ngủ',行く:'đi',来る:'đến',
@@ -28,7 +28,7 @@ const verbs = new Map(Object.entries({
   信じる:'tin vào',切る:'cắt',知る:'biết',
   忘れる:'quên',終わる:'hoàn thành',直す:'sửa',乗り遅れる:'lỡ',出る:'rời',持つ:'cầm',見える:'nhìn thấy',
   する:'làm',やる:'làm',言う:'nói',思う:'nghĩ',
-  遅れる:'đến muộn',間に合う:'kịp',
+  遅れる:'đến muộn',間に合う:'kịp',始める:'bắt đầu',借りる:'mượn',返す:'trả lại',降る:'rơi',持っていく:'mang theo',
 }));
 const clothing = new Map([
   ['着る',new Set(['服','シャツ','上着'])],
@@ -53,16 +53,16 @@ const leading = {
   dutyNakutePolite:'phải',dutyNaito:'phải',dutyNaitoPlain:'phải',
   optional:'không cần',optionalPolite:'không cần',permit:'có thể',permitShort:'được phép',permitPolite:'có thể',permitQuestion:'có thể',
   prohibition:'không được',prohibitionPolite:'không được',experience:'đã từng',experiencePolite:'đã từng',
-  afterTe:'',before:'',simultaneous:'',tara:'',ba:'',
+  afterTe:'',before:'',simultaneous:'',tara:'',ba:'',appearance:'có vẻ sắp',appearanceReason:'có vẻ sắp',
   invite:'',potential:'có thể',potentialNegative:'không thể',potentialPolite:'có thể',
   potentialPoliteNegativePast:'đã không thể',potentialNegativePast:'đã không thể',
   passiveProgressive:'được',passiveProgressivePolite:'được',
   causativeDuty:'phải',causativeDutyPolite:'phải',receiveFavorPast:'đã được',
   continue:'tiếp tục',continueProgressive:'vẫn đang tiếp tục',continueProgressivePolite:'vẫn đang tiếp tục',
-  prepare:'',preparePolite:'sẽ',preparePast:'đã',
+  prepare:'',preparePolite:'sẽ',preparePast:'đã',prepareBa:'',
   finish:'',finishPolite:'',finishPast:'đã',finishPolitePast:'đã',finishShort:'',finishShortPast:'đã',
 };
-const ongoing = new Set(['見る','観る','食べる','飲む','読む','勉強する','書く','話す','吹く','降る','泣く','眠る','知る','働く','待つ','泳ぐ','遊ぶ','走る','歩く','作る',...clothing.keys()]);
+const ongoing = new Set(['見る','観る','食べる','飲む','読む','勉強する','書く','話す','吹く','降る','泣く','眠る','知る','働く','待つ','泳ぐ','遊ぶ','走る','歩く','作る','返す',...clothing.keys()]);
 const motion = new Set(['行く','来る','帰る']);
 const join = words => words.filter(Boolean).join(' ');
 const rootOf = token => token?.lemma?.jp || '';
@@ -87,7 +87,7 @@ function sentencePart(tokens, relative = false, advice = false) {
   }
   if (root === 'いる' || root === '居る') verb = 'ở';
   if (root === '聞く' && tokens[0]?.lemma?.jp === '音楽' && tokens[1]?.jp === 'を') verb = 'nghe';
-  if (root === '降る' && tokens.some((word,index)=>['雨','雪'].includes(rootOf(word)) && role(tokens[index+1])==='が')) verb = 'rơi';
+  const weather=root==='降る' && tokens.some((word,index)=>['雨','雪'].includes(rootOf(word)) && role(tokens[index+1])==='が');
   const connector=tokens.at(-2);
   if (connector?.form?.key==='te' && root==='行く' && rootOf(connector)==='持つ') {
     predicate={...predicate,alternatives:[],lemma:connector.lemma};
@@ -99,8 +99,9 @@ function sentencePart(tokens, relative = false, advice = false) {
       /^causativeDuty/.test(form) && root!=='終わる') return null;
   const ambiguous=(token,option)=>japaneseKey(option.lemma.jp)!==japaneseKey(rootOf(token)) ||
     option.form && token.form && option.form.key !== token.form.key && option.form.grammar !== token.form.grammar;
+  const completionAlready=form==='finishShortPast' || root==='帰る' && /^(?:finish.*Past|past|mashita)$/u.test(form);
   if (tokens.some(token=>token.alternatives?.some(option=>ambiguous(token,option) &&
-      !(token.text==='もう' && root==='帰る' && /^(?:finish.*Past|past|mashita)$/u.test(form)) &&
+      !(token.text==='もう' && completionAlready) && !(token===predicate && weather && option.lemma.jp==='降りる') &&
       !(token===predicate && verb==='ở' && option.lemma.jp==='要る' && tokens.some((piece,i)=>
         piece.jp==='に' && nouns.has(rootOf(tokens[i-1]))))))) return null;
 
@@ -146,9 +147,13 @@ function sentencePart(tokens, relative = false, advice = false) {
       if (still) return null;
       still=true;
       continue;
-    } else if (token.text==='もう' && !particle && root==='帰る' && /^(?:finish.*Past|past|mashita)$/u.test(form)) {
+    } else if (token.text==='もう' && !particle && completionAlready) {
       if (already) return null;
       already=true;
+      continue;
+    } else if (token.text==='もっと' && tokens[i+1]?.text==='早く' && form==='prepareBa') {
+      args.manner='sớm hơn';
+      i++;
       continue;
     } else if (adjuncts.has(token.text) && !particle) {
       slot={'一緒に':'companion','早めに':'manner','せっかく':'effort','全部':'quantity'}[token.text];
@@ -176,6 +181,9 @@ function sentencePart(tokens, relative = false, advice = false) {
         slot='place';
         meaning=noun;
         if (meaning && root === '来る') meaning='đến ' + meaning;
+      } else if (particle==='まで' && (motion.has(root) || root==='歩く') && noun) {
+        slot='place';
+        meaning='đến '+noun;
       } else if (particle==='に' && form==='receiveFavorPast') {
         slot='giver';
         meaning=word==='先生'?'thầy/cô':noun;
@@ -221,9 +229,10 @@ function sentencePart(tokens, relative = false, advice = false) {
   if (root==='遅れる' && args.subject==='tàu') verb='đến trễ';
   if (root==='間に合う' && prefix==='đã không') prefix='không';
   if (root === '降る' && args.subject === 'mưa') return {form,subject:'mưa',text:join([args.time,'trời',uncertain && 'có thể',prefix,'mưa'])};
+  if (root==='降る' && args.subject==='tuyết' && /^appearance/u.test(form)) return {form,subject:'tuyết',text:prefix+' có tuyết rơi'};
   return {form,subject:args.subject,object:args.object,time:args.time,text:join([
     !relative && args.time,args.subject,args.effort,uncertain && 'có thể',prefix,args.giver,verb,args.quantity,args.object,args.place,
-    args.manner,args.companion,already && 'rồi',form.startsWith('prepare') && 'trước',args.compare && 'hơn ' + args.compare,
+    args.manner,args.companion,already && 'rồi',form.startsWith('prepare') && (!args.manner || form!=='prepareBa') && 'trước',args.compare && 'hơn ' + args.compare,
   ])};
 }
 
@@ -245,20 +254,40 @@ export function translateRule(analysis) {
       || part.kind === 'punct' && /[。！？!?]/u.test(part.text) && i !== raw.length-1)) return null;
   const parts=raw.filter(part => part.kind !== 'punct');
   const endingQuestion=/[?？]$/u.test(analysis.original);
+  const result=(text,notes=[],literalTranslation='')=>({source:'rule',version:RULE_VERSION,translatedText:text,
+    japaneseText:analysis.japanese,kanaReading:analysis.readings,romaji:analysis.romaji,contextualNotes:notes,
+    ...(literalTranslation?{literalTranslation}:{})});
   const subjectlessQuestion=endingQuestion && parts[0]?.text==='何' && parts.at(-1)?.text==='の' &&
     rootOf(parts.at(-2))==='する' && /^progressive/.test(parts.at(-2)?.form?.key || '') &&
     (parts.length===3 || parts.length===4 && role(parts[1])==='を');
   const casualWait=endingQuestion && parts.at(-1)?.form?.key==='favorRequest' && rootOf(parts.at(-1))==='待つ' &&
     (parts.length===1 || parts.length===2 && parts[0].text==='ちょっと');
-  if (subjectlessQuestion || casualWait) return {source:'rule',version:RULE_VERSION,
-    translatedText:subjectlessQuestion?'Đang làm gì vậy?':parts.length===2?'Chờ một chút được không?':'Chờ được không?',
-    japaneseText:analysis.japanese,kanaReading:analysis.readings,romaji:analysis.romaji,
-    contextualNotes:['Câu hỏi thân mật. Chủ thể được lược theo ngữ cảnh.']};
+  const informal=['Câu hỏi thân mật. Chủ thể được lược theo ngữ cảnh.'];
+  if (subjectlessQuestion || casualWait) return result(subjectlessQuestion?'Đang làm gì vậy?':
+    parts.length===2?'Chờ một chút được không?':'Chờ được không?',informal);
+  if (parts.at(-1)?.grammar==='question-no') {
+    const predicate=parts.at(-2);
+    if (parts.length===3 && parts[0].text==='何' && predicate?.form?.key==='progressiveShort') {
+      const action=sentencePart([predicate]);
+      if (action) return result(finish(action.text+' gì vậy',true),informal);
+    }
+    if (parts[0]?.text==='もう' && predicate?.form?.key==='finishShortPast') {
+      const action=sentencePart(parts.slice(0,-1));
+      if (action) return result(finish(action.text.replace(/^đã /u,'')+' à',true),informal);
+    }
+  }
+  const last=parts.at(-1);
+  if (!endingQuestion && parts.at(-2)?.form?.key==='prepareBa' && last?.lemma?.kana==='いい' &&
+    ['adjPast','adjPastPolite'].includes(last.form?.key)) {
+    const action=sentencePart(parts.slice(0,-1));
+    if (action) return result(finish('giá mà đã '+action.text,false),['Người nói tiếc vì đã không chuẩn bị hoặc làm sớm.'],
+      finish('nếu đã '+action.text+' thì tốt rồi',false));
+  }
   const invite=parts.at(-1)?.form?.key==='invite';
   const question=invite || /[?？]$/.test(analysis.original) || parts.at(-1)?.jp === 'か' ||
     parts.at(-1)?.text === 'か' || parts.at(-1)?.form?.key === 'permitQuestion';
   if (question && (parts.at(-1)?.jp === 'か' || parts.at(-1)?.text === 'か')) parts.pop();
-  const connectorPatterns={afterTe:'sau khi',before:'trước khi',simultaneous:'trong khi',tara:'nếu',ba:'nếu',
+  const connectorPatterns={afterTe:'sau khi',before:'trước khi',simultaneous:'trong khi',tara:'nếu',ba:'nếu',appearanceReason:'vì',
     ので:'vì',から:'vì',のに:'mặc dù',けど:'tuy',ように:'để',せいで:'do',おかげで:'nhờ'};
   const connectors=parts.flatMap((part,index)=>{
     const marker=part.form?.key || role(part);
@@ -305,11 +334,7 @@ export function translateRule(analysis) {
   if (!text || !final) return null;
   if (invite) text+=' nhé';
   else if (question) text+=' không';
-  return {
-    source:'rule',version:RULE_VERSION,translatedText:finish(text,question),japaneseText:analysis.japanese,
-    kanaReading:analysis.readings,romaji:analysis.romaji,
-    contextualNotes:final.subject ? [] : ['Chủ thể của vị ngữ có thể được lược trong câu gốc.'],
-  };
+  return result(finish(text,question),final.subject ? [] : ['Chủ thể của vị ngữ có thể được lược trong câu gốc.']);
 }
 
 const VI_EXAMPLES = [

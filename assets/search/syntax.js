@@ -1,12 +1,13 @@
 const NOUN = /^(?:Danh từ|Đại từ|Số)/i;
 const COPULA = /^(?:です|でした|だ|だった|ではありません(?:でした)?|じゃな(?:い|かった))$/;
 const SEPARATOR_BOUNDARY = /[、,。．！？!?]/;
-const TIME_WORD = /^(?:今朝|昨日|今日|明日|毎日|毎朝|毎晩|今夜|先週|来週|去年|来年|今月)$/;
+const TIME_WORD = /^(?:今朝|昨日|今日|明日|毎日|毎朝|毎晩|今夜|先週|来週|去年|来年|今月|さっき|先ほど|先程)$/;
 const CASE_PARTICLES = new Set(['は','が','を','に','へ','で','と','も','から','まで','までに','より']);
 const DEPENDENT_FORMS = {
   afterTe:'Hành động trước', simultaneous:'Hành động đồng thời', before:'Mốc trước', after:'Mốc sau',
   negativeDe:'Hành động được bỏ qua', negativeTe:'Vế phủ định nối tiếp', te:'Vế nối thể て',
   ba:'Điều kiện', negativeBa:'Điều kiện phủ định', negativeNakya:'Điều kiện hoặc nghĩa vụ rút gọn', tara:'Điều kiện',
+  appearanceReason:'Lý do dựa trên dấu hiệu', prepareBa:'Điều kiện về việc làm trước',
 };
 const PARTICLE_LABELS = {
   は:'Chủ đề', に:'Bổ ngữ với に', へ:'Hướng', で:'Bổ ngữ với で', と:'Cụm với と', も:'Thành phần được thêm',
@@ -64,7 +65,7 @@ function phraseRole(particle) {
   return {label:PARTICLE_LABELS[particle.jp], tentative:['に','で','と','から','より'].includes(particle.jp)};
 }
 
-export function collectPhrases(parts) {
+export function collectPhrases(parts,patterns=collectPatterns(parts)) {
   const phrases = [];
   const sentenceParts = parts.map((part,index) => ({part,index})).filter(({part}) =>
     part.kind !== 'punct' || SEPARATOR_BOUNDARY.test(part.text));
@@ -84,6 +85,11 @@ export function collectPhrases(parts) {
     if (part.kind === 'unknown') {
       flush();
       push('Chưa nhận diện', [index], true);
+      continue;
+    }
+    if (part.grammar==='question-no') {
+      flush();
+      push('Đuôi câu hỏi thân mật',[index]);
       continue;
     }
     if (part.form?.key === 'te' && next?.grammar === 'compare:state' && next.lemma?.kana === 'ある') {
@@ -129,5 +135,13 @@ export function collectPhrases(parts) {
       phrase.label = 'Chủ thể có thể có';
     }
   }
-  return phrases;
+  // Keep the main case group, and identify the smaller clause that modifies its noun.
+  const relatives=patterns.filter(pattern=>pattern.id==='relative-clause').map(({indices:[verb,noun]})=>{
+    const previous=parts[verb-1];
+    const start=previous?.kind==='word' && (TIME_WORD.test(previous.jp) || /^Phó từ/i.test(previous.pos)) ? verb-1 : verb;
+    return {label:'Mệnh đề bổ nghĩa danh từ',indices:Array.from({length:noun-start+1},(_,i)=>start+i),tentative:false};
+  });
+  const covered=new Set(relatives.flatMap(phrase=>phrase.indices));
+  return [...relatives,...phrases.filter(phrase=>phrase.label!=='Có thể bổ nghĩa cho danh từ sau' ||
+    !phrase.indices.every(index=>covered.has(index)))].sort((left,right)=>left.indices[0]-right.indices[0]);
 }

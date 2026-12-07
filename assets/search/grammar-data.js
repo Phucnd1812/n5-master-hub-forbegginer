@@ -2,6 +2,39 @@
 // IDs. Keep these IDs stable and cover old, unenriched patterns through the course.
 export const GRAMMAR_GUIDES = [
   {
+    id:'verb-appearance', title:'Dấu hiệu ～そう／～そうなので', meaning:'Có vẻ sắp xảy ra dựa trên dấu hiệu',
+    formula:'Thân V trước ます + そう · そう + なので để nối lý do',
+    aliases:['そうなので','ふりそう','có vẻ sắp'], course:[], prerequisites:['masu'],
+    conditions:'Dùng với động từ khi dấu hiệu hiện tại gợi ý một việc sắp xảy ra.',
+    principle:'Nhìn dấu hiệu hiện tại để đưa ra dự đoán. Với なので, dự đoán làm lý do cho quyết định ở vế sau.',
+    formation:['Đổi động từ sang dạng ます.','Bỏ ます và thêm そう.','Khi nêu lý do, nối なので sau そう.'],
+    contexts:'Dự đoán thời tiết hoặc nhận xét về việc đang có dấu hiệu xảy ra.',
+    avoid:'Dạng thường + そうだ có thể thuật lại lời nghe được. Mẫu dự đoán với động từ dùng thân trước ます.',
+    examples:[
+      ['風が強くなりそうです。','かぜがつよくなりそうです。','Có vẻ gió sẽ mạnh lên.','なります → なりそう.'],
+      ['雨が降りそうなので、窓を閉めます。','あめがふりそうなので、まどをしめます。','Vì trời có vẻ sắp mưa, tôi sẽ đóng cửa sổ.','～そうなので nối lý do với quyết định ở vế sau.'],
+    ],
+    mistakes:'Dùng 降りそう khi nhìn dấu hiệu trời sắp mưa. Giữ 降るそうだ khi thuật lại rằng trời sẽ mưa.',
+    compare:'～そう nhìn dấu hiệu. ～かもしれない nêu khả năng mà người nói chưa chắc chắn.',
+    exercise:['Nhìn mây đen, chọn cách nói “Có vẻ sắp mưa”.',['降りそうです','降るそうです','降ってからです'],0,'降り là thân trước ます của 降る.'],
+  },
+  {
+    id:'question-no', title:'Trợ từ の cuối câu hỏi', meaning:'Hỏi thân mật hoặc muốn biết tình huống, lý do',
+    formula:'V thể thường + の？', aliases:['の cuối câu','hỏi thân mật'], course:[], prerequisites:['particle-no'],
+    conditions:'Đứng cuối câu hỏi trong lối nói thân mật, sau vị ngữ dạng thường.',
+    principle:'の ở cuối câu hỏi có thể mang sắc thái muốn người nghe giải thích. Cách xưng hô phụ thuộc ngữ cảnh.',
+    formation:['Chia vị ngữ theo việc muốn hỏi.','Thêm の ở cuối câu.','Dùng ngữ điệu hỏi hoặc dấu hỏi trong hội thoại viết.'],
+    contexts:'Hỏi bạn bè đã đến chưa hoặc họ đang làm gì.',
+    avoid:'Phân biệt với の đứng giữa hai danh từ và の dùng để danh từ hóa.',
+    examples:[
+      ['もう着いたの？','もうついたの？','Đến rồi à?','Thể た + の tạo câu hỏi thân mật.'],
+      ['どこに行くの？','どこにいくの？','Đi đâu vậy?','どこに hỏi đích đến. の hỏi thân mật.'],
+    ],
+    mistakes:'Giữ vị ngữ dạng thường trước の trong cách hỏi thân mật này.',
+    compare:'行くの？ là lối thân mật. 行くんですか có thể hỏi để xác nhận hoặc tìm lời giải thích với sắc thái lịch sự.',
+    exercise:['Chọn câu hỏi thân mật tương ứng với どこに行きますか。',['どこに行くの？','どこに行く人？','どこで行ったの？'],0,'Giữ に chỉ đích đến và đổi 行きますか thành 行くの？.'],
+  },
+  {
     id:'relative-clause', title:'Mệnh đề bổ nghĩa danh từ', meaning:'Dùng một hành động hoặc tình trạng để xác định danh từ',
     formula:'Mệnh đề thể thường + danh từ',
     aliases:['mệnh đề bổ nghĩa danh từ','mệnh đề quan hệ','連体修飾'],

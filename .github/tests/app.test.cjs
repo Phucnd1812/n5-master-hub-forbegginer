@@ -233,6 +233,7 @@ test('Universal Search connects sentence, dictionary, grammar, Kanji, review and
   await lookup(page,sentence);
   await main.getByRole('button',{name:'Phân tích câu',exact:true}).click();
   await main.getByRole('tab',{name:'Phân tích chi tiết',exact:true}).click();
+  await main.locator('[data-insight-detail] summary').click();
   assert(await main.getByText(/Chỉ người cùng thực hiện/).isVisible());
   await main.locator('[data-translation-result]').getByText(/sau khi xem phim với bạn/).waitFor();
   assert(await main.locator('ruby').count() > 0);
@@ -1366,15 +1367,22 @@ test('shared result panels have clear contrast, responsive order and reduced mot
     const result=page.locator('[data-result-sentence]');
     await result.locator('.n5-translation-output').getByText('Đang xem TV.',{exact:true}).waitFor();
     const measured=await result.evaluate(root=>{
+      const channels=color=>color.match(/[0-9.]+/g).map(Number);
       const luminance=color=>{
-        const channels=color.match(/[0-9.]+/g).slice(0,3).map(n=>Number(n)/255)
+        const linear=color.slice(0,3).map(n=>n/255)
           .map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
-        return .2126*channels[0]+.7152*channels[1]+.0722*channels[2];
+        return .2126*linear[0]+.7152*linear[1]+.0722*linear[2];
       };
       const measure=element=>{
         const panel=getComputedStyle(element);
         const title=getComputedStyle(element.querySelector('h2,h3'));
-        const values=[luminance(panel.backgroundColor),luminance(panel.color),luminance(title.color)];
+        const colors=[];
+        for (let parent=element;parent;parent=parent.parentElement) {
+          colors.unshift(channels(getComputedStyle(parent).backgroundColor));
+        }
+        const background=colors.reduce((under,over)=>under.map((value,i)=>
+          value*(1-(over[3]??1))+over[i]*(over[3]??1)),[255,255,255]);
+        const values=[luminance(background),luminance(channels(panel.color)),luminance(channels(title.color))];
         const contrast=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
         return {box:element.getBoundingClientRect().toJSON(),heading:contrast(values[0],values[2]),
           body:contrast(values[0],values[1])};
@@ -1390,12 +1398,8 @@ test('shared result panels have clear contrast, responsive order and reduced mot
     }
     assert(measured.width<=measured.touchWidth,JSON.stringify(measured));
     assert(measured.renderedTranslation<=measured.viewHeight);
-    if (mobile) assert(measured.source.box.top>=measured.translation.box.bottom);
-    else {
-      assert.equal(measured.translation.box.top,measured.source.box.top);
-      assert(measured.source.box.left>=measured.translation.box.right);
-      assert.equal(measured.motion,'0s');
-    }
+    assert(measured.source.box.top>=measured.translation.box.bottom);
+    if (!mobile) assert.equal(measured.motion,'0s');
     const toolbar=result.locator('.n5-result-toolbar');
     for (const name of ['Nghe tiếng Nhật','Sao chép bản dịch','Lưu câu','Kiểm tra câu','Dịch chuyên sâu bằng AI']) {
       assert.equal(await toolbar.getByRole('button',{name,exact:true}).count(),1);
@@ -1909,6 +1913,62 @@ test('lookup opens from Japanese text and the mobile sheet and reading settings 
   await go(page,'backup');
   await settings.getByRole('button',{name:'Khôi phục mặc định'}).click();
   assert.equal(await page.locator('html').getAttribute('data-n5-density'),'balanced');
+});
+
+test('6.1 sentence insight keeps context while mobile gestures dismiss one sheet at a time', {timeout:90_000},async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],reducedMotion:'reduce',colorScheme:'dark'});
+  const query='昨日買った本をまだ読んでいません。';
+  await lookup(page,query);
+  const insight=page.locator('.n5-insight');
+  await insight.locator('[data-translation-result]').getByText('Tôi vẫn chưa đọc cuốn sách đã mua hôm qua.',{exact:true}).waitFor();
+  assert((await insight.locator('.n5-insight-phrase').filter({hasText:'Mệnh đề bổ nghĩa danh từ'}).innerText()).includes('昨日'));
+  const detail=insight.getByRole('tab',{name:'Phân tích chi tiết'});
+  await detail.click();
+  const expanded=insight.locator('[data-insight-detail]');
+  assert.equal(await expanded.evaluate(node=>node.open),false);
+  await expanded.locator('summary').click();
+  await insight.getByRole('tab',{name:'Tổng hợp'}).click();
+  await insight.locator('.n5-insight-phrase button').filter({hasText:'買った'}).first().click();
+  const dialog=page.getByRole('dialog');
+  const grab=dialog.locator('.n5-sheet-grab');
+  const content=dialog.locator('.n5-lookup-detail');
+  const pointer=(type,y)=>grab.dispatchEvent(type,{pointerId:7,pointerType:'touch',isPrimary:true,button:0,clientX:160,clientY:y});
+  await dialog.getByRole('button',{name:'Mở mục từ gốc 買う'}).click();
+  await dialog.getByRole('heading',{name:'買う',exact:true}).waitFor();
+  await pointer('pointerdown',100);
+  await pointer('pointermove',120);
+  await page.waitForFunction(()=>document.querySelector('.n5-lookup-dialog').style.getPropertyValue('--n5-sheet-offset')==='20px');
+  await pointer('pointerup',120);
+  assert.equal(await dialog.getAttribute('data-sheet-motion'),null);
+  await pointer('pointerdown',100);
+  await pointer('pointermove',215);
+  await page.waitForFunction(()=>{
+    const sheet=document.querySelector('.n5-lookup-dialog');
+    return sheet.style.getPropertyValue('--n5-sheet-offset')==='115px' && Number(getComputedStyle(sheet,'::backdrop').opacity)<1;
+  });
+  await pointer('pointerup',215);
+  await dialog.getByRole('heading',{name:'買った',exact:true}).waitFor();
+  assert.equal(await dialog.getByRole('button',{name:'Quay lại',exact:true}).isVisible(),false);
+  const dispatch=(type,y)=>content.evaluate((element,{type,y})=>{
+    const event=new Event(type,{bubbles:true,cancelable:true});
+    const touch={identifier:8,clientX:120,clientY:y};
+    Object.defineProperty(event,'touches',{value:type==='touchend'?[]:[touch]});
+    Object.defineProperty(event,'changedTouches',{value:[touch]});
+    element.dispatchEvent(event);
+  },{type,y});
+  const scrolled=await content.evaluate(element=>{element.scrollTop=90;return element.scrollTop;});
+  assert(scrolled>0);
+  await dispatch('touchstart',100);
+  await dispatch('touchmove',155);
+  assert.equal(await dialog.getAttribute('data-sheet-motion'),null);
+  await content.evaluate(element=>{element.scrollTop=0;});
+  await dispatch('touchmove',272);
+  assert.equal(await dialog.getAttribute('data-sheet-motion'),'drag');
+  await dispatch('touchend',272);
+  await dialog.waitFor({state:'hidden'});
+  assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  await detail.click();
+  assert.equal(await expanded.evaluate(node=>node.open),true);
 });
 
 test('live recognition returns independently authored 知 折 着 without manually changing scope', {timeout:120_000}, async t => {
