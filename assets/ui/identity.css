@@ -303,7 +303,7 @@ html:root #mainContainer #dashboardPage .n5-collection-links button:hover { back
   text-align:start;
   color:var(--n5-text);
 }
-.n5-sidebar-brand img { border-radius:.62rem;flex:none; }
+.n5-sidebar-brand img { inline-size:40px;block-size:auto;flex:none; }
 .n5-sidebar-brand-text { display:grid;gap:.12rem;line-height:1.25; }
 .n5-sidebar-brand-text strong { font-size:.96rem;font-weight:760; }
 .n5-sidebar-brand-text span { font-size:.73rem;color:var(--n5-muted); }

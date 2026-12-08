@@ -44,11 +44,11 @@ async function measureOfflineLookup(page) {
 }
 
 async function checkUpgrade() {
-  if (!process.argv[2]) throw new Error('Provide a directory containing v5.56.1 or an earlier 6.0 prerelease.');
+  if (!process.argv[2]) throw new Error('Provide a directory containing a supported earlier version.');
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
   const previousRelease=release(baseline);
-  assert(previousRelease==='5.56.1' || /^6\.0\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
+  assert(previousRelease==='5.56.1' || /^6\.[01]\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
   const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
@@ -143,6 +143,19 @@ async function checkUpgrade() {
 
     networkAvailable = false;
     const candidateOfflineMs = await measureOfflineLookup(page);
+    const iconSizes = await page.evaluate(async () => {
+      const manifest = await fetch(document.querySelector('link[rel="manifest"]').href).then(response=>response.json());
+      const icons = [...document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'),...manifest.icons];
+      const brand = document.querySelector('.n5-sidebar-brand img');
+      await brand.decode();
+      return Promise.all(icons.map(async icon => {
+        const img = new Image();
+        img.src = icon.href || icon.src;
+        await img.decode();
+        return {expected: String(icon.sizes), actual: img.naturalWidth + 'x' + img.naturalHeight};
+      }));
+    });
+    for (const {expected,actual} of iconSizes) assert.equal(actual,expected);
     const retainedShard=await page.evaluate(path=>fetch(path+'?v=3').then(response=>response.text()),shard);
     assert.equal(retainedShard,previousShard);
     if (current.startsWith('6.1.') && !previousRelease.startsWith('6.1.')) {

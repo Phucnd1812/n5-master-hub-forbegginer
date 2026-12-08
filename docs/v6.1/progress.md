@@ -1,5 +1,7 @@
 # N5 Master Hub 6.1 RC 1
 
+RC 2 tiếp nối RC 1 trên `main` với [bộ nhận diện Washi Usagi](brand-guidelines.md).
+
 Nhánh `upgrade/v6.1-language-brand` dựa trên v6.0.0 đang chạy trên GitHub Pages. Bản ứng viên được chuẩn bị để duyệt qua Pull Request vào `main`. Product Owner quyết định thời điểm merge và phát hành.
 
 | Mốc | Kết quả |
@@ -9,7 +11,7 @@ Nhánh `upgrade/v6.1-language-brand` dựa trên v6.0.0 đang chạy trên GitHu
 | Tra cứu câu | Đối chiếu bảy câu yêu cầu và bốn câu mới theo quy tắc, cùng hai cách dùng của かける và đầu vào dài ngoài kho. |
 | Trải nghiệm mobile | Kết quả một cột đọc. Cử chỉ dùng chung cho các lớp tra cứu, giữ cuộn, truy vấn, tab và trạng thái đã mở. |
 | Tương thích | Cập nhật PWA đạt trên Chromium và WebKit. Quay lại v6.0.0 đạt trên Chromium. GitHub Actions kiểm thử hồi quy trên hai engine. |
-| Nhận diện Usagi | Bản hiện tại dùng tài nguyên cũ. Việc thay bộ nhận diện chờ tài nguyên do Product Owner duyệt. |
+| Nhận diện Usagi | RC 1 dùng tài nguyên cũ. RC 2 tích hợp bộ Washi Usagi người dùng gửi. |
 
 ## Xem thử và bảo toàn dữ liệu
 
