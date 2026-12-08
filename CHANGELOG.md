@@ -1,5 +1,10 @@
 # Changelog
 
+## v6.1.0-rc.2 — Nhận diện Washi Usagi
+
+- Dùng bộ Washi Usagi người dùng gửi cho thanh điều hướng, favicon 16/32 px, Apple Touch Icon và biểu tượng PWA 192/512 px, gồm bản maskable.
+- Đổi đường dẫn ảnh và phiên bản cache. Giữ định danh, phạm vi và địa chỉ khởi động PWA. [Tài nguyên và kiểm tra](docs/v6.1/brand-guidelines.md)
+
 ## v6.1.0-rc.1 — Language Intelligence & UX Refinement
 
 - Bổ sung nghĩa Việt cho 61 mục JMdict và nâng độ phủ nghĩa hoặc âm Hán Việt trong tập Kanji tham chiếu lên 79/79 ở N5 và 166/166 ở N4.

@@ -10,6 +10,8 @@ const root = path.resolve(__dirname, '../..');
 const project = '/n5-master-hub-forbegginer/';
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const release = index.match(/<meta name="n5-release" content="([^"]+)">/)[1];
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest')));
+const installIcon = manifest.icons.find(icon => icon.sizes === '512x512' && icon.purpose === 'any').src.slice(2);
 const nextRelease = release + '-test';
 const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png','.woff2':'font/woff2',
   '.webmanifest':'application/manifest+json', '.json':'application/json', '.bin':'application/octet-stream',
@@ -40,7 +42,7 @@ const server = http.createServer((request, response) => {
   const file = path.resolve(root, name);
   const mime = types[path.extname(name)];
   if (!pathname.startsWith(project) || !file.startsWith(root + path.sep) || !mime ||
-    !fs.existsSync(file) || (missingIcon && name === 'assets/icons/app-512.png')) {
+    !fs.existsSync(file) || (missingIcon && name === installIcon)) {
     return response.writeHead(404).end();
   }
   if (name === 'index.html' && published === nextRelease) shellRequests++;
@@ -92,15 +94,17 @@ async function go(page, view) {
 test('release metadata, scripts and PWA assets match', () => {
   assert(index.includes(`<title>N5 Master Hub v${release}</title>`));
   assert(index.includes(`N5Hub-${release}`));
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest')));
+  assert.equal(manifest.id, './');
   assert.equal(manifest.scope, './');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.display, 'standalone');
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert(worker.includes(`const RELEASE = '${release}'`));
   for (const icon of manifest.icons) {
-    assert(fs.existsSync(path.join(root, icon.src)));
-    assert(worker.includes(icon.src.slice(2)));
+    const png = fs.readFileSync(path.join(root, icon.src));
+    assert.match(png.toString('ascii', 12, 16), /^IHDR$/u);
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes, icon.src);
+    assert(worker.includes(icon.src.slice(2)), icon.src);
   }
   for (const directory of ['assets/search','assets/grammar','assets/learning','assets/ui','assets/data']) {
     for (const asset of fs.readdirSync(path.join(root,directory))) assert(worker.includes(directory + '/' + asset),asset);

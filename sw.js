@@ -1,4 +1,4 @@
-const RELEASE = '6.1.0-rc.1';
+const RELEASE = '6.1.0-rc.2';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -86,12 +86,13 @@ const assets = new Set([
   'assets/translation/memory.js',
   'assets/translation/view.js',
   `assets/vendor/workspace-icons.js?v=${RELEASE}`,
-  'assets/icons/favicon.png',
-  'assets/icons/brand.png',
-  'assets/icons/apple-touch.png',
-  'assets/icons/app-192.png',
-  'assets/icons/app-512.png',
-  'assets/icons/app-maskable-512.png',
+  'assets/icons/usagi-61/favicon-16.png',
+  'assets/icons/usagi-61/favicon-32.png',
+  'assets/icons/usagi-61/brand-mark.png',
+  'assets/icons/usagi-61/apple-touch-icon.png',
+  'assets/icons/usagi-61/icon-192.png',
+  'assets/icons/usagi-61/icon-512.png',
+  'assets/icons/usagi-61/icon-maskable-512.png',
 ].map(path => new URL(path, scope).href));
 
 async function isCurrentShell(response) {
