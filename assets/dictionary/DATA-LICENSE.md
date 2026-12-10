@@ -39,3 +39,7 @@ node tools/dictionary/grammar-audit.mjs /tmp/n5-grammar-audit.csv
 ```
 
 The bundled Plus Jakarta Sans, Be Vietnam Pro and Noto Sans JP fonts use the SIL Open Font License 1.1. The [font directory](../fonts/v1/) contains the copyright and license files. The WOFF2 subsets came from [Google Fonts revision 6ebe737](https://github.com/google/fonts/tree/6ebe737e44fd64ee736bbc6feed6136a6dbfd222), with the generation script in `tools/dictionary/build-fonts.py`.
+
+## Kiểm định 6.2
+
+Danh sách N3 thuộc cùng bộ OpenJLPT được dùng để đối chiếu ID, mặt chữ và cách đọc của các mục sẵn có. Một phần nghĩa N5/N4 được đối chiếu thêm với bản tiếng Việt Wiktionary qua Kaikki, phân phối theo CC BY-SA 4.0. Các trường nghĩa Việt mới dùng chung giấy phép với dữ liệu phái sinh. [Chi tiết nguồn và kết quả](../../docs/v6.2/dictionary.md)

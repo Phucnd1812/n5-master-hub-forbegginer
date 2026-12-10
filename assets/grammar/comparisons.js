@@ -154,4 +154,18 @@ export const COMPARISONS = [
    ['今日は早く帰ろうと思います。','きょうははやくかえろうとおもいます。','Hôm nay tôi định về sớm.','帰る ở nhóm I đổi thành 帰ろう.']]],
  'Chỉ dự định, chưa xác nhận việc chắc chắn xảy ra. Sắc thái dứt khoát tùy ngữ cảnh, không suy từ riêng đuôi câu.',
  ['Dùng 帰る với ～ようと思います.',['帰ろうと思います。','Thể ý chí của 帰る là 帰ろう.'],['帰ると思います。','Câu này nói suy đoán rằng sẽ về, khác cấu trúc ý định.']]],
+['ni-de-e','に・で・へ',['ni de he','đích đến nơi tồn tại hướng đi'],['particle-ni','particle-de','particle-e'],
+ 'Ba trợ từ đi sau cụm chỉ nơi chốn nhưng biểu thị ba quan hệ với vị ngữ.',
+ [['に','Chỉ đích đến với động từ di chuyển hoặc nơi tồn tại với いる・ある.',['駅に着きました。','えきにつきました。','Đã đến ga.','着く nêu nơi tới.']],
+  ['で','Chỉ địa điểm diễn ra một hành động.',['駅で切符を買いました。','えきできっぷをかいました。','Đã mua vé tại ga.','買う diễn ra ở ga.']],
+  ['へ','Chỉ hướng đi với động từ như 行く. Đọc là え khi là trợ từ.',['駅へ歩きます。','えきへあるきます。','Đi bộ về phía ga.','へ làm nổi bật hướng di chuyển.']]],
+ 'Với 駅に行く và 駅へ行く đều có thể nói đi đến ga. Dùng に để nêu đích, へ để nhấn hướng. Với mua vé ở ga, dùng で.',
+ ['Chọn nơi diễn ra việc mua vé: 駅＿切符を買います。',['で','駅 là nơi thực hiện hành động 買う.'],['に','Câu này không nêu đích di chuyển hoặc vị trí tồn tại.'],['へ','買う không biểu thị hướng đi.']]],
+['ni-to','に và と',['ni to','người nhận người đi cùng','đối thoại'],['particle-ni','particle-to'],
+ 'Cả hai có thể đứng sau danh từ chỉ người. Vai trò của người đó do vị ngữ và ngữ cảnh xác định.',
+ [['に','Đánh dấu người nhận, đích của hành động hoặc người được nói với.',['先生にメールを送りました。','せんせいにメールをおくりました。','Đã gửi email cho giáo viên.','先生 nhận email.']],
+  ['と','Đánh dấu người cùng tham gia hoặc cùng trò chuyện.',['友達と駅へ行きます。','ともだちとえきへいきます。','Đi đến ga cùng bạn.','友達 là bạn đồng hành.']]],
+ '先生に話す hướng lời nói tới giáo viên. 先生と話す nhấn mạnh việc trò chuyện với giáo viên. Cả hai có thể dùng nhưng trọng tâm khác nhau.',
+ ['Chọn người nhận thư: 母＿手紙を送りました。',['に','母 là người nhận.'],['と','と sẽ gợi mẹ cùng gửi lá thư.']]],
+
 ];

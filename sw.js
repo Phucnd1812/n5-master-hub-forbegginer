@@ -1,4 +1,4 @@
-const RELEASE = '6.1.0-rc.2';
+const RELEASE = '6.2.0-rc.1';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -20,7 +20,10 @@ const assets = new Set([
   `assets/ui/appearance.js?v=${RELEASE}`,
   'assets/ui/appearance-studio.js',
   'assets/ui/reading.js',
+  'assets/ui/furigana.js',
   'assets/ui/sheet-gesture.js',
+  'assets/search/sentence-register.js',
+  'assets/grammar/particle-studio.js',
   `assets/learning/practice-store.js?v=${RELEASE}`,
   'assets/ui/quality-report.js',
   'assets/ui/loading.js',
@@ -179,13 +182,14 @@ self.addEventListener('fetch', event => {
     }
 
     if (url.origin===root.origin && url.pathname.startsWith(root.pathname) &&
-        /^words\/(?:[hx]-[a-f0-9]{2}|r-[a-z0-9]{1,2}|v-[a-z0-9]{2}|d-[0-9]{1,2})\.json$/.test(shard) && ['?v=4','?v=3'].includes(url.search)) {
+        /^words\/(?:[hx]-[a-f0-9]{2}|r-[a-z0-9]{1,2}|v-[a-z0-9]{2}|d-[0-9]{1,2})\.json$/.test(shard) && ['?v=5','?v=4','?v=3'].includes(url.search)) {
       event.respondWith((async()=>{
         const response=await cachedOrNetwork(request.url,request,false,dictionaryCache).catch(()=>null);
         if (response?.ok) return response;
         // Keep previously downloaded shards usable after an offline upgrade.
         const options={cacheName:dictionaryCache};
-        for (const suffix of url.search==='?v=4'?['?v=3','?v=2','']:['?v=2','']) {
+        const versions=['?v=5','?v=4','?v=3','?v=2',''];
+        for (const suffix of versions.slice(versions.indexOf(url.search)+1)) {
           url.search=suffix;
           const previous=await caches.match(url.href,options);
           if (previous) return previous;

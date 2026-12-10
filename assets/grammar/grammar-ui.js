@@ -5,8 +5,9 @@ import {EXTENSIONS} from './extensions.js';
 import {formationFor} from './formation.js';
 import {APPLY,GUIDE_DISTRACTORS,checkPractice} from './practice.js';
 import {GRAMMAR_GUIDES} from '../search/grammar-data.js';
-import {HAS_HAN,japaneseKey,romanize} from '../search/text.js';
+import {HAS_HAN,fold,japaneseKey,romanize} from '../search/text.js';
 import {formRomaji} from '../search/morphology.js';
+import {readingRuns,verifiedRuby} from '../ui/furigana.js';
 
 const ADVANCED = new Set(['imperative','passive','causative','causative-passive','simultaneous','g11b_5','g11b_6','g13b_7','g13c_11','g14b_6']);
 const TOPICS = new Map();
@@ -110,11 +111,12 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
     const fragments=(formula.match(/[ぁ-ゖ]{2,}/g) || []).sort((a,b)=>b.length-a.length);
     const fragment=fragments.find(value=>jp.includes(value));
     const index=fragment ? jp.indexOf(fragment) : -1;
-    const sentence=index<0?esc(jp):esc(jp.slice(0,index))+'<mark class="n5-result-grammar-mark">'+esc(fragment)+
+    const annotated=readingRuns(jp,kana);
+    const sentence=annotated?verifiedRuby(jp,kana,settings.furigana):index<0?esc(jp):esc(jp.slice(0,index))+'<mark class="n5-result-grammar-mark">'+esc(fragment)+
       '</mark>'+esc(jp.slice(index+fragment.length));
     return `<article class="n5-lookup-example n5-grammar-example">
-      <p lang="ja" data-n5-tappable tabindex="0">${sentence}</p>
-      ${kana ? `<p class="n5-lookup-meta" lang="ja" data-grammar-reading="furigana" ${settings.furigana ? '' : 'hidden'}>${esc(kana)}</p>` : ''}
+      <p lang="ja" data-example-jp="${esc(jp)}" data-n5-tappable tabindex="0">${sentence}</p>
+      ${kana && !annotated ? `<p class="n5-lookup-meta" lang="ja" data-grammar-reading="furigana" ${settings.furigana ? '' : 'hidden'}>${esc(kana)}</p>` : ''}
       ${kana ? `<div data-example-romaji data-example-kana="${esc(kana)}" data-grammar-reading="roman" ${settings.roman ? '' : 'hidden'}>${note('Romaji theo mặt chữ',romanize(kana))}</div>` : ''}
       <p>${esc(vi)}</p>
       ${group(detailButton('audio',jp,'Nghe') + detailButton('grammar-segment',jp,'Tra từ và Kanji trong câu'))}
@@ -240,7 +242,8 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
       <div class="n5-grammar-compare">${sides.map(([label,,row]) =>
         `<section class="n5-lookup-card"><h3>${esc(label)}</h3>${example(row)}</section>`).join('')}</div>
       ${section('practice','Luyện phân biệt',group(detailButton('builder','compare:' + key,'Luyện đặt câu')) + choice(exercise,'compare:' + key),true)}
-      ${links(prerequisites)}${detailButton('grammar','library:compare','Xem các bài so sánh')}
+      ${links(prerequisites)}${group(detailButton('grammar','library:compare','Xem các bài so sánh')+
+        detailButton('particle-studio','','Luyện trợ từ'))}
     </div>`;
   }
 
@@ -263,7 +266,19 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
   function render(id) {
     if (TOPICS.has(id)) return chapter(TOPICS.get(id));
     if (COMPARE.has(id)) return comparison(COMPARE.get(id));
-    if (id === 'library:compare') return '<div class="n5-lookup-word">' + links([...COMPARE.keys()]) + '</div>';
+    if (id === 'library:compare') return `<div class="n5-lookup-word n5-grammar-chapter">
+      ${readingControls()}${group(detailButton('particle-studio','','Luyện trợ từ'))}
+      <h3>Các bài đối chiếu theo ngữ cảnh</h3>${links([...COMPARE.keys()])}
+      <form class="n5-grammar-form" data-grammar-compare-picker>
+        <h3>Đối chiếu mẫu đã chọn</h3>
+        <label>Tìm mẫu theo tiếng Nhật hoặc nghĩa <input name="filter" autocomplete="off"></label>
+        ${group('<button type="button" class="n5-lookup-chip" data-lookup="grammar-filter">Lọc mẫu</button>')}
+        <fieldset class="n5-grammar-compare-list"><legend>Chọn 2–4 mẫu</legend>
+          ${[...TOPICS.values()].map(topic=>`<label data-compare-topic="${esc([topic.formula,...(topic.aliases || [])].join(' '))}"><input type="checkbox" name="topics" value="${esc(topic.id)}">
+          <span>${esc(topic.title)}</span> · ${esc(topic.meaning)}</label>`).join('')}</fieldset>
+        <button type="submit" class="n5-lookup-chip">Đối chiếu</button>
+        <p role="status"></p><div data-grammar-picked></div>
+      </form></div>`;
     if (id === 'library:examples') return bank();
     if (id === 'library:map') return '<div class="n5-lookup-word">' + MAP_SECTIONS.map(([name,ids],index) =>
       `<section><h3>${esc(name)}</h3>${index < 2 ? links(ids) : `<div class="n5-grammar-chain">
@@ -365,6 +380,14 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
     const {lookup:action,value} = control.dataset;
     const article = control.closest('.n5-grammar-chapter');
     switch (action) {
+      case 'grammar-filter': {
+        const form=control.closest('form');
+        const query=fold(form.elements.filter.value);
+        for (const label of form.querySelectorAll('[data-compare-topic]')) {
+          label.hidden=!label.querySelector('input').checked && !fold(label.textContent+' '+label.dataset.compareTopic).includes(query);
+        }
+        break;
+      }
       case 'grammar-display':
         toggleDisplay(value);
         refreshReading(article);
@@ -438,6 +461,17 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
 
   function submit(event) {
     const form = event.target;
+    if (form.hasAttribute('data-grammar-compare-picker')) {
+      event.preventDefault();
+      const topics=[...new Set(new FormData(form).getAll('topics'))].map(id=>TOPICS.get(id)).filter(Boolean);
+      const valid=topics.length>=2 && topics.length<=4;
+      form.querySelector('[role=status]').textContent=valid?'':'Hãy chọn từ 2 đến 4 mẫu.';
+      form.querySelector('[data-grammar-picked]').innerHTML=valid?topics.map(topic=>`<section>
+        <h4>${esc(topic.title)}</h4>${note('Công thức',topic.formula)}${note('Ý nghĩa',topic.meaning)}${note('Cách dùng',topic.usage)}
+        ${note('Điều kiện',topic.conditions || topic.principle)}${note('Khi cần tránh',topic.avoid)}
+        ${example(topic.examples[0],topic.usage,topic.formula)}${links([topic.id])}</section>`).join(''):'';
+      return;
+    }
     if (form.dataset.grammarVisualizer) {
       event.preventDefault();
       showSteps(form,form.elements.word.value).catch(() => {

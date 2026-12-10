@@ -9,6 +9,7 @@ import {getMode} from '../translation/client.js';
 import {readReports,writeReports,buildReport,exportReports,mountQualityReport} from '../ui/quality-report.js';
 import {collocationsFor} from './context-senses.js';
 import {bindSheetGesture} from '../ui/sheet-gesture.js';
+import {verifiedRuby} from '../ui/furigana.js';
 
 const TYPES = {vocab:'Từ vựng', kanji:'Kanji', grammar:'Ngữ pháp', lesson:'Giáo trình'};
 const MATCH_LABELS = {
@@ -25,7 +26,8 @@ const GROUP_LABELS = {
   i:'Tính từ い', na:'Tính từ な',
 };
 const BASIC_VERB_FORMS = ['masu','te','past','negative'];
-const KNOWLEDGE_TABS = [['overview','Tổng hợp'],['vocab','Từ vựng'],['grammar','Ngữ pháp'],['detail','Phân tích chi tiết']];
+const KNOWLEDGE_TABS = [['overview','Tổng hợp'],['vocab','Từ vựng'],['grammar','Ngữ pháp'],['particles','Trợ từ'],
+  ['checker','Kiểm tra câu'],['expression','Cách diễn đạt'],['detail','Phân tích chi tiết']];
 
 function button(action, value, label, attributes = '') {
   return `<button type="button" data-lookup="${action}" data-value="${esc(value)}" ${attributes}>${label}</button>`;
@@ -192,9 +194,13 @@ export function createLookupUI(app) {
 
   function sentencePanel(analysis,query,selected='overview',expanded=false) {
     const parts=analysis?.parts || [];
-    const term=(part,index)=>part.lemma || part.grammar ?
-      button('part',index,rubric(part.jp,part.kana),'class="n5-token '+tokenClass(part)+'"') :
-      '<span lang="ja">'+esc(part.text || part.jp)+'</span>';
+    const term=(part,index)=>{
+      if (!part.lemma && !part.grammar) return '<span lang="ja">'+esc(part.text || part.jp)+'</span>';
+      const ambiguous=part.alternatives?.some(option=>option.lemma.jp===part.lemma?.jp && option.lemma.kana!==part.lemma?.kana);
+      const display=settings.furigana && !ambiguous?verifiedRuby(part.jp,part.kana):esc(part.jp);
+      return button('part',index,'<span lang="ja">'+display+'</span>',
+        'class="n5-token '+tokenClass(part)+'" aria-label="'+esc(part.jp)+'"');
+    };
     const phrases=(analysis?.phrases || []).map(({label,indices,tentative,gloss})=>
       '<div class="n5-insight-phrase"><div><strong>'+esc(label)+'</strong>'+(tentative?'<small>Tùy ngữ cảnh</small>':'')+
       '</div><div>'+indices.map(index=>term(parts[index],index)).join('')+
@@ -228,19 +234,28 @@ export function createLookupUI(app) {
     const mainForm=parts.findLast(part=>part.form);
     const quickForm=mainForm ? formSummary(mainForm.form) +
       detailButton('part',parts.indexOf(mainForm),'Xem từng bước chia') : '';
+    const particles=parts.flatMap((part,index)=>part.kind==='function' && part.role?
+      ['<li>'+term(part,index)+'<p>'+esc(part.vi || part.role)+'</p></li>']:[]);
+    const sentence=analysis?.japanese || query;
+    const japanese=HAS_JAPANESE.test(sentence);
     const sections={
       overview:overview+(quickForm?'<section class="n5-insight-forms"><h3>Từ gốc và dạng chia</h3>'+quickForm+'</section>':'')+
         grammarShortcuts+'<div data-result-ai-overview></div>',
       vocab:'<div class="n5-insight-lexicon">'+vocabulary+'</div><div data-result-ai-vocab></div>',
       grammar:(grammar?'<div class="n5-lookup-actions">'+grammar+'</div>':'')+
         '<div class="n5-result-knowledge-grid">'+forms+'</div><div data-result-ai-grammar></div>',
+      particles:(particles.length?'<ul class="n5-particle-roles">'+particles.join('')+'</ul>':
+        '<p>Chưa nhận diện được vai trò trợ từ trong câu này.</p>')+detailButton('particle-studio','','Luyện trợ từ'),
+      checker:japanese?'<div data-workspace-checker="'+esc(sentence)+'"></div>':'<p>Nhập một câu tiếng Nhật để kiểm tra.</p>',
+      expression:japanese?'<div data-workspace-expression></div>'+detailButton('grammar','compare:register','Cách nói lịch sự và thông thường'):
+        '<p>Nhập một câu tiếng Nhật để đối chiếu cách diễn đạt.</p>',
       detail:(analysis?.notes || []).map(note=>'<p class="n5-result-note">'+esc(note)+'</p>').join('')+
         '<div data-result-reading-detail>'+readingDifferences(sentenceReading(query,analysis))+'</div>'+
         '<details class="n5-insight-detail" data-insight-detail'+(expanded?' open':'')+'><summary>Cấu trúc và vai trò từng từ</summary>'+
         (clauses?'<section><h3>Các mệnh đề nhận diện được</h3><ol>'+clauses+'</ol></section>':'')+details+'</details>'+
         '<div data-result-ai-detail></div>',
     };
-    return `<section class="n5-result-composite n5-insight" data-lookup-analysis data-result-sentence="${esc(query)}">
+    return `<section class="n5-result-composite n5-insight" data-lookup-analysis data-result-sentence="${esc(query)}" data-sentence-workspace>
       <div data-n5-translation-slot>${sentenceHeader(sentenceReading(query,analysis),settings)}</div>
       <section class="n5-result-surface n5-result-knowledge">
         ${knowledgeTabs('Kiến thức liên quan',KNOWLEDGE_TABS.map(([key,label])=>[key,label,sections[key]]),selected)}
@@ -256,8 +271,38 @@ export function createLookupUI(app) {
     }
     for (const panel of tabs.querySelectorAll('[data-result-panel]')) {
       panel.hidden=panel.dataset.resultPanel!==tab.dataset.resultTab;
+      if (!panel.hidden) activateWorkspacePanel(panel);
     }
     if (focus) tab.focus({preventScroll:true});
+  }
+
+  function activateWorkspacePanel(panel) {
+    const checker=panel.querySelector('[data-workspace-checker]');
+    const expression=panel.querySelector('[data-workspace-expression]');
+    if (checker && !checker.hasChildNodes()) {
+      checker.textContent='Đang mở bộ kiểm tra câu…';
+      import('../learning/checker-view.js').then(({mountGrammarChecker})=>{
+        if (!checker.isConnected) return;
+        mountGrammarChecker(checker,{sentence:checker.dataset.workspaceChecker},learningHooks());
+      }).catch(()=>{checker.textContent='Chưa mở được bộ kiểm tra câu.';});
+    }
+    if (expression && !expression.hasChildNodes()) {
+      const model=dialog?.contains(panel)?frames.at(-1)?.model:rendered?.model;
+      expression.textContent='Đang đối chiếu cách diễn đạt…';
+      import('./sentence-register.js').then(({equivalentRegister})=>{
+        if (!expression.isConnected) return;
+        const suggestion=equivalentRegister(model?.analysis);
+        expression.innerHTML=suggestion?'<p>'+esc(suggestion.label)+'</p><p lang="ja">'+esc(suggestion.text)+'</p>'+
+          detailButton('dialog-search',suggestion.text,'Phân tích cách nói này'):
+          '<p>Chưa đủ căn cứ để đề xuất câu tương đương. Có thể xem quy tắc và ví dụ bên dưới.</p>';
+      }).catch(()=>{expression.textContent='Chưa mở được phần diễn đạt.';});
+    }
+  }
+
+  function learningHooks() {
+    return {open:(type,id,payload)=>openDetail(type,id,document.activeElement,payload),
+      mistake:app.mistake, audio:app.audio, lessonFor:id=>app.item('grammar',id)?.lesson,
+      check:(sentence,options)=>getClient().check(sentence,options)};
   }
 
   function analysisPanel(analysis, expanded, kanaSuggestion, query, selected) {
@@ -713,7 +758,7 @@ export function createLookupUI(app) {
           return;
         }
         frame.controller?.abort();
-        const next={type:'dialog-search',id:query,input:query,scroll:0,payload:{live:!submitted,translationSubmitted:submitted}};
+        const next={type:'dialog-search',id:query,input:query,scroll:0,payload:{...frame.payload,live:!submitted,translationSubmitted:submitted}};
         frames[frames.length-1]=next;
         showFrame(next);
         return;
@@ -860,11 +905,11 @@ export function createLookupUI(app) {
   async function showFrame(frame) {
     const title = dialog.querySelector('h2');
     const body = dialog.querySelector('.n5-lookup-detail');
-    app.toolFrame?.(frames.slice().reverse().find(({type}) => type === 'builder' || type === 'checker')?.type || '');
+    app.toolFrame?.(frames.findLast(frame=>['builder','checker','particle-studio'].includes(frame.type) || frame.payload?.workspace)?.type || '');
     dialog.querySelector('[data-lookup="detail-back"]').hidden = frames.length < 2;
     dialog.querySelector('[data-lookup="detail-appearance"]').hidden=frame.type==='palette';
     const search=dialog.querySelector('[data-dialog-search] input');
-    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge','dialog-search'].includes(frame.type));
+    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge','dialog-search','particle-studio'].includes(frame.type));
     if (search.value!==frame.input) search.value=frame.input;
     if (frame.elements) {
       title.textContent = frame.heading;
@@ -895,7 +940,13 @@ export function createLookupUI(app) {
       search.focus({preventScroll:true});
       return;
     } else if (frame.type === 'dialog-search') {
-      title.textContent = 'Tra cứu';
+      title.textContent = frame.payload?.workspace ? 'Không gian học câu' : 'Tra cứu';
+      if (!frame.id) {
+        body.innerHTML='<p>Nhập một câu tiếng Nhật vào ô tra cứu và nhấn Enter để phân tích.</p>';
+        frame.ready=true;
+        search.focus({preventScroll:true});
+        return;
+      }
       body.innerHTML = loadingMarkup('Đang tra cứu…');
       body.scrollTop = 0;
       try {
@@ -918,17 +969,25 @@ export function createLookupUI(app) {
       try {
         const module = building ? await import('../learning/builder.js') : await import('../learning/checker-view.js');
         if (frames.at(-1) !== frame || !dialog.open) return;
-        const hooks = {
-          open:(type,id,payload) => openDetail(type,id,document.activeElement,payload),
-          mistake:app.mistake, audio:app.audio, lessonFor:id => app.item('grammar',id)?.lesson,
-          check:(sentence,options) => getClient().check(sentence,options),
-        };
+        const hooks = learningHooks();
         if (building) module.mountSentenceBuilder(body,{grammarId:frame.id || undefined,...frame.payload},hooks);
         else module.mountGrammarChecker(body,{sentence:frame.id || '',...frame.payload},hooks);
       } catch {
         if (frames.at(-1) !== frame || !dialog.open) return;
         body.innerHTML = '<p role="status">Chưa mở được công cụ. Hãy thử lại.</p>';
       }
+    } else if (frame.type === 'particle-studio') {
+      title.textContent='Luyện trợ từ · 助詞';
+      body.innerHTML=loadingMarkup('Đang mở bài luyện trợ từ…');
+      const studio=await import('../grammar/particle-studio.js').catch(()=>null);
+      if (frames.at(-1)!==frame || !dialog.open) return;
+      const root=document.createElement('section');
+      body.replaceChildren(root);
+      if (studio) studio.mountParticleStudio(root,{...frame.payload,ruby:(text,kana)=>verifiedRuby(text,kana,settings.furigana),
+        reading:()=>settings.furigana,toggleReading:()=>toggleDisplay('furigana'),
+        open:(type,id,origin)=>type==='mistakes'?app.openCourse(()=>app.goModule('mistakes')):openDetail(type,id,origin),
+        review:app.review,mistake:app.mistake,message:app.message});
+      else root.textContent='Chưa mở được bài luyện. Hãy thử lại.';
     } else if (frame.type === 'word-knowledge') {
       const lemma = frame.payload?.lemma;
       title.textContent = 'Sơ đồ kiến thức';
@@ -1297,6 +1356,7 @@ export function createLookupUI(app) {
       case 'kanji':
       case 'lesson':
       case 'grammar':
+      case 'particle-studio':
       case 'kanji-char':
       case 'alternative':
       case 'builder':

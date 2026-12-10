@@ -407,7 +407,7 @@ test('contextual lookup supports IME and preserves a grammar exercise on return'
   assert.equal(await page.locator('#globalSearchInput').inputValue(),'薬を飲んでから寝なければなりません。');
   assert.equal(await analysis.getByRole('tab',{name:'Ngữ pháp',exact:true}).getAttribute('aria-selected'),'true');
   await analysis.getByRole('tab',{name:'Tổng hợp',exact:true}).click();
-  await analysis.locator('.n5-lookup-phrases [data-lookup="part"]').filter({hasText:'飲んでから'}).first().click();
+  await analysis.locator('.n5-lookup-phrases').getByRole('button',{name:'飲んでから',exact:true}).first().click();
   await dialog.getByRole('button',{name:'飲',exact:true}).click();
   await dialog.getByText(/Thứ tự nét ·/).click();
   assert(await dialog.locator('svg.n5-lookup-strokes path').count() > 0);
@@ -1555,6 +1555,11 @@ test('handwriting dialog keeps controls visible and scrolls internally at normal
   await expand.click();
   await panel.locator('[data-handwriting-char="着"]').waitFor();
   assert.match(await panel.locator('#handwritingSearchResults').innerText(),/Kho mở rộng · 6[.\s]703 mẫu ngoại tuyến/);
+  assert.equal(await panel.locator('.n5-handwriting-top button').count(),5);
+  const top=await panel.locator('.n5-handwriting-top').boundingBox();
+  const scrollBody=await body.boundingBox();
+  assert(top.y>=scrollBody.y && top.y+top.height<=scrollBody.y+scrollBody.height,'the five suggestions fit without scrolling');
+  await panel.locator('.n5-handwriting-more summary').click();
 
   for (const [width,height,columns] of [[1920,1080,2],[1366,768,2],[1280,720,2],[390,844,1],[375,667,1],
       [1093,614,2],[910,512,1]]) {
@@ -1932,7 +1937,7 @@ test('6.1 sentence insight keeps context while mobile gestures dismiss one sheet
   assert.equal(await expanded.evaluate(node=>node.open),false);
   await expanded.locator('summary').click();
   await insight.getByRole('tab',{name:'Tổng hợp'}).click();
-  await insight.locator('.n5-insight-phrase button').filter({hasText:'買った'}).first().click();
+  await insight.locator('.n5-insight-phrase').getByRole('button',{name:'買った',exact:true}).first().click();
   const dialog=page.getByRole('dialog');
   const grab=dialog.locator('.n5-sheet-grab');
   const content=dialog.locator('.n5-lookup-detail');
@@ -2524,7 +2529,7 @@ test('Alpha 2 links the sample sentence to both roots and grammar while restorin
   await area.locator('.n5-translation-output').getByText('Tôi vẫn chưa đọc cuốn sách đã mua hôm qua.',{exact:true}).waitFor();
   await area.locator('[data-translation-result]').getByText(/Khi câu tiếng Nhật lược chủ thể/).waitFor();
   const overview=area.getByRole('tabpanel',{name:'Tổng hợp'});
-  const bought=overview.locator('.n5-token').filter({hasText:'買った'}).first();
+  const bought=overview.getByRole('button',{name:'買った',exact:true}).first();
   await bought.scrollIntoViewIfNeeded();
   const mainScroll=()=>page.locator('#mainContainer').evaluate(node=>node.scrollTop);
   const before=await mainScroll();
@@ -2547,7 +2552,7 @@ test('Alpha 2 links the sample sentence to both roots and grammar while restorin
   assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
   assert.equal(await mainScroll(),before);
   assert(await bought.evaluate(node=>document.activeElement===node));
-  await overview.locator('.n5-token').filter({hasText:'読んでいません'}).first().click();
+  await overview.getByRole('button',{name:'読んでいません',exact:true}).first().click();
   await page.getByRole('dialog').getByRole('button',{name:'Mở mục từ gốc 読む'}).click();
   await page.getByRole('dialog',{name:'読む',exact:true}).getByRole('button',{name:'Đóng',exact:true}).click();
   for (const [id,title] of [['relative-clause','Mệnh đề bổ nghĩa danh từ'],['mada-teinai','まだ～ていません']]) {
@@ -2577,9 +2582,11 @@ test('Character and Grammar Studios open from study routes with verified strokes
   const grammar=page.getByRole('dialog',{name:'～たことがある',exact:true});
   await grammar.getByRole('navigation',{name:'Nội dung bài'}).getByRole('button',{name:'Phân biệt',exact:true}).click();
   const compare=grammar.locator('[data-section="distinguish"][open]');
-  await compare.getByText('日本へ行きました。',{exact:true}).waitFor();
-  await compare.getByText('日本へ行ったことがあります。',{exact:true}).waitFor();
-  await compare.getByText('日本へ行ったことがありません。',{exact:true}).waitFor();
+  for (const jp of ['日本へ行きました。','日本へ行ったことがあります。','日本へ行ったことがありません。']) {
+    const example=compare.locator('[data-example-jp="'+jp+'"]');
+    await example.waitFor();
+    assert(await example.locator('ruby rt').count()>0);
+  }
 });
 
 test('Alpha 3 Book Edition saves a tapped word and reaches the same Flashcard and review record', {timeout:120_000}, async t=>{
@@ -2951,4 +2958,63 @@ test('Beta Flashcards use the selected palette and readable typography on every 
   assert.equal(await card.locator('.flashcard-front-face').isVisible(),false);
   assert.equal(await card.locator('.flashcard-back-face').isVisible(),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+});
+
+test('6.2 Particle Studio accepts contextual alternatives and connects mistakes and grammar', {timeout:90_000}, async t=>{
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],colorScheme:'dark'});
+  await page.locator('[data-mobile-tab=practice]').click();
+  await page.locator('[data-nav=particleStudio]').click();
+  const dialog=page.getByRole('dialog');
+  const form=dialog.locator('.n5-particle-exercise');
+  const slots=form.locator('select');
+  await slots.nth(0).selectOption('が');
+  const furigana=dialog.getByRole('button',{name:'Furigana',exact:true});
+  await furigana.click();
+  assert.equal(await form.locator('rt').first().isVisible(),false);
+  await furigana.click();
+  assert(await form.locator('rt').first().isVisible());
+  assert.equal(await slots.nth(0).inputValue(),'が');
+  await slots.nth(1).selectOption('で');
+  await slots.nth(2).selectOption('を');
+  await form.getByRole('button',{name:'Kiểm tra',exact:true}).click();
+  assert.match(await dialog.locator('[data-particle-feedback]').textContent(),/^Đúng/u);
+  assert.match(await dialog.locator('[data-particle-stats]').textContent(),/1\/1/);
+  await dialog.getByRole('button',{name:'Mở kiến thức',exact:true}).click();
+  await dialog.getByRole('heading',{name:'は và が',exact:true}).waitFor();
+  await dialog.getByRole('button',{name:'Quay lại',exact:true}).click();
+  assert.match(await dialog.locator('[data-particle-stats]').textContent(),/1\/1/);
+  await dialog.locator('[name=particles]').selectOption('は');
+  await slots.nth(0).selectOption('を');
+  await slots.nth(1).selectOption('に');
+  await slots.nth(2).selectOption('が');
+  await form.getByRole('button',{name:'Kiểm tra',exact:true}).click();
+  await page.waitForFunction(()=>state.mistakes.some(item=>item.source==='particle-studio' && item.exerciseId==='library-action'));
+  assert.equal(await dialog.locator('[data-particle-reasons] li').count(),3);
+  assert.match(await dialog.locator('[data-particle-stats]').textContent(),/1\/2/);
+  await dialog.getByRole('button',{name:'Sổ tay câu sai',exact:true}).click();
+  await page.getByRole('button',{name:'Luyện lại trợ từ',exact:true}).click();
+  assert.match(await dialog.locator('.n5-particle-studio').innerText(),/thói quen.*thư viện/);
+});
+
+test('6.2 Sentence Workspace reuses the submitted text for particles, checking and register', {timeout:90_000}, async t=>{
+  const {page}=await openApp(t,{viewport:{width:1280,height:800}});
+  const query='本を読みました。';
+  await lookup(page,query);
+  const workspace=page.locator('[data-sentence-workspace]');
+  await workspace.getByRole('tab',{name:'Trợ từ',exact:true}).click();
+  const particle=workspace.locator('[data-result-panel=particles]');
+  assert.match(await particle.innerText(),/tân ngữ/);
+  await particle.getByRole('button',{name:'Luyện trợ từ',exact:true}).click();
+  const dialog=page.getByRole('dialog');
+  await dialog.locator('.n5-particle-exercise').waitFor();
+  await dialog.getByRole('button',{name:'Đóng',exact:true}).click();
+  assert.equal(await workspace.getByRole('tab',{name:'Trợ từ',exact:true}).getAttribute('aria-selected'),'true');
+  await workspace.getByRole('tab',{name:'Kiểm tra câu',exact:true}).click();
+  const checker=workspace.locator('[data-workspace-checker]');
+  assert.equal(await checker.locator('textarea').inputValue(),query);
+  await checker.getByRole('button',{name:'Kiểm tra câu',exact:true}).click();
+  await checker.locator('[data-checker-status]').waitFor();
+  await workspace.getByRole('tab',{name:'Cách diễn đạt',exact:true}).click();
+  await workspace.getByText('本を読んだ。',{exact:true}).waitFor();
+  assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
 });

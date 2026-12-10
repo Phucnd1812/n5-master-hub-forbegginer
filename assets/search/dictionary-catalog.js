@@ -77,7 +77,7 @@ export function createDictionaryCatalog(fetcher = fetch) {
     if (!reference) return {words:[],kanji:[]};
     const requests = [...keys].filter(key=>reference.words.includes(key)).slice(0,12);
     const [shards,profile] = await Promise.all([
-      Promise.all(requests.map(key=>optional('words/'+key+'.json?v=4'))),
+      Promise.all(requests.map(key=>optional('words/'+key+'.json?v=5'))),
       query.singleKanji ? kanji(query.singleKanji) : null,
     ]);
     const seen = new Set();
