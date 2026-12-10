@@ -41,17 +41,18 @@
   async function show(host,state) {
     if (!enabled || !host?.isConnected || !states.has(state) || !snapshot().show) return;
     clear(host);
-    const ticket={};
-    tickets.set(host,ticket);
+    const picture=document.createElement('picture');
+    picture.dataset.usagiState=state;
+    picture.setAttribute('aria-hidden','true');
+    tickets.set(host,picture);
+    host.append(picture);
     try {
       manifest ??= fetch(new URL('manifest.json',base)).then(response=>{
         if (!response.ok) throw Error('Chưa tải được bộ ảnh Usagi.');
         return response.json();
       }).catch(()=>{manifest=undefined;return null;});
       const mapping=(await manifest)?.[state];
-      if (!mapping || !host.isConnected || tickets.get(host)!==ticket || !snapshot().show) return;
-      const picture=document.createElement('picture');
-      picture.dataset.usagiState=state;
+      if (!mapping || !picture.isConnected || tickets.get(host)!==picture || !snapshot().show) {picture.remove();return;}
       const source=document.createElement('source');
       source.type='image/webp';
       source.srcset=path(mapping.webp,'assets/'+state+'-256.webp')+' 1x, '+path(mapping.webp2x,'assets/'+state+'-512.webp')+' 2x';
@@ -61,11 +62,10 @@
       img.height=96;
       img.decoding='async';
       img.loading='lazy';
-      img.src=path(mapping.pngFallback,'assets/'+state+'-512.png');
       img.addEventListener('error',()=>picture.remove(),{once:true});
       picture.append(source,img);
-      host.append(picture);
-    } catch { /* Decorative artwork can be unavailable offline. */ }
+      img.src=path(mapping.pngFallback,'assets/'+state+'-512.png');
+    } catch { picture.remove(); }
   }
 
   function thinking(host,signal) {

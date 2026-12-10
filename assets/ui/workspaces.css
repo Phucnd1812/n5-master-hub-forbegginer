@@ -24,7 +24,7 @@
 #n5SentenceText { font: inherit; font-size: max(1rem,16px); }
 .n5-workspace-primary {
   background: var(--n5-accent-strong);
-  color: var(--n5-surface);
+  color: var(--n5-on-accent);
   font-weight: 720;
 }
 .n5-workspace-tabs {
@@ -39,6 +39,8 @@
   border-color: var(--n5-accent-strong);
   background: var(--n5-accent-soft);
 }
+.n5-workspace-tabs [aria-selected=true] { box-shadow: inset 0 -2px var(--n5-accent-strong); }
+.n5-particle-heading [data-usagi-state] { margin-inline-start: .4rem; }
 .n5-workspace-inline, .n5-particle-options { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .n5-particle-columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(13rem,25%); gap: 1rem; align-items: start; }
 .n5-workspace-sheet > :is(h2,h3,p,div,details,ol,ul) + :is(h2,h3,p,div,details,ol,ul) { margin-block-start: .75rem; }

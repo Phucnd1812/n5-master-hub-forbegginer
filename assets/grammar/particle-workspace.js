@@ -77,7 +77,7 @@ export function mountParticleWorkspace(root,hooks) {
     return '<div class="n5-workspace-inline"><label>Phạm vi luyện <select name="particle-filter"><option value="all">Tổng hợp</option>'+
       filterValues.map(([id,label])=>'<option value="'+esc(id)+'" '+(filter===id?'selected':'')+'>'+esc(label)+'</option>').join('')+
       '</select></label>'+button('reading','Furigana','',`aria-pressed="${reading()}"`)+'</div>'+
-      '<h2>'+esc(set.section)+'</h2><p>'+esc(set.context)+'</p>'+
+      '<h2 class="n5-particle-heading">'+esc(set.section)+'<span data-usagi-slot="study"></span></h2><p>'+esc(set.context)+'</p>'+
       '<div class="n5-particle-exercise" lang="ja">'+set.chunks.map((part,i)=>'<span class="n5-particle-clause">'+ruby(part,set.readings[i])+
         (i<set.slots.length?button('slot',answers[i]||'（　）',i,'aria-label="Ô trợ từ '+(i+1)+(answers[i]?', '+esc(answers[i]):', chưa chọn')+
           '" aria-pressed="'+(i===active)+'" '+(result?'disabled':'')):'')+'</span>').join(' ')+'</div>'+
@@ -189,6 +189,6 @@ export function mountParticleWorkspace(root,hooks) {
     }
   });
   render();
-  hooks.feedback?.('study',pane.querySelector('[data-usagi-slot=practice]'));
+  hooks.feedback?.('study',pane.querySelector('[data-usagi-slot=study]'));
   root.n5RefreshReading=()=>root.querySelectorAll('rt').forEach(node=>{node.hidden=!reading();});
 }
