@@ -23,6 +23,7 @@ let browser, site;
 let networkAvailable = true;
 let published = release;
 let missingIcon = false;
+let missingUsagi = false;
 let staleShell = false;
 let shellRequests = 0;
 
@@ -42,7 +43,8 @@ const server = http.createServer((request, response) => {
   const file = path.resolve(root, name);
   const mime = types[path.extname(name)];
   if (!pathname.startsWith(project) || !file.startsWith(root + path.sep) || !mime ||
-    !fs.existsSync(file) || (missingIcon && name === installIcon)) {
+    !fs.existsSync(file) || (missingIcon && name === installIcon) ||
+    (missingUsagi && name === 'assets/mascots/usagi/assets/welcome-512.webp')) {
     return response.writeHead(404).end();
   }
   if (name === 'index.html' && published === nextRelease) shellRequests++;
@@ -723,9 +725,9 @@ async function checkCandidate(page) {
   await page.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()).installing);
 }
 
-for (const failure of ['missing icon', 'stale HTML']) {
+for (const failure of ['missing icon', 'missing Usagi image', 'stale HTML']) {
   test(`PWA keeps the active offline version after an update with ${failure}`, {timeout:90_000}, async t => {
-    t.after(() => {networkAvailable = true; published = release; missingIcon = false; staleShell = false;});
+    t.after(() => {networkAvailable = true; published = release; missingIcon = false; missingUsagi = false; staleShell = false;});
     const {page} = await openApp(t);
     const id = await page.evaluate(() => {
       const id = VOCAB_DATA[0].id;
@@ -738,6 +740,7 @@ for (const failure of ['missing icon', 'stale HTML']) {
     await go(page,'backup');
     published = nextRelease;
     missingIcon = failure === 'missing icon';
+    missingUsagi = failure === 'missing Usagi image';
     staleShell = failure === 'stale HTML';
     await checkCandidate(page);
     await page.getByText(/Chưa tải được bản cập nhật/).first().waitFor();
@@ -3079,4 +3082,37 @@ test('6.3 Personal Dictionary saves one entry and keeps its backup out of Cloud 
     n5RestoreSnapshot(n5ValidateBackup(old));
   });
   assert.equal(await page.evaluate(()=>n5PersonalDictionary.snapshot().entries[0]?.note),'Đọc thành tiếng');
+});
+
+test('public Usagi shows by default, works offline and remembers an opt-out', {timeout:90_000}, async t=>{
+  t.after(()=>{networkAvailable=true;});
+  const {page}=await openApp(t,{...playwright.devices['iPhone 13'],reducedMotion:'reduce'});
+  const showPose=async state=>{
+    const image=page.locator(`[data-usagi-state=${state}] img`);
+    await image.waitFor();
+    await page.waitForFunction(state=>document.querySelector(`[data-usagi-state=${state}] img`)?.naturalWidth>0,state);
+    assert.equal(await image.getAttribute('alt'),'');
+    assert.equal(await image.evaluate(node=>getComputedStyle(node.parentElement).animationName),'none');
+  };
+  await showPose('welcome');
+  const cached=await page.evaluate(async()=>{
+    const cache=await caches.open('n5-master-hub:'+location.pathname+':'+
+      document.querySelector('meta[name=n5-release]').content);
+    return (await cache.keys()).filter(request=>request.url.includes('/assets/mascots/usagi/')).length;
+  });
+  assert.equal(cached,19);
+
+  networkAvailable=false;
+  assert.equal((await page.reload()).status(),200);
+  await showPose('welcome');
+  await go(page,'particleStudio');
+  await showPose('study');
+  await go(page,'backup');
+  const toggle=page.getByRole('checkbox',{name:'Hiện Usagi',exact:true});
+  assert(await toggle.isChecked());
+  await toggle.uncheck();
+  await page.reload();
+  assert.equal(await page.locator('[data-usagi-state]').count(),0);
+  await go(page,'backup');
+  assert.equal(await toggle.isChecked(),false);
 });

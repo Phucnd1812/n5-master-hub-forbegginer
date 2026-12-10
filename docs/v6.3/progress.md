@@ -10,4 +10,8 @@ Mốc gốc là `22e5cea`. PR #23 đã merge và mã HTML GitHub Pages khớp v6
 | D. Washi Usagi | Kiểm tra ZIP có đúng sáu tư thế và ba biến thể ảnh mỗi tư thế. Mã component và cache có trong RC. Tài nguyên giữ nguyên byte và được đóng kèm bản xem thử cục bộ riêng. Trang công khai dùng giao diện trung tính trong khi chờ xác minh quyền sử dụng công khai. |
 | E. Kiểm định | Đã thử nâng cấp PWA trên Chromium và WebKit, quay lui trên Chromium, kiểm kê từ điển và ngữ pháp, đo tốc độ và chụp ảnh. [Báo cáo kiểm định](quality.md). Theo dõi hồi quy trên [PR #24](https://github.com/Phucnd1812/n5-master-hub-forbegginer/pull/24). |
 
-Ứng viên phát hành đang chờ Product Owner duyệt trên PR #24. GitHub Pages phục vụ v6.2.0-rc.1. Việc phát hành bản 6.3 và sử dụng ảnh Usagi công khai có các bước duyệt riêng.
+PR #24 đã merge và đưa v6.3.0-rc.1 lên GitHub Pages.
+
+## v6.3.0-rc.2
+
+Product Owner xác nhận đưa bộ Usagi Companion lên website. Phiên bản này bật bộ sáu tư thế với các ảnh WebP 256/512 và PNG dự phòng. Tùy chọn đã lưu được giữ khi cập nhật. Ảnh được tải vào cùng cache của phiên bản trước khi service worker mới kích hoạt.

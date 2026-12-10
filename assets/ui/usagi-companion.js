@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const key='n5_usagi_preferences_v1';
-  const enabled=document.querySelector('meta[name="n5-usagi-preview"]')?.content==='enabled';
+  const enabled=document.querySelector('meta[name="n5-usagi-companion"]')?.content==='enabled';
   const base=new URL('assets/mascots/usagi/',document.baseURI);
   const states=new Set(['welcome','study','thinking','celebrate','encourage','sleep']);
   const tickets=new WeakMap();

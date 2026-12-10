@@ -1,4 +1,4 @@
-const RELEASE = '6.3.0-rc.1';
+const RELEASE = '6.3.0-rc.2';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -117,14 +117,13 @@ self.addEventListener('install', event => {
       throw new Error('The published app shell does not match this service worker');
     }
     const cache = await caches.open(cacheName);
-    await cache.addAll(Array.from(assets, publicRequest));
-    const hasPrivateUsagi=(await page.clone().text()).includes('<meta name="n5-usagi-preview" content="enabled">');
-    if (hasPrivateUsagi) {
+    const urls = Array.from(assets, publicRequest);
+    if ((await page.clone().text()).includes('<meta name="n5-usagi-companion" content="enabled">')) {
       const art=['manifest.json',...usagiStates.flatMap(state=>
         ['256.webp','512.webp','512.png'].map(file=>'assets/'+state+'-'+file))];
-      // The app can still update if optional preview artwork is missing.
-      try {await cache.addAll(art.map(file=>publicRequest(new URL(file,usagiRoot))));} catch {}
+      urls.push(...art.map(file=>publicRequest(new URL(file,usagiRoot))));
     }
+    await cache.addAll(urls);
     await cache.put(shell.href, page);
   })());
 });
