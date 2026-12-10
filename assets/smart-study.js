@@ -413,6 +413,8 @@
     return JSON.stringify([p?.id, p?.started, p?.index, p?.ended, p?.revealed, p?.items.map(item => item.id), p?.results.map(result => result?.result), data.settings]);
   }
 
+  let lastCelebrated;
+
   function render(container) {
     let data;
     try { data = read(); }
@@ -431,6 +433,16 @@
       <p class="${quiet}">${engine.streak(data.days)} ngày học liên tiếp · Thời lượng là mục tiêu, bạn có thể học tiếp khi cần.</p></header>
       ${playing ? questionHtml(plan) : planHtml(data) + dueNotice(data.plan && !data.plan.ended ? data.plan.settings : data.settings) + settingsHtml(data.settings) + historyHtml(data)}
     </div>`;
+    if (window.n5Usagi?.enabled && plan?.ended && outcomes(plan).length===plan.items.length && lastCelebrated!==plan.id) {
+      const summary=container.querySelector('[aria-label="Tóm tắt buổi học"] h2');
+      if (summary) {
+        lastCelebrated=plan.id;
+        const slot=document.createElement('span');
+        slot.dataset.usagiSlot='complete';
+        summary.after(slot);
+        void window.n5Usagi.show(slot,'celebrate');
+      }
+    }
     trackClock(plan);
   }
 

@@ -101,6 +101,7 @@ export function createLookupUI(app) {
   let dialogTimer;
   let nextTabsId = 0;
   let previewRequest, previewModel;
+  const workspaceModels=new WeakMap();
 
   let catalog;
   const getCatalog = () => catalog ??= import('./dictionary-catalog.js').then(module=>module.getDictionaryCatalog()).catch(()=>null);
@@ -114,6 +115,7 @@ export function createLookupUI(app) {
     (frames.at(-1)?.model || rendered?.model)?.results.find(entry => entry.type === 'grammar' && entry.id === id)?.title ||
     plain(app.item('grammar',id)?.title) || 'Ngữ pháp liên quan';
   const rubric = (value, reading, query) => japanese(value, reading, settings.furigana, query);
+  const savePersonalButton=entry=>detailButton('save-personal',JSON.stringify(entry),'Lưu vào từ điển cá nhân');
 
   function getClient() {
     const current = app.dictionaryRevision();
@@ -192,12 +194,12 @@ export function createLookupUI(app) {
     </div>`;
   }
 
-  function sentencePanel(analysis,query,selected='overview',expanded=false) {
+  function sentencePanel(analysis,query,selected='overview',expanded=false,workspace=false) {
     const parts=analysis?.parts || [];
     const term=(part,index)=>{
       if (!part.lemma && !part.grammar) return '<span lang="ja">'+esc(part.text || part.jp)+'</span>';
       const ambiguous=part.alternatives?.some(option=>option.lemma.jp===part.lemma?.jp && option.lemma.kana!==part.lemma?.kana);
-      const display=settings.furigana && !ambiguous?verifiedRuby(part.jp,part.kana):esc(part.jp);
+      const display=(workspace || settings.furigana) && !ambiguous?verifiedRuby(part.jp,part.kana,settings.furigana):esc(part.jp);
       return button('part',index,'<span lang="ja">'+display+'</span>',
         'class="n5-token '+tokenClass(part)+'" aria-label="'+esc(part.jp)+'"');
     };
@@ -221,6 +223,8 @@ export function createLookupUI(app) {
     const vocabulary=parts.map((part,index)=>part.kind==='word'?
       '<div class="n5-insight-word">'+term(part,index)+'<div>'+labelLine('',part.vi || 'Chưa có nghĩa tiếng Việt trong kho.')+
       (part.sense?labelLine('Cụm dùng theo ngữ cảnh',part.sense.phrase):'')+
+      (workspace && part.lemma?'<div class="n5-lookup-actions">'+savePersonalButton({kind:'vocab',sourceId:part.lemma.id,
+        title:part.lemma.jp,reading:part.lemma.kana,meaning:part.lemma.vi,source:'Không gian học câu'})+'</div>':'')+
       '</div></div>':'').join('');
     const details=parts.map((part,index)=>part.kind==='punct'?'':part.kind==='unknown'?
       '<div class="n5-lookup-term"><span lang="ja">'+esc(part.text)+'</span><p>Chưa nhận diện</p></div>':
@@ -235,7 +239,7 @@ export function createLookupUI(app) {
     const quickForm=mainForm ? formSummary(mainForm.form) +
       detailButton('part',parts.indexOf(mainForm),'Xem từng bước chia') : '';
     const particles=parts.flatMap((part,index)=>part.kind==='function' && part.role?
-      ['<li>'+term(part,index)+'<p>'+esc(part.vi || part.role)+'</p></li>']:[]);
+      ['<li>'+term(part,index)+'<p>'+esc(part.vi || part.role)+'</p>'+detailButton('learn-particle',part.jp,'Luyện '+part.jp)+'</li>']:[]);
     const sentence=analysis?.japanese || query;
     const japanese=HAS_JAPANESE.test(sentence);
     const sections={
@@ -257,6 +261,9 @@ export function createLookupUI(app) {
     };
     return `<section class="n5-result-composite n5-insight" data-lookup-analysis data-result-sentence="${esc(query)}" data-sentence-workspace>
       <div data-n5-translation-slot>${sentenceHeader(sentenceReading(query,analysis),settings)}</div>
+      <div class="n5-lookup-actions">${workspace?detailButton('workspace-save','','Lưu câu vào từ điển cá nhân')+
+        detailButton('workspace-card','','Tạo Flashcard'):
+        detailButton('open-workspace',query,'Mở không gian học câu')}</div>
       <section class="n5-result-surface n5-result-knowledge">
         ${knowledgeTabs('Kiến thức liên quan',KNOWLEDGE_TABS.map(([key,label])=>[key,label,sections[key]]),selected)}
       </section>
@@ -287,7 +294,8 @@ export function createLookupUI(app) {
       }).catch(()=>{checker.textContent='Chưa mở được bộ kiểm tra câu.';});
     }
     if (expression && !expression.hasChildNodes()) {
-      const model=dialog?.contains(panel)?frames.at(-1)?.model:rendered?.model;
+      const model=workspaceModels.get(panel.closest('[data-n5-workspace]')) ||
+        (dialog?.contains(panel)?frames.at(-1)?.model:rendered?.model);
       expression.textContent='Đang đối chiếu cách diễn đạt…';
       import('./sentence-register.js').then(({equivalentRegister})=>{
         if (!expression.isConnected) return;
@@ -303,6 +311,132 @@ export function createLookupUI(app) {
     return {open:(type,id,payload)=>openDetail(type,id,document.activeElement,payload),
       mistake:app.mistake, audio:app.audio, lessonFor:id=>app.item('grammar',id)?.lesson,
       check:(sentence,options)=>getClient().check(sentence,options)};
+  }
+
+  function mountSentenceWorkspace(root,{sentence=''}={}) {
+    root.innerHTML=`<header class="n5-learning-header"><h1>Không gian học câu</h1></header>
+      <form class="n5-workspace-form"><label for="n5SentenceText">Câu hoặc đoạn văn</label>
+        <textarea id="n5SentenceText" name="sentence" rows="4" maxlength="3000" spellcheck="false"></textarea>
+        <div class="n5-lookup-actions"><button class="n5-lookup-chip n5-workspace-primary" type="submit">Phân tích</button>
+          ${detailButton('workspace-translate','','Dịch')}${detailButton('workspace-listen','','Nghe')}
+          ${detailButton('workspace-clear','','Xóa')}
+          ${button('workspace-reading','','Furigana',`class="n5-lookup-chip" aria-pressed="${settings.furigana}"`)}
+        </div><div class="n5-workspace-examples"></div></form>
+      <p class="n5-result-note" role="status" data-workspace-status></p><span data-usagi-slot="thinking"></span><div data-workspace-results></div>`;
+    const form=root.querySelector('form');
+    const input=form.elements.sentence;
+    const results=root.querySelector('[data-workspace-results]');
+    const status=root.querySelector('[data-workspace-status]');
+    let request, query='', analyzed;
+    input.value=sentence;
+    function examples() {
+      const history=app.recent().filter(text=>text.length>5).slice(0,3);
+      form.querySelector('.n5-workspace-examples').innerHTML='<details><summary>Ví dụ và tra cứu gần đây</summary><div class="n5-lookup-actions">'+
+        [...new Set(['本を読みました。','駅で切符を買いました。',...history])].map(text=>detailButton('workspace-example',text,text)).join('')+'</div></details>';
+    }
+    examples();
+    function selectedTab() { return results.querySelector('[data-result-tab][aria-selected=true]')?.dataset.resultTab; }
+    async function run(submitted) {
+      const text=input.value.trim();
+      if (!text) { input.focus(); return; }
+      if (text===query) {
+        mountTranslation(results,text,analyzed,submitted,false);
+        return;
+      }
+      request?.abort();
+      translationView?.cancelScope(results);
+      const current=new AbortController();
+      request=current;
+      status.textContent='Đang phân tích…';
+      results.setAttribute('aria-busy','true');
+      const finishThinking=window.n5Usagi?.thinking(root.querySelector('[data-usagi-slot=thinking]'),current.signal);
+      try {
+        const lead=splitDocument(text)[0]?.text || text;
+        const model=await getClient().search(lead,{signal:current.signal,limit:14});
+        if (current.signal.aborted) return;
+        analyzed=model?.analysis;
+        query=text;
+        workspaceModels.set(root,model);
+        results.innerHTML=sentencePanel(analyzed,text,selectedTab(),false,true);
+        results.querySelectorAll('[data-result-panel]:not([hidden])').forEach(activateWorkspacePanel);
+        mountTranslation(results,text,analyzed,submitted,false);
+        status.textContent=lead!==text?'Phần kiến thức phân tích câu đầu. Phần dịch dùng toàn bộ văn bản.':'';
+        (app.recordQuery || app.remember)(text);
+        examples();
+      } catch {
+        if (!current.signal.aborted) status.textContent='Chưa phân tích được câu. Hãy thử lại.';
+      } finally {
+        finishThinking?.();
+        if (request===current) results.removeAttribute('aria-busy');
+      }
+    }
+    form.addEventListener('submit',event=>{event.preventDefault();void run(false);});
+    input.addEventListener('input',()=>{
+      request?.abort();
+      translationView?.cancelScope(results);
+      status.textContent='';
+      results.removeAttribute('aria-busy');
+    });
+    root.addEventListener('click',event=>{
+      const tab=event.target.closest('[data-result-tab]');
+      if (tab) {selectKnowledge(tab);return;}
+      const control=event.target.closest('button[data-lookup]');
+      if (!control) return;
+      const {lookup:action,value}=control.dataset;
+      switch (action) {
+        case 'workspace-translate': void run(true); break;
+        case 'workspace-listen': if (input.value.trim()) app.audio(input.value.trim()===query?(analyzed?.japanese || query):input.value.trim()); break;
+        case 'workspace-reading':
+          toggleDisplay('furigana');
+          results.querySelectorAll('rt').forEach(node=>{node.hidden=!settings.furigana;});
+          control.setAttribute('aria-pressed',String(settings.furigana));break;
+        case 'workspace-card':
+        case 'workspace-save': {
+          const meaning=results.querySelector('.n5-translation-output')?.textContent || analyzed?.translation;
+          const item={kind:'sentence',title:query,meaning,reading:query===analyzed?.original?analyzed.readings:'',source:'Không gian học câu'};
+          if (action==='workspace-card') app.personalFlashcard(item);
+          else app.savePersonal(item);
+          break;
+        }
+        case 'save-personal': app.savePersonal(JSON.parse(value));break;
+        case 'workspace-clear':
+          request?.abort();translationView?.cancelScope(results);workspaceModels.delete(root);
+          input.value=query=status.textContent='';analyzed=null;results.replaceChildren();results.removeAttribute('aria-busy');input.focus();break;
+        case 'workspace-example': input.value=value;void run(false);break;
+        case 'learn-particle':
+        case 'particle-studio': app.openWorkspace('particleStudio',value?{particle:value}:undefined);break;
+        case 'open-workspace':
+        case 'dialog-search': app.openWorkspace('sentenceWorkspace',{sentence:value});break;
+        default: openDetail(action==='open-grammar'?'grammar':action,value,control,{model:workspaceModels.get(root)});
+      }
+    });
+    root.addEventListener('keydown',resultKeys);
+    root.n5SuspendWorkspace=()=>{
+      request?.abort();
+      translationView?.cancelScope(results);
+      status.textContent=results.getAttribute('aria-busy')==='true'?'':status.textContent;
+      results.removeAttribute('aria-busy');
+    };
+    root.n5ResumeWorkspace=()=>{
+      examples();
+      results.querySelectorAll('rt').forEach(node=>{node.hidden=!settings.furigana;});
+      form.querySelector('[data-lookup=workspace-reading]').setAttribute('aria-pressed',String(settings.furigana));
+      if (query && !results.querySelector('[data-translation-result]')) mountTranslation(results,query,analyzed,false,false);
+    };
+    if (sentence) void run(false);
+  }
+
+  async function mountParticleWorkspace(root,options={}) {
+    root.innerHTML='<header class="n5-learning-header"><h1>Luyện trợ từ <span lang="ja">助詞</span></h1></header><div data-particle-workspace></div>';
+    const {mountParticleWorkspace:mount}=await import('../grammar/particle-workspace.js');
+    const surface=root.querySelector('[data-particle-workspace]');
+    mount(surface,{...options,
+      ruby:(text,kana)=>verifiedRuby(text,kana,settings.furigana),reading:()=>settings.furigana,
+      toggleReading:()=>toggleDisplay('furigana'),review:app.review,mistake:app.mistake,message:app.message,
+      courseItem:id=>app.item('grammar',id),save:app.savePersonal,
+      feedback:(state,slot)=>window.n5Usagi?.show(slot,state),
+      open:(type,id,origin)=>['mistakes','smartStudy'].includes(type)?app.openCourse(()=>app.goModule(type)):openDetail(type,id,origin)});
+    root.n5ResumeWorkspace=()=>surface.n5RefreshReading?.();
   }
 
   function analysisPanel(analysis, expanded, kanaSuggestion, query, selected) {
@@ -567,6 +701,9 @@ export function createLookupUI(app) {
     const epoch = app.dictionaryRevision();
     const controller = startSearch();
     container.innerHTML = pendingLookup(query);
+    const slot=document.createElement('span');
+    container.querySelector('[role=status]')?.after(slot);
+    const finishThinking=window.n5Usagi?.thinking(slot,controller.signal);
     getClient().search(query,{signal:controller.signal,limit:CHUNK}).then(model => {
       if (!model || serial !== ticket || !app.current(query) || epoch !== app.dictionaryRevision()) return;
       rendered = {query, revision:epoch, model};
@@ -577,7 +714,7 @@ export function createLookupUI(app) {
         container.innerHTML = `<div class="n5-lookup"><h1>Kết quả cho “${esc(query)}”</h1>
           <p role="status">Chưa mở được công cụ tra cứu. Hãy thử tải lại trang.</p></div>`;
       }
-    });
+    }).finally(()=>finishThinking?.());
   }
 
   function startSearch() {
@@ -657,6 +794,9 @@ export function createLookupUI(app) {
     const control = event.target.closest('button[data-lookup]');
     if (!control) return;
     const {lookup:action, value} = control.dataset;
+    if (action==='learn-particle' || action==='particle-studio') {app.openWorkspace('particleStudio',value?{particle:value}:undefined);return;}
+    if (action==='open-workspace') {app.openWorkspace('sentenceWorkspace',{sentence:value});return;}
+    if (action==='save-personal') {app.savePersonal(JSON.parse(value));return;}
     if (action === 'filter') { app.setFilter(value); preserveButton(action,value); return; }
     if (action === 'setting') {
       toggleDisplay(value);
@@ -905,11 +1045,11 @@ export function createLookupUI(app) {
   async function showFrame(frame) {
     const title = dialog.querySelector('h2');
     const body = dialog.querySelector('.n5-lookup-detail');
-    app.toolFrame?.(frames.findLast(frame=>['builder','checker','particle-studio'].includes(frame.type) || frame.payload?.workspace)?.type || '');
+    app.toolFrame?.(frames.findLast(frame=>['builder','checker'].includes(frame.type) || frame.payload?.workspace)?.type || '');
     dialog.querySelector('[data-lookup="detail-back"]').hidden = frames.length < 2;
     dialog.querySelector('[data-lookup="detail-appearance"]').hidden=frame.type==='palette';
     const search=dialog.querySelector('[data-dialog-search] input');
-    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge','dialog-search','particle-studio'].includes(frame.type));
+    dialog.toggleAttribute('data-native-sheet',['vocab','kanji','kanji-char','grammar','part','inflection','related-item','alternative','word-knowledge','dialog-search'].includes(frame.type));
     if (search.value!==frame.input) search.value=frame.input;
     if (frame.elements) {
       title.textContent = frame.heading;
@@ -976,18 +1116,6 @@ export function createLookupUI(app) {
         if (frames.at(-1) !== frame || !dialog.open) return;
         body.innerHTML = '<p role="status">Chưa mở được công cụ. Hãy thử lại.</p>';
       }
-    } else if (frame.type === 'particle-studio') {
-      title.textContent='Luyện trợ từ · 助詞';
-      body.innerHTML=loadingMarkup('Đang mở bài luyện trợ từ…');
-      const studio=await import('../grammar/particle-studio.js').catch(()=>null);
-      if (frames.at(-1)!==frame || !dialog.open) return;
-      const root=document.createElement('section');
-      body.replaceChildren(root);
-      if (studio) studio.mountParticleStudio(root,{...frame.payload,ruby:(text,kana)=>verifiedRuby(text,kana,settings.furigana),
-        reading:()=>settings.furigana,toggleReading:()=>toggleDisplay('furigana'),
-        open:(type,id,origin)=>type==='mistakes'?app.openCourse(()=>app.goModule('mistakes')):openDetail(type,id,origin),
-        review:app.review,mistake:app.mistake,message:app.message});
-      else root.textContent='Chưa mở được bài luyện. Hãy thử lại.';
     } else if (frame.type === 'word-knowledge') {
       const lemma = frame.payload?.lemma;
       title.textContent = 'Sơ đồ kiến thức';
@@ -1004,6 +1132,11 @@ export function createLookupUI(app) {
       if (frames.at(-1) !== frame || !dialog.open) return;
       title.textContent = grammarTitle(id);
       body.innerHTML = view?.render(id) || legacyGrammar(app.item('grammar',id));
+      if (!id.startsWith('library:') && body.firstElementChild) {
+        const item=app.item('grammar',id);
+        body.insertAdjacentHTML('afterbegin','<div class="n5-lookup-actions">'+savePersonalButton({kind:'grammar',sourceId:id,
+          title:grammarTitle(id),meaning:plain(item?.meaning),source:'Ngữ pháp'})+'</div>');
+      }
     } else if (frame.type === 'kanji' || frame.type === 'kanji-char') {
       const lesson = app.item(frame.type,frame.id);
       const char = lesson?.kanji || entry?.title || frame.id;
@@ -1021,6 +1154,8 @@ export function createLookupUI(app) {
       const related = frame.model?.results.filter(row=>row.type==='vocab' && row.description &&
         row.title.includes(char) && !linked.has(row.title)).slice(0,5) || [];
       body.innerHTML = kanjiDetail(item,char,related);
+      body.insertAdjacentHTML('afterbegin','<div class="n5-lookup-actions">'+savePersonalButton({kind:'kanji',
+        sourceId:lesson?.id || item?.id,title:char,meaning:item?.meaning,source:'Kanji'})+'</div>');
       const exactPaths = libraryPaths || await app.strokes(char);
       const simplified = !exactPaths?.length;
       const paths = simplified ? await app.strokePreview(char) : exactPaths;
@@ -1183,6 +1318,7 @@ export function createLookupUI(app) {
         ${vocab ? button('bookmark',term.id,app.bookmarked(term.id)?'Bỏ đánh dấu từ':'Đánh dấu từ',
           `class="n5-lookup-chip" aria-pressed="${app.bookmarked(term.id)}"`) : ''}
         ${term.description ? button('flashcard','', 'Thêm Flashcard cá nhân',`class="n5-lookup-chip" data-term="${esc(JSON.stringify(term))}"`) : ''}
+        ${savePersonalButton({kind:'vocab',sourceId:term.id,title:term.title,reading:term.reading,meaning:term.description,source:term.source})}
       </div>
       ${knowledgeTabs('Mục từ',tabs,form || basicForms.length ? 'forms' : 'usage')}
       ${chars.length ? `<section><h3>Kanji cấu thành</h3><div class="n5-lookup-actions">${chars.map(char =>
@@ -1351,12 +1487,15 @@ export function createLookupUI(app) {
       case 'detail-back': backDetail(); break;
       case 'audio': app.audio(value); break;
       case 'open-grammar': openDetail('grammar',value,control); break;
+      case 'learn-particle':
+      case 'particle-studio': app.openWorkspace('particleStudio',value?{particle:value}:undefined);break;
+      case 'open-workspace': app.openWorkspace('sentenceWorkspace',{sentence:value});break;
+      case 'save-personal': app.savePersonal(JSON.parse(value));break;
       case 'part':
       case 'vocab':
       case 'kanji':
       case 'lesson':
       case 'grammar':
-      case 'particle-studio':
       case 'kanji-char':
       case 'alternative':
       case 'builder':
@@ -1542,7 +1681,7 @@ export function createLookupUI(app) {
     } catch { /* An unavailable preview leaves the current study page intact. */ }
   }
 
-  return {render,openDetail,suspendDetail,focusFirstResult,preview,cancelPreview,inspectText,
+  return {render,openDetail,suspendDetail,focusFirstResult,preview,cancelPreview,inspectText,mountSentenceWorkspace,mountParticleWorkspace,
     restoreResultTab(key) {
       const tab=[...(activeArea?.querySelectorAll('[data-result-tab]')||[])].find(node=>node.dataset.resultTab===key);
       if (tab) selectKnowledge(tab);

@@ -1,4 +1,4 @@
-const RELEASE = '6.2.0-rc.1';
+const RELEASE = '6.3.0-rc.1';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
@@ -17,6 +17,8 @@ const assets = new Set([
   `assets/ui/effects.js?v=${RELEASE}`,
   `assets/ui/native.js?v=${RELEASE}`,
   `assets/ui/identity.css?v=${RELEASE}`,
+  `assets/ui/workspaces.css?v=${RELEASE}`,
+  `assets/ui/usagi-companion.js?v=${RELEASE}`,
   `assets/ui/appearance.js?v=${RELEASE}`,
   'assets/ui/appearance-studio.js',
   'assets/ui/reading.js',
@@ -24,7 +26,9 @@ const assets = new Set([
   'assets/ui/sheet-gesture.js',
   'assets/search/sentence-register.js',
   'assets/grammar/particle-studio.js',
+  'assets/grammar/particle-workspace.js',
   `assets/learning/practice-store.js?v=${RELEASE}`,
+  `assets/learning/personal-dictionary.js?v=${RELEASE}`,
   'assets/ui/quality-report.js',
   'assets/ui/loading.js',
   `assets/ui/handwriting.css?v=${RELEASE}`,
@@ -173,6 +177,11 @@ self.addEventListener('fetch', event => {
     event.respondWith(cachedOrNetwork(request.url, request));
   } else {
     const url = new URL(request.url);
+    const mascot = new URL('assets/mascots/usagi/',scope);
+    if (url.origin===mascot.origin && url.pathname.startsWith(mascot.pathname) && !url.search &&
+        /^(?:manifest\.json|assets\/(?:welcome|study|thinking|celebrate|encourage|sleep)-(?:256\.webp|512\.(?:webp|png)))$/.test(url.pathname.slice(mascot.pathname.length))) {
+      event.respondWith(cachedOrNetwork(request.url,request)); return;
+    }
     const root = new URL('assets/dictionary/v1/',scope);
     const shard = url.pathname.slice(root.pathname.length);
     const font = new URL('assets/fonts/v1/',scope);

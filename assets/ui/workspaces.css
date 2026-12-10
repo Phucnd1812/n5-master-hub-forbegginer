@@ -1,0 +1,90 @@
+.n5-study-workspace {
+  width: 100%;
+  max-width: none;
+}
+.n5-study-workspace h1 { margin-block-end: .6rem; }
+.n5-workspace-form, .n5-workspace-sheet {
+  border: 1px solid var(--n5-border);
+  border-radius: var(--n5-radius, 1rem);
+  background: var(--n5-surface);
+  padding: clamp(.8rem,2vw,1.4rem);
+}
+.n5-workspace-form { display: grid; gap: .65rem; }
+.n5-workspace-form label, .n5-workspace-inline label { font-weight: 670; }
+.n5-study-workspace :is(textarea,input[type=search],select), .n5-personal-editor :is(textarea,input) {
+  color: var(--n5-text);
+  background: var(--n5-surface-soft);
+  border: 1px solid var(--n5-border);
+  border-radius: .68rem;
+  min-height: 44px;
+  padding: .5rem .7rem;
+  max-width: 100%;
+}
+.n5-workspace-form textarea, .n5-personal-editor :is(input,textarea) { width: 100%; resize: vertical; font-size: max(1rem,16px); }
+#n5SentenceText { font: inherit; font-size: max(1rem,16px); }
+.n5-workspace-primary {
+  background: var(--n5-accent-strong);
+  color: var(--n5-surface);
+  font-weight: 720;
+}
+.n5-workspace-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding-block-end: .45rem;
+  border-block-end: 1px solid var(--n5-border);
+}
+.n5-workspace-tabs [aria-selected=true], .n5-particle-exercise [aria-pressed=true] {
+  color: var(--n5-accent-strong);
+  border-color: var(--n5-accent-strong);
+  background: var(--n5-accent-soft);
+}
+.n5-workspace-inline, .n5-particle-options { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.n5-particle-columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(13rem,25%); gap: 1rem; align-items: start; }
+.n5-workspace-sheet > :is(h2,h3,p,div,details,ol,ul) + :is(h2,h3,p,div,details,ol,ul) { margin-block-start: .75rem; }
+.n5-workspace-sheet h2 { font-size: 1.22rem; font-weight: 730; }
+.n5-particle-row { padding-block: .75rem; border-block-end: 1px solid var(--n5-border); }
+.n5-particle-row > p { margin-block: .4rem; }
+.n5-particle-row > h3 { font-weight: 730; color: var(--n5-accent-strong); font-size: 1.18rem; }
+.n5-study-workspace ruby rt { font-size: .56em; color: var(--n5-muted); }
+.n5-particle-exercise button { min-width: 3rem; margin-inline: .15rem; }
+.n5-personal-editor { display: grid; gap: .7rem; }
+.n5-personal-editor label { display: grid; gap: .3rem; }
+.n5-personal-entry { padding-block: .85rem; border-block-end: 1px solid var(--n5-border); }
+.n5-personal-entry h3 { overflow-wrap: anywhere; }
+.n5-personal-meta { color: var(--n5-muted); overflow-wrap: anywhere; }
+:is(.n5-study-workspace,.n5-personal-library) :is(button,select,summary) { min-height: 44px; }
+:is(.n5-study-workspace,.n5-personal-library) :is(button,input,select,textarea,summary):focus-visible {
+  outline: 2px solid var(--n5-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .n5-particle-columns { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Companion artwork participates in layout and leaves no space when disabled. */
+[data-usagi-state] {
+  display: inline-grid;
+  inline-size: clamp(48px, 13vw, 64px);
+  aspect-ratio: 1;
+  margin-block: .25rem;
+  pointer-events: none;
+  vertical-align: middle;
+}
+[data-usagi-state] img { width: 100%; height: 100%; object-fit: contain; }
+:is([data-usagi-slot="welcome"], [data-usagi-slot="complete"], [data-personal-empty]) [data-usagi-state] {
+  inline-size: clamp(80px, 22vw, 112px);
+}
+[data-usagi-state="welcome"] { animation: n5-usagi-tilt 500ms ease-in-out 1; }
+[data-usagi-state="thinking"] { animation: n5-usagi-think 1200ms ease-in-out 3; }
+[data-usagi-state="study"] { animation: n5-usagi-lift 400ms ease-in-out 1; }
+[data-usagi-state="celebrate"] { animation: n5-usagi-hop 450ms ease-out 1; }
+[data-usagi-state="encourage"] { animation: n5-usagi-tilt 400ms ease-out 1; }
+[data-usagi-motion="off"] [data-usagi-state] { animation: none; }
+@keyframes n5-usagi-tilt { 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+@keyframes n5-usagi-think { 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
+@keyframes n5-usagi-lift { 50% { transform: translateY(-3px); } }
+@keyframes n5-usagi-hop { 45% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-usagi-state] { animation: none; }
+}
