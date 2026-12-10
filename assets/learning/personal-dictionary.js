@@ -120,7 +120,7 @@ window.n5PersonalDictionary=(()=>{
       escape(preferences.q)+'"></label><label>Loại <select name="type">'+options([['all','Tất cả'],...Object.entries(labels)],preferences.type)+'</select></label>'+
       '<label>Bộ sưu tập <select name="collection"></select></label><label>Sắp xếp <select name="sort">'+
       options([['new','Mới lưu'],['title','Theo mặt chữ']],preferences.sort)+'</select></label></div>'+
-      '<div data-personal-list></div><section class="n5-workspace-sheet" data-personal-history></section><p role="status" data-personal-status></p>';
+      '<section aria-label="Mục đã lưu" data-personal-list></section><section class="n5-workspace-sheet" data-personal-history></section><p role="status" data-personal-status></p>';
     const list=root.querySelector('[data-personal-list]');
     const history=root.querySelector('[data-personal-history]');
     const status=root.querySelector('[data-personal-status]');

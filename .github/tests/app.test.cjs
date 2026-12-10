@@ -2641,7 +2641,7 @@ test('Alpha 3 Book Edition saves a tapped word and reaches the same Flashcard an
   assert(await paragraph.evaluate(node=>node===document.activeElement));
   assert(await main.locator('#n5BookTranslation').isVisible());
   await go(page,'bookmarks');
-  const saved=main.getByRole('region',{name:'Từ vựng đã lưu'}).locator('article');
+  const saved=main.getByRole('region',{name:'Mục đã lưu'}).locator('article').filter({hasText:'学校'});
   await saved.getByRole('button',{name:'Học bằng Flashcard'}).click();
   const card=main.locator('.flashcard-stage');
   assert.equal(await card.getAttribute('data-card-id'),id);
@@ -3045,9 +3045,18 @@ test('6.3 Personal Dictionary saves one entry and keeps its backup out of Cloud 
   await workspace.getByRole('tab',{name:'Từ vựng',exact:true}).click();
   await page.evaluate(()=>navigateTo('bookmarks'));
   await page.getByRole('heading',{name:'Từ điển cá nhân',exact:true}).waitFor();
+  const row=page.getByRole('region',{name:'Mục đã lưu'}).locator('article').filter({hasText:query});
+  await row.getByRole('button',{name:'Ghi chú và bộ sưu tập'}).click();
+  await row.getByRole('textbox',{name:'Ghi chú cá nhân'}).fill('Đọc thành tiếng');
+  await row.getByRole('textbox',{name:'Bộ sưu tập'}).fill('Ở thư viện');
+  await row.getByRole('button',{name:'Lưu ghi chú'}).click();
+  await page.getByRole('checkbox',{name:'Ghi lịch sử tra cứu'}).uncheck();
   const data=await page.evaluate(()=>({manual:n5BackupPayload(true),cloud:n5BackupPayload()}));
   assert.equal(data.manual.personalDictionary.entries.length,1);
   assert.equal(data.manual.personalDictionary.entries[0].title,query);
+  assert.equal(data.manual.personalDictionary.entries[0].note,'Đọc thành tiếng');
+  assert.equal(data.manual.personalDictionary.entries[0].collection,'Ở thư viện');
+  assert.equal(data.manual.personalDictionary.keepHistory,false);
   assert.equal(data.cloud.personalDictionary,undefined);
   assert.equal(data.cloud.companionPrefs,undefined);
   assert.equal(await page.locator('[data-usagi-state]').count(),0);
@@ -3055,4 +3064,16 @@ test('6.3 Personal Dictionary saves one entry and keeps its backup out of Cloud 
   await input.waitFor();
   assert.equal(await input.inputValue(),query);
   assert.equal(await workspace.getByRole('tab',{name:'Từ vựng',exact:true}).getAttribute('aria-selected'),'true');
+  await page.evaluate(()=>navigateTo('backup'));
+  const backup=JSON.stringify(data.manual);
+  await page.evaluate(()=>n5PersonalDictionary.restore({schema:1,entries:[],visits:[],keepHistory:true}));
+  await page.locator('input[type=file][accept="application/json,.json"]').setInputFiles({
+    name:'n5-backup.json',mimeType:'application/json',buffer:Buffer.from(backup),
+  });
+  await page.waitForFunction(()=>n5PersonalDictionary.snapshot().entries[0]?.note==='Đọc thành tiếng');
+  await page.evaluate(()=>{
+    const old=n5BackupPayload();
+    n5RestoreSnapshot(n5ValidateBackup(old));
+  });
+  assert.equal(await page.evaluate(()=>n5PersonalDictionary.snapshot().entries[0]?.note),'Đọc thành tiếng');
 });
