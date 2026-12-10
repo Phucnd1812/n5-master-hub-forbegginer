@@ -2984,6 +2984,8 @@ test('6.3 Particle Studio preserves contextual answers, mistakes and the full-pa
   const check=workspace.getByRole('button',{name:'Kiểm tra',exact:true});
   await check.click();
   assert.match(await workspace.locator('[data-particle-feedback]').textContent(),/^Đúng/u);
+  await workspace.getByRole('button',{name:'Thêm bài liên quan vào ôn tập'}).click();
+  await page.waitForFunction(()=>getSrsQueueData().due.some(item=>item.id==='g1a_1'));
   await workspace.getByRole('button',{name:'Mẫu của câu hiện tại'}).click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('heading',{name:'は và が',exact:true}).waitFor();

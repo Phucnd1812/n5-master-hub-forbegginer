@@ -2687,7 +2687,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     async function n5LookupQueueReview(id) {
-      if (!n5LookupItem('vocab',id)) return false;
+      if (timedMockExamActive() || !['vocab','kanji','grammar'].some(kind=>n5LookupItem(kind,id))) return false;
       const write = () => {
         if (n5CoreStored() !== n5CoreBaseline) {
           showToast('Tiến độ vừa thay đổi trong tab khác. Hãy mở lại trang trước khi thêm từ vào lịch ôn.');
@@ -2717,7 +2717,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           return false;
         }
         if (state.mistakes.some(item => !item.mastered && item.source === kind &&
-            item.id === id && item.question === prompt && item.chosenAnswer === entered)) return true;
+            (kind==='particle-studio' && exerciseId && item.exerciseId ? item.exerciseId===exerciseId : item.id===id) &&
+            item.question === prompt && item.chosenAnswer === entered)) return true;
         const entry = studyMistakeEntry({id,contentId:id,type:'grammar',source:kind,
           ...(exerciseId ? {exerciseId} : {}), ...(form ? {form} : {}),
           question:prompt,correctAnswer:answer,chosenAnswer:entered,explanation:why});
