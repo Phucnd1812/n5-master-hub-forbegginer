@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.3.0-rc.1 — Personal Experience Edition
+
+- Mở Particle Studio và Không gian học câu thành trang riêng. Giữ bản nháp, đáp án, tab và vị trí khi quay lại.
+- Chọn trợ từ theo từng ô, chấp nhận các phương án phù hợp ngữ cảnh, xem điểm yếu và luyện lại câu sai.
+- Từ điển cá nhân dùng lại mục đã lưu. Thêm ghi chú, ví dụ, bộ sưu tập, tùy chọn lịch sử, lối tạo Flashcard và sao lưu JSON.
+- Tích hợp Usagi riêng cho bản xem thử cục bộ. Có sáu tư thế, tùy chọn hiển thị và giảm chuyển động. [Checkpoint và kiểm thử](docs/v6.3/progress.md)
+
 ## v6.2.0-rc.1 — Language Intelligence Edition
 
 - Viết tay hiện ngay năm ứng viên đầu dưới canvas trên mobile. Giữ các phạm vi, nhận diện tự động và đường nhận diện dự phòng ngoại tuyến.

@@ -14,7 +14,10 @@ const types = {
 const cloud = 'const N5_CLOUD_URL=';
 const key = 'const N5_CLOUD_KEY=';
 const original = fs.readFileSync(path.join(root,'index.html'),'utf8');
+const mascot = process.env.N5_USAGI_PREVIEW==='1' && host==='127.0.0.1' &&
+  fs.existsSync(path.join(root,'assets/mascots/usagi/manifest.json'));
 const shell = original
+  .replace('<head>',mascot?'<head>\n<meta name="n5-usagi-preview" content="enabled">':'<head>')
   .replace(/const N5_CLOUD_URL='[^']+';/,cloud+"'"+scope+"preview-cloud';")
   .replace(/const N5_CLOUD_KEY='[^']+';/,key+"'preview-disabled';")
   .replace('function n5CloudPanel(){','function n5CloudPanel(){return \'<p class="n5-result-note">Đồng bộ đã tắt trong bản xem thử.</p>\';');
@@ -39,6 +42,7 @@ http.createServer((req,res)=>{
   if (!/^(?:assets\/[a-zA-Z0-9_./-]+|pwa\.js|sw\.js|manifest\.webmanifest)$/.test(asset)) {
     return res.writeHead(404).end();
   }
+  if (asset.startsWith('assets/mascots/usagi/') && !mascot) return res.writeHead(404).end();
   const type=types[path.extname(asset)];
   const candidate=path.resolve(root,asset);
   if (!type || !candidate.startsWith(root+path.sep)) return res.writeHead(404).end();

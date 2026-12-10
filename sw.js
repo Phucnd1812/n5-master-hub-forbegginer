@@ -1,8 +1,10 @@
-const RELEASE = '6.2.0-rc.1';
+const RELEASE = '6.3.0-rc.1';
 const scope = new URL(self.registration.scope);
 const cachePrefix = `n5-master-hub:${scope.pathname}:`;
 const cacheName = cachePrefix + RELEASE;
 const dictionaryCache = cachePrefix + 'dictionary-v1';
+const usagiRoot = new URL('assets/mascots/usagi/',scope);
+const usagiStates = ['welcome','study','thinking','celebrate','encourage','sleep'];
 const shell = new URL('index.html', scope);
 const releaseMarker = `<meta name="n5-release" content="${RELEASE}">`;
 const assets = new Set([
@@ -17,6 +19,8 @@ const assets = new Set([
   `assets/ui/effects.js?v=${RELEASE}`,
   `assets/ui/native.js?v=${RELEASE}`,
   `assets/ui/identity.css?v=${RELEASE}`,
+  `assets/ui/workspaces.css?v=${RELEASE}`,
+  `assets/ui/usagi-companion.js?v=${RELEASE}`,
   `assets/ui/appearance.js?v=${RELEASE}`,
   'assets/ui/appearance-studio.js',
   'assets/ui/reading.js',
@@ -24,7 +28,9 @@ const assets = new Set([
   'assets/ui/sheet-gesture.js',
   'assets/search/sentence-register.js',
   'assets/grammar/particle-studio.js',
+  'assets/grammar/particle-workspace.js',
   `assets/learning/practice-store.js?v=${RELEASE}`,
+  `assets/learning/personal-dictionary.js?v=${RELEASE}`,
   'assets/ui/quality-report.js',
   'assets/ui/loading.js',
   `assets/ui/handwriting.css?v=${RELEASE}`,
@@ -112,6 +118,13 @@ self.addEventListener('install', event => {
     }
     const cache = await caches.open(cacheName);
     await cache.addAll(Array.from(assets, publicRequest));
+    const hasPrivateUsagi=(await page.clone().text()).includes('<meta name="n5-usagi-preview" content="enabled">');
+    if (hasPrivateUsagi) {
+      const art=['manifest.json',...usagiStates.flatMap(state=>
+        ['256.webp','512.webp','512.png'].map(file=>'assets/'+state+'-'+file))];
+      // The app can still update if optional preview artwork is missing.
+      try {await cache.addAll(art.map(file=>publicRequest(new URL(file,usagiRoot))));} catch {}
+    }
     await cache.put(shell.href, page);
   })());
 });
@@ -173,6 +186,10 @@ self.addEventListener('fetch', event => {
     event.respondWith(cachedOrNetwork(request.url, request));
   } else {
     const url = new URL(request.url);
+    if (url.origin===usagiRoot.origin && url.pathname.startsWith(usagiRoot.pathname) && !url.search &&
+        /^(?:manifest\.json|assets\/(?:welcome|study|thinking|celebrate|encourage|sleep)-(?:256\.webp|512\.(?:webp|png)))$/.test(url.pathname.slice(usagiRoot.pathname.length))) {
+      event.respondWith(cachedOrNetwork(request.url,request)); return;
+    }
     const root = new URL('assets/dictionary/v1/',scope);
     const shard = url.pathname.slice(root.pathname.length);
     const font = new URL('assets/fonts/v1/',scope);

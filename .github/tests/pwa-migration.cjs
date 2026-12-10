@@ -23,6 +23,8 @@ async function snapshot(page) {
   return page.evaluate(() => {
     const {exportedAt,version,...data} = n5BackupPayload(true);
     data.personalization.pins??=JSON.parse(localStorage.getItem('n5_workspace_pins_v1')||'[]');
+    if (data.personalDictionary && !data.personalDictionary.entries.length && !data.personalDictionary.visits.length && data.personalDictionary.keepHistory) delete data.personalDictionary;
+    if (data.companionPrefs?.show && data.companionPrefs?.motion) delete data.companionPrefs;
     const exam=mockExamSession && [mockExamSession.id,mockExamSession.deadline,mockExamSession.selected[0],mockExamSession.marked.has(0)];
     return {data,exam,lookup:localStorage.getItem('n5_lookup_display_v1')};
   });
@@ -48,7 +50,7 @@ async function checkUpgrade() {
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
   const previousRelease=release(baseline);
-  assert(previousRelease==='5.56.1' || /^6\.[012]\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
+  assert(previousRelease==='5.56.1' || /^6\.[0123]\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
   const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
@@ -79,7 +81,7 @@ async function checkUpgrade() {
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     assert.equal(await page.title(),'N5 Master Hub v' + previousRelease);
     const shard='assets/dictionary/v1/words/r-sh.json';
-    const oldShard=shard+(previousRelease.startsWith('6.2.')?'?v=5':previousRelease.startsWith('6.1.')?'?v=4':'?v=3');
+    const oldShard=shard+(/^6\.[23]\./.test(previousRelease)?'?v=5':previousRelease.startsWith('6.1.')?'?v=4':'?v=3');
     const previousShard=await page.evaluate(path=>fetch(path).then(response=>response.text()),oldShard);
     assert(previousShard.includes('週末'));
     networkAvailable = false;
@@ -163,7 +165,7 @@ async function checkUpgrade() {
       const fallback=await page.evaluate(path=>fetch(path+'?v=4').then(response=>response.text()),shard);
       assert.equal(fallback,previousShard);
     }
-    if (current.startsWith('6.2.')) {
+    if (/^6\.[23]\./.test(current)) {
       const fallback=await page.evaluate(path=>fetch(path+'?v=5').then(response=>response.text()),shard);
       assert.equal(fallback,previousShard);
     }

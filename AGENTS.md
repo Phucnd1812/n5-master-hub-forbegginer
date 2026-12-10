@@ -95,3 +95,9 @@
 - Quy tắc phân tích dùng cấu trúc và ngữ cảnh. Mỗi mẫu mới cần câu khác ngoài ví dụ đặc tả và trường hợp thiếu căn cứ. Nếu thay đổi kết quả dịch của quy tắc, tăng phiên bản quy tắc và kiểm tra lịch sử, dấu đã lưu và đường dịch ngoại tuyến.
 - Dùng bộ nhận cử chỉ chung trong `assets/ui/sheet-gesture.js` cho các bảng tra cứu mobile. Kiểm tra đóng từng lớp, khôi phục focus, chuyển giữa kéo và cuộn, giảm chuyển động và Side Panel desktop trên Chromium và WebKit.
 - Brand mới cần tài nguyên do Product Owner duyệt. Giữ định danh và phạm vi cài đặt PWA khi cập nhật icon. Giữ cache gói từ điển qua bản nâng cấp, kể cả URL phiên bản cũ cần đọc khi mất mạng.
+
+## Personal Experience v6.3
+
+- Đọc [checkpoint 6.3](docs/v6.3/progress.md) và đối chiếu mã trước khi tiếp tục. Dùng trang chính cho Sentence Workspace và Particle Studio. Giữ panel cho kiến thức ngữ cảnh và khôi phục văn bản, bộ lọc, tab, đáp án, vị trí cuộn khi quay lại.
+- Dùng ID nguồn có sẵn cho Từ điển cá nhân, Flashcards, lịch ôn và Sổ tay câu sai. Kho `n5_personal_dictionary_v1` và tùy chọn `n5_usagi_preferences_v1` chỉ có trong bản sao lưu JSON thủ công. Giữ dữ liệu này khi đọc bản sao lưu cũ thiếu trường. Kiểm tra payload Cloud Sync và trường hợp khôi phục gặp lỗi trước khi chỉnh lưu trữ.
+- Bộ ảnh Usagi Companion 6.3 chỉ được nạp trong bản xem thử riêng qua `N5_USAGI_PREVIEW=1` trên loopback và khi có manifest cục bộ. Khi thay đổi, kiểm tra tùy chọn ẩn ảnh, reduced motion, phản hồi từ lần nộp thật, hủy thao tác, thi tính giờ, cache offline và điều hướng. Giữ biểu tượng Washi Usagi đã duyệt và chờ Product Owner xác minh quyền trước khi đưa ảnh Companion lên production.

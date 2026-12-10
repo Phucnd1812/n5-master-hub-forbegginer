@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="application-name" content="N5 Master Hub">
-  <meta name="n5-release" content="6.2.0-rc.1">
+  <meta name="n5-release" content="6.3.0-rc.1">
   <meta name="description" content="Học tiếng Nhật JLPT N5 với từ vựng, Kanji, ngữ pháp và Flashcard ngoại tuyến.">
   <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -16,16 +16,18 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/usagi-61/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/usagi-61/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/usagi-61/apple-touch-icon.png">
-  <title>N5 Master Hub v6.2.0-rc.1</title>
+  <title>N5 Master Hub v6.3.0-rc.1</title>
   <link rel="stylesheet" href="./assets/fonts/v1/fonts.css">
-  <script src="./assets/vendor/workspace-icons.js?v=6.2.0-rc.1" defer></script>
-  <script src="./assets/study-engine.js?v=6.2.0-rc.1" defer></script>
-  <script src="./assets/smart-study.js?v=6.2.0-rc.1" defer></script>
-  <script src="./assets/ui/appearance.js?v=6.2.0-rc.1" defer></script>
-  <script src="./assets/learning/practice-store.js?v=6.2.0-rc.1" defer></script>
-  <script src="./assets/ui/effects.js?v=6.2.0-rc.1" defer></script>
-  <script src="./assets/ui/native.js?v=6.2.0-rc.1" defer></script>
-  <script src="./pwa.js?v=6.2.0-rc.1" defer></script>
+  <script src="./assets/vendor/workspace-icons.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/study-engine.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/smart-study.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/ui/usagi-companion.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/ui/appearance.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/learning/practice-store.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/learning/personal-dictionary.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/ui/effects.js?v=6.3.0-rc.1" defer></script>
+  <script src="./assets/ui/native.js?v=6.3.0-rc.1" defer></script>
+  <script src="./pwa.js?v=6.3.0-rc.1" defer></script>
   <script type="module" src="./assets/ui/reading.js"></script>
   <style>
     :root {
@@ -1898,18 +1900,19 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 .n5-personal-dialog{width:min(100%,550px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:var(--n5-surface-elevated);color:var(--n5-text);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 25px 80px #0005;}
 .n5-personal-dialog label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.4 var(--n5-font-interface)}.n5-personal-dialog input,.n5-personal-dialog select,.n5-personal-dialog textarea,.n5-p-actions select,.n5-p-actions input{width:100%;box-sizing:border-box;border:1px solid var(--n5-border);background:var(--n5-surface-soft);color:inherit;border-radius:12px;padding:10px;font:400 16px/1.4 var(--n5-font-interface);min-width:0}.n5-personal-dialog textarea{resize:vertical}.n5-p-button{padding:10px 13px;border-radius:12px;border:1px solid var(--n5-border);background:var(--n5-surface);color:var(--n5-text);font-weight:700;font-size:13px;line-height:1.35;cursor:pointer;min-height:40px}.n5-p-button.primary{background:var(--n5-accent-strong);color:var(--n5-on-accent);border-color:var(--n5-accent-strong)}.n5-p-button.retry{background:var(--n5-accent-soft);color:var(--n5-accent-strong);border-color:var(--n5-border)}.n5-p-button:disabled{opacity:.4;cursor:default}.n5-p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.n5-p-actions select,.n5-p-actions input{flex:1 1 140px;width:auto}.n5-p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--n5-border);overflow-wrap:anywhere}.n5-p-row>div:first-child{min-width:0;flex:1}.n5-p-study{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:290px;padding:24px;border:1px solid var(--n5-border);border-radius:var(--n5-card-radius);background:var(--n5-surface-elevated);color:var(--n5-text);text-align:center;overflow-wrap:anywhere;animation:n5PEnter .2s ease-out}.n5-p-study strong{font-size:clamp(24px,6vw,38px);line-height:1.5}.n5-p-study.answer{background:var(--n5-accent-soft);color:var(--n5-text)}.n5-p-add{font-size:12px;white-space:nowrap}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto}.n5-smart-row>.n5-p-actions{justify-content:end}.n5-smart-row>.n5-p-add{grid-column:1/-1;justify-self:end}.n5-smart-row>.n5-p-actions .n5-p-add{white-space:normal}@keyframes n5PEnter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.n5-p-study{animation:none}}@media(max-width:600px){.n5-personal-overlay{align-items:flex-end;padding:8px}.n5-personal-dialog{max-height:85dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.n5-smart-row:has(.n5-p-add){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.n5-smart-row>.n5-p-actions{grid-column:1/-1}.n5-p-row{align-items:flex-start}.n5-p-row .n5-p-actions{flex-direction:column}}
 </style>
-  <link rel="stylesheet" href="./assets/tailwind.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/search/lookup.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/learning/builder.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/learning/checker.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/ui/premium.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/ui/native.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/ui/learning.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/translation/translation.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/search/result.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=6.2.0-rc.1">
-  <link rel="stylesheet" href="./assets/ui/identity.css?v=6.2.0-rc.1">
+  <link rel="stylesheet" href="./assets/tailwind.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/search/lookup.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/grammar/grammar.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/learning/builder.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/learning/checker.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/ui/premium.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/ui/native.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/ui/learning.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/translation/translation.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/search/result.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/ui/handwriting.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/ui/identity.css?v=6.3.0-rc.1">
+  <link rel="stylesheet" href="./assets/ui/workspaces.css?v=6.3.0-rc.1">
 </head>
 <body class="h-full bg-slate-50 dark:bg-jpdark-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
   <div id="app" class="flex h-screen overflow-hidden">
@@ -1958,8 +1961,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
             <button onclick="navigateTo('conjugation')" data-nav="conjugation" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="replace" class="w-5 h-5 mr-3"></i><span>Luyện chia động từ</span></button>
             <button type="button" onclick="n5OpenLearningTool('builder',this)" data-nav="sentenceBuilder" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="pencil-line" class="w-5 h-5 mr-3"></i><span>Luyện đặt câu</span></button>
             <button type="button" onclick="n5OpenLearningTool('checker',this)" data-nav="grammarChecker" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="spell-check" class="w-5 h-5 mr-3"></i><span>Kiểm tra câu</span></button>
-            <button type="button" onclick="n5OpenLearningTool('dialog-search',this,{workspace:true,live:true})" data-nav="sentenceWorkspace" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="pencil-line" class="w-5 h-5 mr-3"></i><span>Không gian học câu</span></button>
-            <button type="button" onclick="n5OpenLearningTool('particle-studio',this)" data-nav="particleStudio" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i><span>Luyện trợ từ</span></button>
+            <button type="button" onclick="n5OpenWorkspace('sentenceWorkspace')" data-nav="sentenceWorkspace" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="pencil-line" class="w-5 h-5 mr-3"></i><span>Không gian học câu</span></button>
+            <button type="button" onclick="n5OpenWorkspace('particleStudio')" data-nav="particleStudio" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i><span>Luyện trợ từ</span></button>
             <button onclick="navigateTo('reading')" data-nav="reading" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="book-open-text" class="w-5 h-5 mr-3"></i><span>Đọc hiểu N5</span></button>
             <button onclick="navigateTo('listening')" data-nav="listening" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="headphones" class="w-5 h-5 mr-3"></i><span>Nghe hiểu N5</span></button>
             <button onclick="navigateTo('shadowing')" data-nav="shadowing" class="nav-item w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-xl"><i data-lucide="mic" class="w-5 h-5 mr-3"></i><span>Nghe & Shadowing</span></button>
@@ -2529,7 +2532,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       state.globalSearchFilter = 'all';
       n5HideLookupRecent();
       updateTopSearchClearButton();
-      n5RememberLookup(q);
+      n5RecordLookup(q);
       renderCurrentView();
     }
     function n5SmartHistory() {
@@ -2559,17 +2562,24 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     let n5NavigationTool = '', n5HighlightedNav;
 
     function n5LookupRecent() {
+      if (window.n5PersonalDictionary?.historyEnabled()===false) return [];
       return n5ReadSavedJson(N5_RECENT_LOOKUPS,[],'array')
         .filter(query => typeof query === 'string' && query.trim() && query.length <= 320).slice(0,12);
     }
 
     function n5RememberLookup(query) {
+      if (window.n5PersonalDictionary?.historyEnabled()===false) return;
       const q = String(query ?? '').trim().slice(0,320);
       if (!q) return;
       const recent = n5LookupRecent();
       if (recent[0] === q) return;
       try { localStorage.setItem(N5_RECENT_LOOKUPS,JSON.stringify([q,...recent.filter(value => value !== q)].slice(0,12))); }
       catch { /* Optional history is unavailable when storage is full. */ }
+    }
+
+    function n5RecordLookup(query) {
+      n5RememberLookup(query);
+      try { window.n5PersonalDictionary?.record(query); } catch { /* Optional history. */ }
     }
 
     function n5ShowLookupRecent() {
@@ -2677,7 +2687,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     async function n5LookupQueueReview(id) {
-      if (!n5LookupItem('vocab',id)) return false;
+      if (timedMockExamActive() || !['vocab','kanji','grammar'].some(kind=>n5LookupItem(kind,id))) return false;
       const write = () => {
         if (n5CoreStored() !== n5CoreBaseline) {
           showToast('Tiến độ vừa thay đổi trong tab khác. Hãy mở lại trang trước khi thêm từ vào lịch ôn.');
@@ -2707,7 +2717,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           return false;
         }
         if (state.mistakes.some(item => !item.mastered && item.source === kind &&
-            item.id === id && item.question === prompt && item.chosenAnswer === entered)) return true;
+            (kind==='particle-studio' && exerciseId && item.exerciseId ? item.exerciseId===exerciseId : item.id===id) &&
+            item.question === prompt && item.chosenAnswer === entered)) return true;
         const entry = studyMistakeEntry({id,contentId:id,type:'grammar',source:kind,
           ...(exerciseId ? {exerciseId} : {}), ...(form ? {form} : {}),
           question:prompt,correctAnswer:answer,chosenAnswer:entered,explanation:why});
@@ -2722,11 +2733,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function n5LoadLookup() {
-      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=6.2.0-rc.1'),n5EnsurePack()]).then(([{createLookupUI}]) => {
+      n5LookupModule ??= Promise.all([import('./assets/search/lookup-ui.js?v=6.3.0-rc.1'),n5EnsurePack()]).then(([{createLookupUI}]) => {
         n5LookupUI = createLookupUI({
           sources: () => ({vocab:N5_ALL_VOCAB,kanji:N5_ALL_KANJI,grammar:GRAMMAR_DATA,imported:n5PackRows}),
           dictionaryRevision: () => n5PackRevision,
           current:n5LookupCurrent, rendered:n5LookupRendered, remember:n5RememberLookup,
+          openWorkspace:n5OpenWorkspace, recordQuery:n5RecordLookup,savePersonal:n5SavePersonal,personalFlashcard:n5PersonalToFlashcard,
           canPreview:n5CanPreview, preview:n5RenderInstantLookup, commitPreview:query=>n5SmartSearch(query,true),
           goModule:view=>view==='appearance'?openN5Appearance():navigateTo(view), query:n5SmartSearch, clear:clearGlobalSearch, refresh:() => renderCurrentView(true),
           filter:() => state.globalSearchFilter, setFilter:setGlobalSearchFilter,
@@ -2895,7 +2907,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       panel.showModal();
       document.getElementById('handwritingSearchToggle').setAttribute('aria-expanded','true');
       handwritingControls();
-      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=6.2.0-rc.1').then(({createHandwritingCanvas}) => {
+      handwritingCanvasModule ??= import('./assets/ui/handwriting.js?v=6.3.0-rc.1').then(({createHandwritingCanvas}) => {
         handwritingCanvas = createHandwritingCanvas(document.getElementById('handwritingSearchCanvas'), {
           getStrokes:() => handwritingStrokes,
           start(stroke) {
@@ -3427,6 +3439,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
 
     function n5OpenLearningTool(type,origin = document.activeElement,payload) {
       if (timedMockExamActive()) return;
+      if (type==='particle-studio') {n5OpenWorkspace('particleStudio',payload);return;}
+      if (type==='dialog-search' && payload?.workspace) {n5OpenWorkspace('sentenceWorkspace',payload);return;}
       if (window.matchMedia('(max-width: 767px)').matches && origin?.closest('#sidebar')) {
         document.getElementById('sidebar').classList.add('-translate-x-full');
         document.getElementById('sidebarOverlay').classList.add('hidden');
@@ -3437,6 +3451,39 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       n5LoadLookup().then(lookup => lookup.openDetail(type,
         ['checker','dialog-search'].includes(type) ? payload?.sentence || '' : payload?.grammarId || '',origin,payload))
         .catch(() => showToast('Chưa mở được công cụ luyện câu.'));
+    }
+
+    const n5WorkspacePages=new Map();
+    const n5WorkspacePositions=new WeakMap();
+    let n5WorkspaceSeed;
+    function n5OpenWorkspace(view,seed) {
+      if (timedMockExamActive()) return;
+      if (seed && view===state.currentView && !state.globalSearchActive) rememberNavigation();
+      n5WorkspaceSeed=seed;
+      navigateTo(view);
+    }
+
+    function renderStudyWorkspace(main,kind) {
+      const view=state.currentView;
+      const seed=n5WorkspaceSeed;
+      n5WorkspaceSeed=undefined;
+      const saved=n5PendingContext?.workspace || (!seed && n5WorkspacePages.get(view));
+      if (saved) {
+        if (main.firstElementChild!==saved) main.replaceChildren(saved);
+        n5WorkspacePages.set(view,saved);
+        saved.n5ResumeWorkspace?.();
+        return;
+      }
+      const root=document.createElement('section');
+      root.className='n5-study-workspace n5-learning-page';
+      root.dataset.n5Workspace=kind;
+      root.textContent='Đang mở không gian học…';
+      main.replaceChildren(root);
+      n5WorkspacePages.set(view,root);
+      n5LoadLookup().then(lookup=>kind==='sentence'?lookup.mountSentenceWorkspace(root,seed):lookup.mountParticleWorkspace(root,seed)).catch(()=>{
+        if (n5WorkspacePages.get(view)===root) n5WorkspacePages.delete(view);
+        root.textContent='Chưa mở được không gian học. Hãy thử mở lại từ thanh điều hướng.';
+      });
     }
 
     function matchesSearchQueryForGrammar(item) {
@@ -3696,6 +3743,15 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       renderCurrentView();
       if (matchMedia('(max-width: 767px)').matches) window.scrollTo({top:0,behavior:'instant'});
       if (context && !context.global) finishNavigationRestore(context);
+      else {
+        const root=document.querySelector('#mainContainer [data-n5-workspace]');
+        const position=n5WorkspacePositions.get(root);
+        if (position) requestAnimationFrame(()=>{
+          if (!root.isConnected) return;
+          root.parentElement.scrollTop=position.inner;
+          window.scrollTo({top:position.outer,behavior:'instant'});
+        });
+      }
     }
 
     // v5.28: mobile-native navigation helpers.
@@ -3734,7 +3790,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         else if (['grammar','vocab','kanji','kanjiWrite','numberGuide'].includes(view) || view==='formPractice' && formPanel==='knowledge') tab = 'learn';
         else if (view==='translator') tab = 'search';
         else if (['flashcard','review','srs','mistakes','smartStudy','bookmarks'].includes(view)) tab = 'review';
-        else if (['formPractice','conjugation','reading','listening','shadowing','quiz','mockExam'].includes(view)) tab = 'practice';
+        else if (['formPractice','conjugation','reading','listening','shadowing','quiz','mockExam','particleStudio','sentenceWorkspace'].includes(view)) tab = 'practice';
       }
       document.querySelectorAll('#mobileBottomNav [data-mobile-tab]').forEach(button => {
         const active = button.getAttribute('data-mobile-tab') === tab;
@@ -3748,7 +3804,6 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const current = n5NavigationTool === 'builder' ? 'sentenceBuilder' :
         n5NavigationTool === 'checker' ? 'grammarChecker' :
         n5NavigationTool === 'dialog-search' ? 'sentenceWorkspace' :
-        n5NavigationTool === 'particle-studio' ? 'particleStudio' :
         state.globalSearchActive ? '' : state.currentView;
       if (current === n5HighlightedNav) return;
       n5HighlightedNav = current;
@@ -4841,10 +4896,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         .find(node=>node.getBoundingClientRect().bottom>readingTop+8);
       const detail=n5LookupUI?.suspendDetail();
       const entry={view,global,query:state.searchQuery,filter:state.globalSearchFilter,
+        workspace:global?null:main.querySelector('[data-n5-workspace]'),
         tab:global?main.querySelector('[data-result-tab][aria-selected=true]')?.dataset.resultTab:null,
         lesson:state.selectedLesson,kanjiGroup:state.selectedKanjiGroup,
         inner,outer,focus:contextControl(main,detail?.origin||active),detail,
         draft:session && draft?{id:session.id,index:session.index,field:draft.id,value:draft.value}:null};
+      if (entry.workspace) n5WorkspacePositions.set(entry.workspace,{inner,outer});
       if (anchor) entry.anchor={selector:contextControl(main,anchor),offset:anchor.getBoundingClientRect().top-readingTop};
       if (view==='vocab') entry.list={key:window.__vocabKey,start:window.__vocabStart,limit:window.__vocabLimit};
       if (view==='kanji') entry.list={key:window.__n5KanjiKey,limit:window.__n5KanjiLimit};
@@ -4949,7 +5006,12 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       if (vocabObserver) { vocabObserver.disconnect(); vocabObserver = null; }
       updateBackButton();
       // v5.29: page-aware presentation layer; existing renderers and state stay untouched.
+      const previousPage=main.dataset.n5Page;
       main.dataset.n5Page = (state.globalSearchActive && state.searchQuery.trim()) ? 'global-search' : (state.currentView || 'dashboard');
+      if (main.dataset.n5Page!==previousPage) {
+        main.querySelector('[data-n5-workspace]')?.n5SuspendWorkspace?.();
+        for (const picture of main.querySelectorAll('[data-usagi-state]')) picture.remove();
+      }
       n5SyncSidebarCurrent();
       syncMobileBottomNav();
       window.n5Workspace?.show(main.dataset.n5Page);
@@ -4968,7 +5030,16 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       }
       n5LookupUI?.cancelPending();
       switch (state.currentView) {
-        case 'dashboard': renderDashboard(main); break;
+        case 'dashboard': {
+          renderDashboard(main);
+          if (window.n5Usagi?.enabled) {
+            const slot=document.createElement('span');
+            slot.dataset.usagiSlot='welcome';
+            main.querySelector('h1')?.after(slot);
+            window.n5Usagi.welcome(slot.isConnected?slot:null);
+          }
+          break;
+        }
         case 'smartStudy': window.n5SmartStudy?.render(main); break;
         case 'grammar': renderGrammarHub(main); break;
         case 'vocab': renderVocabHub(main); break;
@@ -4991,6 +5062,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         case 'listening': renderListeningHub(main); break;
         case 'mockExam': renderMockExamHub(main); break;
         case 'translator': renderTranslatorHub(main); break;
+        case 'sentenceWorkspace': renderStudyWorkspace(main,'sentence'); break;
+        case 'particleStudio': renderStudyWorkspace(main,'particle'); break;
         default: renderDashboard(main); break;
       }
       lucide.createIcons();
@@ -5340,7 +5413,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
           <details class="n5-learning-options"><summary>Kho ngữ pháp và so sánh</summary><div class="n5-grammar-links" aria-label="Học ngữ pháp theo chuyên đề">
             <button type="button" onclick="openGrammarStructureFromSearch('library:map')">Sơ đồ kiến thức</button>
             <button type="button" onclick="openGrammarStructureFromSearch('library:compare')">So sánh ngữ pháp</button>
-            <button type="button" onclick="n5OpenLearningTool('particle-studio',this)">Luyện trợ từ</button>
+            <button type="button" onclick="n5OpenWorkspace('particleStudio')">Luyện trợ từ</button>
             <button type="button" onclick="openGrammarStructureFromSearch('library:examples')">Kho câu ví dụ</button>
           </div></details>
           <!-- Grammar List -->
@@ -6775,22 +6848,71 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function renderBookmarksHub(container) {
-      const ids=new Set(state.bookmarks);
       const groups=[['vocab','Từ vựng',N5_ALL_VOCAB],['kanji','Chữ Hán',N5_ALL_KANJI],['grammar','Ngữ pháp',GRAMMAR_DATA]];
       const planned=getSrsQueueData().due.length;
       const remembered=Object.values(state.reviewData).filter(record=>record.remembered===true).length;
       container.innerHTML=`<div class="n5-learning-page n5-personal-library"><header class="n5-learning-header">
-        <h1>Thư viện cá nhân</h1>${renderPersonalLibraryNav('bookmarks')}
-        <div class="n5-library-counts"><span><strong>${ids.size}</strong> mục đã lưu</span><span><strong>${planned}</strong> mục đến hạn</span>
+        <h1>Từ điển cá nhân</h1>${renderPersonalLibraryNav('bookmarks')}
+        <div class="n5-library-counts"><span><strong>${planned}</strong> mục đến hạn</span>
           <span><strong>${remembered}</strong> mục đã nhớ</span></div></header>
-        ${groups.map(([kind,label,items])=>{
-          const saved=items.filter(item=>ids.has(item.id));
-          if (!saved.length) return '';
-          return `<section class="n5-learning-body" aria-label="${label} đã lưu"><h2>${label} đã lưu</h2>
-            <div class="n5-saved-list">${saved.map(item=>renderLibraryItem(kind,item,true)).join('')}</div></section>`;
-        }).join('') || '<section class="n5-learning-body"><h2>Chưa có mục nào được đánh dấu</h2><button type="button" onclick="focusN5Search()">Tra cứu từ hoặc mẫu câu</button></section>'}
+        <div data-personal-dictionary></div>
         <details class="n5-learning-body n5-learning-options" ontoggle="showRememberedLibrary(this)">
           <summary>Đã nhớ (${remembered})</summary><div class="n5-saved-list" data-library-remembered></div></details></div>`;
+      const root=container.querySelector('[data-personal-dictionary]');
+      const memory=()=>import('./assets/translation/memory.js');
+      const bookmarks=()=>{
+        const saved=new Set(state.bookmarks);
+        return groups.flatMap(([kind,,items])=>items.filter(item=>saved.has(item.id)).map(item=>({kind,sourceId:item.id,
+          title:plainSearchText(item.kanji||item.title||item.kana),reading:item.kana,meaning:plainSearchText(item.vi||item.meaning||item.hanviet),
+          source:'Giáo trình'})));
+      };
+      window.n5PersonalDictionary.render(root,{
+        bookmarks,recent:n5LookupRecent,query:n5SmartSearch,historyChange:n5HideLookupRecent,
+        empty:slot=>window.n5Usagi?.show(slot,'sleep'),
+        clearHistory:()=>{localStorage.removeItem(N5_RECENT_LOOKUPS);localStorage.removeItem('n5_smart_search_history');n5HideLookupRecent();},
+        marked:async()=>(await (await memory()).history()).filter(row=>row.marked).map(row=>({kind:'sentence',title:row.text,
+          meaning:row.result.translatedText,source:'Bộ nhớ dịch',savedAt:row.savedAt})),
+        hasCourse:item=>item.kind!=='sentence' && !!n5LookupItem(item.kind,item.sourceId),
+        open:n5OpenPersonalKnowledge,review:n5LookupQueueReview,flashcard:n5PersonalToFlashcard,
+        remove:async item=>{
+          if (state.bookmarks.includes(item.sourceId)) toggleBookmark(item.sourceId,false);
+          if (item.kind!=='sentence') return;
+          const store=await memory();
+          for (const row of await store.history()) if (row.marked && row.text===item.title) await store.setMarked(row.id,false);
+        },
+      },n5PersonalFilters);
+    }
+
+    const n5PersonalFilters={q:'',type:'all',collection:'',sort:'new'};
+    function n5SavePersonal(item) {
+      if (timedMockExamActive()) return false;
+      try {
+        const stored=window.n5PersonalDictionary.save(item);
+        if (stored) showToast(stored==='saved'?'Đã lưu vào Từ điển cá nhân':'Mục này đã có trong Từ điển cá nhân');
+        return Boolean(stored);
+      } catch(error) { showToast(error.message); return false; }
+    }
+
+    function n5OpenPersonalKnowledge(item,origin) {
+      if (item.kind==='sentence') {n5OpenWorkspace('sentenceWorkspace',{sentence:item.title});return;}
+      if (n5LookupItem(item.kind,item.sourceId)) {openSavedKnowledge(item.kind,item.sourceId,origin);return;}
+      n5LoadLookup().then(lookup=>{
+        if (!origin.isConnected || timedMockExamActive()) return;
+        const kind={kanji:'kanji-char',vocab:'dialog-search',grammar:'grammar'}[item.kind];
+        lookup.openDetail(kind,item.kind==='grammar'?item.sourceId:item.title,origin,{translationAllowed:false});
+      }).catch(()=>showToast('Chưa mở được mục kiến thức.'));
+    }
+
+    function n5PersonalToFlashcard(item) {
+      if (timedMockExamActive()) return;
+      if (item.sourceId && n5LookupItem(item.kind,item.sourceId)) {studySavedCard(item.kind,item.sourceId);return;}
+      const normalize=value=>String(value||'').normalize('NFC').trim();
+      if (state.personalCards.cards.some(card=>normalize(card.jp)===normalize(item.title) &&
+          normalize(card.kana)===normalize(item.reading) && normalize(card.vi)===normalize(item.meaning))) {
+        showToast('Flashcard này đã có trong bộ thẻ cá nhân.');
+        return;
+      }
+      n5POpen(item.title,item.reading,item.meaning,item.kind==='sentence'?'Câu mẫu':'',item.source||'Từ điển cá nhân');
     }
 
     /* ==========================================================================
@@ -6946,8 +7068,9 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       <label class="block p-4 rounded-2xl border border-dashed border-sky-400 text-center cursor-pointer">Chọn file JSON để khôi phục<input type="file" accept="application/json,.json" onchange="importHubData(event)" class="block mt-3 w-full text-sm"></label>
       <p class="text-xs text-amber-700 dark:text-amber-300">Khôi phục sẽ thay thế tiến độ hiện có. Hệ thống yêu cầu xác nhận và kiểm tra file trước khi ghi dữ liệu.</p>
       <p class="text-xs text-slate-500">Mẹo: file sao lưu chứa thông tin cá nhân và lịch học.</p>
-      <div id="n5-pwa-panel"></div><button type="button" class="n5-native-action" onclick="openN5Appearance()">Giao diện &amp; Cá nhân hóa</button><section class="n5-reading-settings" data-n5-reading-settings></section><section data-n5-quality-report></section>${n5CloudPanel()}${n5PackRender()}</div>`;
+      <div id="n5-pwa-panel"></div><button type="button" class="n5-native-action" onclick="openN5Appearance()">Giao diện &amp; Cá nhân hóa</button><section class="n5-reading-settings" data-n5-reading-settings></section><section data-n5-usagi-settings></section><section data-n5-quality-report></section>${n5CloudPanel()}${n5PackRender()}</div>`;
       window.n5Pwa?.mount();
+      window.n5Usagi?.mountSettings(container.querySelector('[data-n5-usagi-settings]'));
       import('./assets/ui/quality-report.js').then(({mountQualityReport})=>{
         const slot=container.querySelector('[data-n5-quality-report]');
         if (slot) mountQualityReport(slot);
@@ -7014,12 +7137,13 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5BackupPayload(includePersonalization = false){
       const smartStudy = window.n5SmartStudy?.snapshot();
       const uiEffects = n5SavedEffects();
-      return {version:'N5Hub-6.2.0-rc.1',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
+      return {version:'N5Hub-6.3.0-rc.1',searchHistory:n5SmartHistory(),personalCards:state.personalCards,exportedAt:new Date().toISOString(),bookmarks:[...state.bookmarks],
         completedItems:[...state.completedItems],ttsRate:state.ttsRate,reviewData:state.reviewData,
         mistakes:state.mistakes,studyLog:state.studyLog,lastPosition:state.lastPosition,
         ...(uiEffects === undefined ? {} : {uiEffects}),
         ...(includePersonalization ? {personalization:{appearance:window.n5Appearance.snapshot(),reading:window.n5Reading.snapshot(),
-          pins:window.n5Workspace.snapshotPins()}} : {}),
+          pins:window.n5Workspace.snapshotPins()},personalDictionary:window.n5PersonalDictionary.snapshot(),
+          companionPrefs:window.n5Usagi.snapshot()} : {}),
         ...(smartStudy === undefined ? {} : {smartStudy})};
     }
     function exportHubData(){
@@ -7043,6 +7167,10 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       if(d.ttsRate!==undefined&&!Number.isFinite(Number(d.ttsRate)))throw Error('Tốc độ nghe không hợp lệ.');
       if(d.uiEffects!==undefined&&!N5_EFFECTS_MODES.has(d.uiEffects))throw Error('Chế độ hiệu ứng không hợp lệ.');
       const smartStudy = d.smartStudy === undefined ? undefined : N5StudyEngine.validate(d.smartStudy);
+      const personalDictionary=allowPersonalization && d.personalDictionary!==undefined?
+        window.n5PersonalDictionary.validate(d.personalDictionary):undefined;
+      const companionPrefs=allowPersonalization && d.companionPrefs!==undefined?
+        window.n5Usagi.validate(d.companionPrefs):undefined;
       let personalization;
       if (allowPersonalization && d.personalization!==undefined) {
         const {appearance,reading,pins}=d.personalization || {};
@@ -7055,12 +7183,14 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         ...(d.uiEffects === undefined ? {} : {uiEffects:d.uiEffects}),
         ...(personalization === undefined ? {} : {personalization}),
         ...(smartStudy === undefined ? {} : {smartStudy}),
+        ...(personalDictionary===undefined?{}:{personalDictionary}),
+        ...(companionPrefs===undefined?{}:{companionPrefs}),
         reviewData:d.reviewData||{},mistakes:(d.mistakes||[]).filter(object),
         studyLog:(d.studyLog||[]).filter(x=>object(x)&&typeof x.date==='string'),
         lastPosition:d.lastPosition||null,ttsRate:Math.max(.5,Math.min(2,Number(d.ttsRate)||1))};
     }
     function n5WriteBackup(backup, searchHistory) {
-      const {smartStudy, uiEffects, personalization, ...progress} = backup;
+      const {smartStudy, uiEffects, personalization, personalDictionary, companionPrefs, ...progress} = backup;
       Object.assign(state, progress);
       if (!saveState() || !n5PersonalCommit(backup.personalCards)) throw Error('Không lưu được tiến độ.');
       localStorage.setItem('n5_hub_last_position',JSON.stringify(state.lastPosition));
@@ -7068,6 +7198,8 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       // Older files and older cloud snapshots leave local Smart Study data intact.
       if (smartStudy !== undefined) window.n5SmartStudy.restore(smartStudy);
       if (uiEffects !== undefined) n5ApplyEffects(uiEffects);
+      if (personalDictionary!==undefined) window.n5PersonalDictionary.restore(personalDictionary);
+      if (companionPrefs!==undefined) window.n5Usagi.restore(companionPrefs);
       if (personalization) {
         window.n5Appearance.save(personalization.appearance);
         window.n5Reading.save(personalization.reading);
@@ -7076,7 +7208,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     }
 
     function n5RestoreSnapshot(backup, searchHistory, keepRecovery = false) {
-      const old = n5BackupPayload(backup.personalization!==undefined);
+      const old = n5BackupPayload(backup.personalization!==undefined || backup.personalDictionary!==undefined || backup.companionPrefs!==undefined);
       const oldSmartRaw = localStorage.getItem('n5_smart_study_v1');
       if (keepRecovery && !n5CloudWrite(N5_CLOUD_RECOVERY, old)) {
         throw Error('Không đủ bộ nhớ để tạo bản khôi phục an toàn. Hãy xuất JSON trước.');
@@ -7109,12 +7241,13 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
         let backup,raw;
         try{raw=JSON.parse(reader.result);backup=n5ValidateBackup(raw);if(raw.searchHistory!==undefined&&(!Array.isArray(raw.searchHistory)||raw.searchHistory.length>15||raw.searchHistory.some(q=>typeof q!=='string'||q.length>2000)))throw Error('Lịch sử tìm kiếm không hợp lệ.');}
         catch(error){showToast('File sao lưu không hợp lệ: '+error.message);return;}
-        const stored = n5CloudStoredValues(N5_CLOUD_SHARED_KEYS);
+        const importedKeys=[...N5_CLOUD_SHARED_KEYS,window.n5PersonalDictionary.key,window.n5Usagi.key];
+        const stored = n5CloudStoredValues(importedKeys);
         const message=`Khôi phục ${backup.completedItems.length} mục đã học, ${backup.bookmarks.length} dấu trang và ${Object.keys(backup.reviewData).length} lịch ôn? Tiến độ hiện tại sẽ được thay bằng dữ liệu trong file, gồm Smart Study nếu có. Bạn nên tải bản sao lưu hiện tại trước khi tiếp tục.`;
         if(!window.confirm(message))return;
         try {
           await window.n5SmartStudy.withLock(() => {
-            if (stored !== n5CloudStoredValues(N5_CLOUD_SHARED_KEYS)) throw Error('Dữ liệu vừa thay đổi. Hãy kiểm tra rồi thử lại.');
+            if (stored !== n5CloudStoredValues(importedKeys)) throw Error('Dữ liệu vừa thay đổi. Hãy kiểm tra rồi thử lại.');
             n5RestoreSnapshot(backup, raw.searchHistory);
           });
           renderBackupHub(document.getElementById('mainContainer'));
@@ -8230,7 +8363,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5MistakeLearningLink(item) {
       const button=(action,label)=>`<button type="button" onclick="${action}" class="n5-mistake-link">${label}</button>`;
       if (item.source==='particle-studio' && item.exerciseId) {
-        return button(`n5OpenLearningTool('particle-studio',this,{exerciseId:${studyJsStringArg(item.exerciseId)}})`,'Luyện lại trợ từ');
+        return button(`n5OpenWorkspace('particleStudio',{exerciseId:${studyJsStringArg(item.exerciseId)}})`,'Luyện lại trợ từ');
       }
       if (['grammar-checker','sentence-builder'].includes(item.source) && item.contentId && item.key) {
         return button(`n5TrainMistake(${studyJsStringArg(item.key)},this)`,item.contentId==='checker-kana'?'Kiểm tra lại câu':'Luyện cấu trúc');
@@ -8662,7 +8795,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       const history=p.searchHistory===undefined?[]:p.searchHistory;
       if(!Array.isArray(history)||history.length>15||history.some(x=>typeof x!=='string'||x.length>2000))throw Error('Lịch sử tìm kiếm không hợp lệ.');
       if(JSON.stringify(p).length>5*1024*1024)throw Error('Bản đồng bộ vượt giới hạn 5 MB.');
-      return {version:'N5Hub-6.2.0-rc.1',...validated,searchHistory:history};
+      return {version:'N5Hub-6.3.0-rc.1',...validated,searchHistory:history};
     }
     function n5CloudRememberBase(row,p){
       n5CloudBase={uid:n5CloudSession.user.id,revision:Number(row.revision),sig:n5CloudSignature(p),updated:row.updated_at||new Date().toISOString(),auto:n5CloudEnabled};
@@ -8875,7 +9008,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function n5CloudPanel(){
       const esc=studyEscape,button='rounded-xl px-4 py-3 text-sm font-bold';
       return `<section id="n5-cloud-panel" class="rounded-3xl border border-sky-200 dark:border-sky-800 bg-white/80 dark:bg-slate-900/80 p-4 sm:p-5 space-y-3">
-        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v6.2.0-rc.1</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
+        <div><p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Cloud Sync · v6.3.0-rc.1</p><h2 class="text-xl font-extrabold">Tài khoản & đồng bộ</h2></div>
         <p id="n5-cloud-status" role="status" class="rounded-xl bg-sky-50 dark:bg-sky-950/30 p-3 text-sm leading-relaxed">${esc(n5CloudText)}</p>
         ${n5CloudSession?`<p class="text-sm break-all">Đăng nhập: <b>${esc(n5CloudSession.user.email||'Tài khoản của bạn')}</b></p>
         <button type="button" onclick="n5CloudSync()" class="w-full ${button} bg-sky-600 text-white">Đồng bộ ngay</button>
