@@ -274,7 +274,7 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
         <label>Tìm mẫu theo tiếng Nhật hoặc nghĩa <input name="filter" autocomplete="off"></label>
         ${group('<button type="button" class="n5-lookup-chip" data-lookup="grammar-filter">Lọc mẫu</button>')}
         <fieldset class="n5-grammar-compare-list"><legend>Chọn 2–4 mẫu</legend>
-          ${[...TOPICS.values()].map(topic=>`<label data-compare-topic><input type="checkbox" name="topics" value="${esc(topic.id)}">
+          ${[...TOPICS.values()].map(topic=>`<label data-compare-topic="${esc([topic.formula,...(topic.aliases || [])].join(' '))}"><input type="checkbox" name="topics" value="${esc(topic.id)}">
           <span>${esc(topic.title)}</span> · ${esc(topic.meaning)}</label>`).join('')}</fieldset>
         <button type="submit" class="n5-lookup-chip">Đối chiếu</button>
         <p role="status"></p><div data-grammar-picked></div>
@@ -384,7 +384,7 @@ export function createGrammarView({esc,button,detailButton,settings,toggleDispla
         const form=control.closest('form');
         const query=fold(form.elements.filter.value);
         for (const label of form.querySelectorAll('[data-compare-topic]')) {
-          label.hidden=!label.querySelector('input').checked && !fold(label.textContent).includes(query);
+          label.hidden=!label.querySelector('input').checked && !fold(label.textContent+' '+label.dataset.compareTopic).includes(query);
         }
         break;
       }

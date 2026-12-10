@@ -34,6 +34,11 @@ html.dark #handwritingSearchPanel {
   --hw-accent: #a5e2ff;
   --hw-tint: #38bdf818;
 }
+html:root[data-n5-theme=native] #handwritingSearchPanel {
+  --hw-board: var(--n5-surface-soft);
+  --hw-ink: var(--n5-text);
+  --hw-accent: var(--n5-accent-strong);
+}
 html:has(#handwritingSearchPanel[open]) { overflow: hidden; overscroll-behavior: none; }
 
 .n5-handwriting-header,
@@ -129,11 +134,6 @@ html:has(#handwritingSearchPanel[open]) { overflow: hidden; overscroll-behavior:
 .n5-handwriting-scope { margin-block: .6rem 0; }
 
 @media (max-width: 720px), (max-height: 570px) {
-  #handwritingSearchPanel {
-    --hw-board: var(--n5-surface-soft);
-    --hw-ink: var(--n5-text);
-    --hw-accent: var(--n5-accent-strong);
-  }
   #handwritingSearchPanel[open] .n5-handwriting-board {
     width: min(100%, calc(var(--n5-visual-viewport, 100dvh) * .31), 16rem);
   }

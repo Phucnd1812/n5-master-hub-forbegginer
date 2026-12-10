@@ -407,7 +407,7 @@ test('contextual lookup supports IME and preserves a grammar exercise on return'
   assert.equal(await page.locator('#globalSearchInput').inputValue(),'薬を飲んでから寝なければなりません。');
   assert.equal(await analysis.getByRole('tab',{name:'Ngữ pháp',exact:true}).getAttribute('aria-selected'),'true');
   await analysis.getByRole('tab',{name:'Tổng hợp',exact:true}).click();
-  await analysis.locator('.n5-lookup-phrases [data-lookup="part"]').filter({hasText:'飲んでから'}).first().click();
+  await analysis.locator('.n5-lookup-phrases').getByRole('button',{name:'飲んでから',exact:true}).first().click();
   await dialog.getByRole('button',{name:'飲',exact:true}).click();
   await dialog.getByText(/Thứ tự nét ·/).click();
   assert(await dialog.locator('svg.n5-lookup-strokes path').count() > 0);
@@ -2529,7 +2529,7 @@ test('Alpha 2 links the sample sentence to both roots and grammar while restorin
   await area.locator('.n5-translation-output').getByText('Tôi vẫn chưa đọc cuốn sách đã mua hôm qua.',{exact:true}).waitFor();
   await area.locator('[data-translation-result]').getByText(/Khi câu tiếng Nhật lược chủ thể/).waitFor();
   const overview=area.getByRole('tabpanel',{name:'Tổng hợp'});
-  const bought=overview.locator('.n5-token').filter({hasText:'買った'}).first();
+  const bought=overview.getByRole('button',{name:'買った',exact:true}).first();
   await bought.scrollIntoViewIfNeeded();
   const mainScroll=()=>page.locator('#mainContainer').evaluate(node=>node.scrollTop);
   const before=await mainScroll();
@@ -2552,7 +2552,7 @@ test('Alpha 2 links the sample sentence to both roots and grammar while restorin
   assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
   assert.equal(await mainScroll(),before);
   assert(await bought.evaluate(node=>document.activeElement===node));
-  await overview.locator('.n5-token').filter({hasText:'読んでいません'}).first().click();
+  await overview.getByRole('button',{name:'読んでいません',exact:true}).first().click();
   await page.getByRole('dialog').getByRole('button',{name:'Mở mục từ gốc 読む'}).click();
   await page.getByRole('dialog',{name:'読む',exact:true}).getByRole('button',{name:'Đóng',exact:true}).click();
   for (const [id,title] of [['relative-clause','Mệnh đề bổ nghĩa danh từ'],['mada-teinai','まだ～ていません']]) {
@@ -2968,6 +2968,12 @@ test('6.2 Particle Studio accepts contextual alternatives and connects mistakes 
   const form=dialog.locator('.n5-particle-exercise');
   const slots=form.locator('select');
   await slots.nth(0).selectOption('が');
+  const furigana=dialog.getByRole('button',{name:'Furigana',exact:true});
+  await furigana.click();
+  assert.equal(await form.locator('rt').first().isVisible(),false);
+  await furigana.click();
+  assert(await form.locator('rt').first().isVisible());
+  assert.equal(await slots.nth(0).inputValue(),'が');
   await slots.nth(1).selectOption('で');
   await slots.nth(2).selectOption('を');
   await form.getByRole('button',{name:'Kiểm tra',exact:true}).click();

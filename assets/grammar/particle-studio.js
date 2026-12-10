@@ -78,7 +78,7 @@ const readStats = () => {
   } catch { return {total:0,correct:0,pairs:{}}; }
 };
 
-export function mountParticleStudio(root,{open,review,mistake,message,ruby,exerciseId,particle}) {
+export function mountParticleStudio(root,{open,review,mistake,message,ruby,reading,toggleReading,exerciseId,particle}) {
   root.className='n5-grammar-chapter n5-particle-studio';
   const focus=new Set(SETS.flatMap(set=>set.accepted.flat()));
   let group=focus.has(particle)?particle:'all';
@@ -98,15 +98,16 @@ export function mountParticleStudio(root,{open,review,mistake,message,ruby,exerc
     const set=choices()[pointer % choices().length];
     recorded=false;
     root.innerHTML='<p>Chọn trợ từ dựa trên vai trò của từng thành phần trong câu.</p>'+
-      '<div class="n5-lookup-actions">'+button('compare','So sánh ngữ pháp')+button('mistakes','Sổ tay câu sai')+'</div>'+
+      '<div class="n5-lookup-actions">'+button('compare','So sánh ngữ pháp')+button('mistakes','Sổ tay câu sai')+
+      '<button type="button" class="n5-lookup-chip" data-particle-action="reading" aria-pressed="'+reading()+'">Furigana</button></div>'+
       '<label>Phạm vi luyện <select name="particles"><option value="all">Tất cả trợ từ</option>'+
       PARTICLES.map(([label,values])=>'<optgroup label="'+esc(label)+'">'+values.map(value=>
         '<option value="'+value+'" '+(value===group?'selected':'')+'>'+value+'</option>').join('')+'</optgroup>').join('')+'</select></label>'+
       '<h3>'+esc(set.section)+'</h3><p>'+esc(set.context)+'</p>'+
       '<details><summary>Gợi ý suy luận</summary><p>'+esc(set.hint)+'</p></details>'+
-      '<form class="n5-particle-exercise" lang="ja">'+set.chunks.map((part,i)=>ruby(part,set.readings[i])+
+      '<form class="n5-particle-exercise" lang="ja">'+set.chunks.map((part,i)=>'<span class="n5-particle-clause">'+ruby(part,set.readings[i])+
         (set.slots[i]?'<select required name="slot" aria-label="Trợ từ '+(i+1)+'" lang="ja"><option value="">（　）</option>'+
-          set.slots[i].map(([value])=>'<option>'+value+'</option>').join('')+'</select>':'')).join('')+
+          set.slots[i].map(([value])=>'<option>'+value+'</option>').join('')+'</select>':'')+'</span>').join(' ')+
       '<div class="n5-lookup-actions" lang="vi"><button type="submit" class="n5-lookup-chip">Kiểm tra</button>'+
       button('next','Câu tiếp theo')+'</div></form>'+
       '<p role="status" data-particle-feedback></p><ol data-particle-reasons></ol>'+
@@ -164,6 +165,11 @@ export function mountParticleStudio(root,{open,review,mistake,message,ruby,exerc
     if (action==='grammar') open('grammar',control.dataset.value,control);
     if (action==='compare') open('grammar','library:compare',control);
     if (action==='mistakes') open('mistakes','',control);
+    if (action==='reading') {
+      toggleReading();
+      root.querySelectorAll('ruby rt').forEach(item=>{item.hidden=!reading();});
+      control.setAttribute('aria-pressed',String(reading()));
+    }
     if (action==='review' && await review(control.dataset.value)) control.textContent='Đã có trong danh sách ôn';
   });
 }

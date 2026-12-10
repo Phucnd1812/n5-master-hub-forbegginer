@@ -984,6 +984,7 @@ export function createLookupUI(app) {
       const root=document.createElement('section');
       body.replaceChildren(root);
       if (studio) studio.mountParticleStudio(root,{...frame.payload,ruby:(text,kana)=>verifiedRuby(text,kana,settings.furigana),
+        reading:()=>settings.furigana,toggleReading:()=>toggleDisplay('furigana'),
         open:(type,id,origin)=>type==='mistakes'?app.openCourse(()=>app.goModule('mistakes')):openDetail(type,id,origin),
         review:app.review,mistake:app.mistake,message:app.message});
       else root.textContent='Chưa mở được bài luyện. Hãy thử lại.';

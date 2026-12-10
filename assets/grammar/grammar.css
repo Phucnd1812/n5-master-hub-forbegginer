@@ -123,7 +123,14 @@
   font-size: clamp(1.08rem,3vw,1.4rem);
   line-height: 2.25;
 }
-.n5-particle-exercise select { margin-inline: .22rem; vertical-align: middle; }
+.n5-particle-clause { display: inline-block; max-width: 100%; }
+.n5-particle-studio .n5-particle-exercise select {
+  display: inline-block;
+  width: auto;
+  min-width: 4.35rem;
+  margin-inline: .22rem;
+  vertical-align: middle;
+}
 .n5-particle-studio [data-particle-reasons], .n5-particle-roles {
   padding-inline-start: 1.25rem;
 }
