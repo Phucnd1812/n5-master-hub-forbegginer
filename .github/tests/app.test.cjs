@@ -3027,6 +3027,8 @@ test('6.3 Sentence Workspace reuses the submitted text for particles, checking a
   await workspace.getByRole('tab',{name:'Cách diễn đạt',exact:true}).click();
   await workspace.getByText('本を読んだ。',{exact:true}).waitFor();
   assert.equal(await page.locator('#globalSearchInput').inputValue(),query);
+  await page.evaluate(()=>navigateTo('sentenceWorkspace'));
+  await page.locator('#n5SentenceText').waitFor();
 });
 
 test('6.3 Personal Dictionary saves one entry and keeps its backup out of Cloud Sync', {timeout:90_000}, async t=>{

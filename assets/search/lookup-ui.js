@@ -327,7 +327,7 @@ export function createLookupUI(app) {
     const input=form.elements.sentence;
     const results=root.querySelector('[data-workspace-results]');
     const status=root.querySelector('[data-workspace-status]');
-    let request, query='', analyzed;
+    let request, query='', analyzed, initialSeedPending=Boolean(sentence);
     input.value=sentence;
     function examples() {
       const history=app.recent().filter(text=>text.length>5).slice(0,3);
@@ -337,6 +337,7 @@ export function createLookupUI(app) {
     examples();
     function selectedTab() { return results.querySelector('[data-result-tab][aria-selected=true]')?.dataset.resultTab; }
     async function run(submitted) {
+      initialSeedPending=false;
       const text=input.value.trim();
       if (!text) { input.focus(); return; }
       if (text===query) {
@@ -421,9 +422,10 @@ export function createLookupUI(app) {
       examples();
       results.querySelectorAll('rt').forEach(node=>{node.hidden=!settings.furigana;});
       form.querySelector('[data-lookup=workspace-reading]').setAttribute('aria-pressed',String(settings.furigana));
+      if (initialSeedPending) void run(false);
       if (query && !results.querySelector('[data-translation-result]')) mountTranslation(results,query,analyzed,false,false);
     };
-    if (sentence) void run(false);
+    if (sentence && root.isConnected) void run(false);
   }
 
   async function mountParticleWorkspace(root,options={}) {

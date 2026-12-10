@@ -3465,7 +3465,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
     function renderStudyWorkspace(main,kind) {
       const view=state.currentView;
       const seed=n5WorkspaceSeed;
-      n5WorkspaceSeed=null;
+      n5WorkspaceSeed=undefined;
       const saved=n5PendingContext?.workspace || (!seed && n5WorkspacePages.get(view));
       if (saved) {
         if (main.firstElementChild!==saved) main.replaceChildren(saved);
@@ -3480,7 +3480,7 @@ html.dark .n5-kanji-profile-btn{color:#7dd3fc;background:rgba(14,165,233,.10)}
       main.replaceChildren(root);
       n5WorkspacePages.set(view,root);
       n5LoadLookup().then(lookup=>kind==='sentence'?lookup.mountSentenceWorkspace(root,seed):lookup.mountParticleWorkspace(root,seed)).catch(()=>{
-        n5WorkspacePages.delete(view);
+        if (n5WorkspacePages.get(view)===root) n5WorkspacePages.delete(view);
         root.textContent='Chưa mở được không gian học. Hãy thử mở lại từ thanh điều hướng.';
       });
     }
