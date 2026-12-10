@@ -118,3 +118,30 @@ html:has(#handwritingSearchPanel[open]) { overflow: hidden; overscroll-behavior:
   #recognizeHandwritingBtn { margin-inline-start: 0; }
   .n5-handwriting-board { width: min(100%, 38dvh, 19rem); }
 }
+
+.n5-handwriting-more > summary {
+  min-height: 44px;
+  padding: .65rem 0;
+  cursor: pointer;
+  color: var(--hw-accent);
+  font-weight: 700;
+}
+.n5-handwriting-scope { margin-block: .6rem 0; }
+
+@media (max-width: 720px), (max-height: 570px) {
+  #handwritingSearchPanel {
+    --hw-board: var(--n5-surface-soft);
+    --hw-ink: var(--n5-text);
+    --hw-accent: var(--n5-accent-strong);
+  }
+  #handwritingSearchPanel[open] .n5-handwriting-board {
+    width: min(100%, calc(var(--n5-visual-viewport, 100dvh) * .31), 16rem);
+  }
+  .n5-handwriting-layout { gap: .5rem; }
+  .n5-handwriting-top { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .n5-handwriting-top .handwriting-candidate { justify-content: center; padding-inline: .15rem; }
+  .n5-handwriting-top .handwriting-candidate span { display: none; }
+  .n5-handwriting-top .handwriting-candidate strong { font-size: clamp(1.2rem,5vw,1.65rem); }
+  .n5-handwriting-meta { font-size: .72rem; }
+  .n5-handwriting-header p { display: none; }
+}

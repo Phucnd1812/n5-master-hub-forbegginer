@@ -48,7 +48,7 @@ async function checkUpgrade() {
   const baseline = resolve(process.argv[2]);
   const current = release(candidate);
   const previousRelease=release(baseline);
-  assert(previousRelease==='5.56.1' || /^6\.[01]\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
+  assert(previousRelease==='5.56.1' || /^6\.[012]\.0(?:-(?:alpha|beta|rc)\.\d+)?$/u.test(previousRelease),previousRelease);
   const savedMistake='Câu sai đã lưu trên v' + previousRelease;
   assert.notEqual(current,previousRelease);
   checkKanjiAssets(baseline);
@@ -79,7 +79,8 @@ async function checkUpgrade() {
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     assert.equal(await page.title(),'N5 Master Hub v' + previousRelease);
     const shard='assets/dictionary/v1/words/r-sh.json';
-    const previousShard=await page.evaluate(path=>fetch(path+'?v=3').then(response=>response.text()),shard);
+    const oldShard=shard+(previousRelease.startsWith('6.2.')?'?v=5':previousRelease.startsWith('6.1.')?'?v=4':'?v=3');
+    const previousShard=await page.evaluate(path=>fetch(path).then(response=>response.text()),oldShard);
     assert(previousShard.includes('週末'));
     networkAvailable = false;
     const baselineOfflineMs = await measureOfflineLookup(page);
@@ -156,10 +157,14 @@ async function checkUpgrade() {
       }));
     });
     for (const {expected,actual} of iconSizes) assert.equal(actual,expected);
-    const retainedShard=await page.evaluate(path=>fetch(path+'?v=3').then(response=>response.text()),shard);
+    const retainedShard=await page.evaluate(path=>fetch(path).then(response=>response.text()),oldShard);
     assert.equal(retainedShard,previousShard);
     if (current.startsWith('6.1.') && !previousRelease.startsWith('6.1.')) {
       const fallback=await page.evaluate(path=>fetch(path+'?v=4').then(response=>response.text()),shard);
+      assert.equal(fallback,previousShard);
+    }
+    if (current.startsWith('6.2.')) {
+      const fallback=await page.evaluate(path=>fetch(path+'?v=5').then(response=>response.text()),shard);
       assert.equal(fallback,previousShard);
     }
     assert.deepEqual(await snapshot(page),{...afterExam,data:{...afterExam.data,uiEffects:'balanced'}});

@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.2.0-rc.1 — Language Intelligence Edition
+
+- Viết tay hiện ngay năm ứng viên đầu dưới canvas trên mobile. Giữ các phạm vi, nhận diện tự động và đường nhận diện dự phòng ngoại tuyến.
+- Bổ sung nghĩa Việt cho 318 mục nguồn và mở rộng các cụm ngữ cảnh. Tải song song từ điển lõi và kho tích hợp khi khởi động tra cứu.
+- Sentence Workspace dùng một câu xuyên suốt phân tích, trợ từ, kiểm tra và đối chiếu thể nói. Particle Studio có bài đa đáp án theo ngữ cảnh, Sổ tay câu sai và lối thêm bài liên quan vào ôn.
+- Tìm và đối chiếu nhiều mẫu trong Grammar Comparison. Ví dụ có Furigana ruby khi ghép được cách đọc với mặt chữ. [Checkpoint và kiểm thử](docs/v6.2/progress.md)
+
 ## v6.1.0-rc.2 — Nhận diện Washi Usagi
 
 - Dùng bộ Washi Usagi người dùng gửi cho thanh điều hướng, favicon 16/32 px, Apple Touch Icon và biểu tượng PWA 192/512 px, gồm bản maskable.

@@ -64,7 +64,7 @@ test('grammar chapters and comparisons retain reading and link directly to pract
     GRAMMAR_GUIDES.map(guide => [guide.id,guide.examples]),
     COMPARISONS.map(row => ['compare:' + row[0],row[5].map(side => side[2])]),
   );
-  assert.equal(topics.length,195);
+  assert.equal(topics.length,197);
   const readings = new Map();
   let examples = 0;
   for (const [id,samples] of topics) {
@@ -83,5 +83,26 @@ test('grammar chapters and comparisons retain reading and link directly to pract
       examples++;
     }
   }
-  assert.equal(examples,396);
+  assert.equal(examples,401);
+});
+
+test('6.2 checks authored alternatives and adds ruby only with an unambiguous alignment',async ()=>{
+  const [{particleExercises,gradeParticles},{readingRuns,verifiedRuby}]=await Promise.all([
+    import('../../assets/grammar/particle-studio.js'),import('../../assets/ui/furigana.js'),
+  ]);
+  const library=particleExercises.find(set=>set.id==='library-action');
+  assert(gradeParticles(library,['は','で','を']).correct);
+  assert(gradeParticles(library,['が','で','を']).correct);
+  assert(!gradeParticles(library,['が','に','を']).correct);
+  assert.equal(gradeParticles(library,['が','','を']),null);
+  for (const exercise of particleExercises) {
+    assert.equal(exercise.slots.length,exercise.chunks.length-1);
+    assert.equal(exercise.chunks.length,exercise.readings.length);
+    assert(gradeParticles(exercise,exercise.accepted.map(options=>options[0])).correct,exercise.id);
+  }
+  assert.deepEqual(readingRuns('駅で切符を買います。','えきできっぷをかいます。'),
+    [['駅','えき'],['で',''],['切符','きっぷ'],['を',''],['買','か'],['います',''],['。','']]);
+  assert.equal(readingRuns('山の中','やまののなか'),null);
+  assert.doesNotMatch(verifiedRuby('ひらがな','ひらがな'),/<ruby>/u);
+  assert.match(verifiedRuby('本を読む','ほんをよむ'),/<ruby>本<rt[^>]*>ほん<\/rt><\/ruby>を<ruby>読/u);
 });
