@@ -172,7 +172,9 @@ window.n5PersonalDictionary=(()=>{
     });
     root.addEventListener('change',event=>{
       const field=event.target;
-      if (['type','collection','sort'].includes(field.name)) {preferences[field.name]=field.value;limit=16;drawList();}
+      if (field.matches('select[name=type],select[name=collection],select[name=sort]')) {
+        preferences[field.name]=field.value;limit=16;drawList();
+      }
       if (field.name==='keepHistory') {
         try {restore({...snapshot(),keepHistory:field.checked});hooks.historyChange();}
         catch {status.textContent='Chưa lưu được tùy chọn.';}

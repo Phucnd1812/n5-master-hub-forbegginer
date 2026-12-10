@@ -5,7 +5,7 @@ import {GRAMMAR_BY_ID} from '../search/grammar-data.js';
 const sections=[
   ['Chủ đề, chủ thể và đối tượng',[['は','topic'],['が','subject'],['を','object']]],
   ['Địa điểm, hướng, mốc và nguồn',[['に','particle-ni'],['で','particle-de'],['へ','particle-e'],['から','particle-kara'],['まで','particle-kara']]],
-  ['Quan hệ và phạm vi',[['と','particle-to'],['も','particle-mo'],['の','particle-no'],['や','g11b_6'],['より','g12a_1']]],
+  ['Quan hệ và phạm vi',[['と','particle-to'],['も','particle-mo'],['の','particle-no'],['や','g6c_12'],['より','g3d_15']]],
 ];
 const comparisons=[
   ['は・が','compare:topic-subject','Chọn は để đặt chủ đề. Chọn が để làm nổi bật chủ thể, như khi trả lời “ai?”.','は'],
@@ -26,7 +26,7 @@ export function mountParticleWorkspace(root,hooks) {
   }));
   const particles=sections.flatMap(([,rows])=>rows.map(([kana])=>kana));
   const filterValues=[
-    ...[...new Set(lessons.values())].map(lesson=>['lesson:'+lesson,'Bài '+lesson]),
+    ...[...new Set(lessons.values())].map(lesson=>['lesson:'+lesson,lesson]),
     ...[...new Set(exercises.map(set=>set.section))].map(section=>['section:'+section,section]),
     ...particles.map(kana=>['particle:'+kana,kana]),
     ...comparisons.map(([group])=>['group:'+group,group+' · Nhóm dễ nhầm']),

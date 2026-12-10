@@ -40,11 +40,11 @@ const SETS = [
     ], accepted:[['から','より'],['まで']]},
   {id:'list', section:'Quan hệ và phạm vi', context:'Nêu sách và vở làm hai ví dụ về những thứ đã mua. Danh sách còn những món khác.', vi:'Tôi mua sách, vở và một số thứ khác.',
     chunks:['本','ノートを買いました。'], readings:['ほん','ノートをかいました。'],
-    grammar:'g11b_6', hint:'Danh sách mang tính ví dụ, còn có món khác.',
+    grammar:'g6c_12', course:'g6c_12', hint:'Danh sách mang tính ví dụ, còn có món khác.',
     slots:[[['や','Liệt kê không hết các ví dụ.'],['と','Liệt kê những món được nêu, thiếu dấu hiệu “ví dụ như” của bài.'],['の','Nối danh từ theo quan hệ bổ nghĩa, không liệt kê.']]], accepted:[['や']]},
   {id:'compare', section:'Quan hệ và phạm vi', context:'Bạn thấy mùa xuân ấm hơn mùa đông.', vi:'Mùa xuân ấm hơn mùa đông.',
     chunks:['冬','春のほうが暖かいです。'], readings:['ふゆ','はるのほうがあたたかいです。'],
-    grammar:'g12a_1', hint:'Tìm dấu hiệu đánh dấu chuẩn dùng để so sánh.',
+    grammar:'g3d_15', course:'g3d_15', hint:'Tìm dấu hiệu đánh dấu chuẩn dùng để so sánh.',
     slots:[[['より','Mùa đông là mốc để so với mùa xuân.'],['まで','Nêu điểm cuối của khoảng.'],['へ','Nêu hướng di chuyển.']]], accepted:[['より']]},
 ];
 

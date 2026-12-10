@@ -3050,6 +3050,7 @@ test('6.3 Personal Dictionary saves one entry and keeps its backup out of Cloud 
   await row.getByRole('textbox',{name:'Ghi chú cá nhân'}).fill('Đọc thành tiếng');
   await row.getByRole('textbox',{name:'Bộ sưu tập'}).fill('Ở thư viện');
   await row.getByRole('button',{name:'Lưu ghi chú'}).click();
+  await page.getByText('Đã lưu ghi chú và bộ sưu tập.',{exact:true}).waitFor({timeout:5000});
   await page.getByRole('checkbox',{name:'Ghi lịch sử tra cứu'}).uncheck();
   const data=await page.evaluate(()=>({manual:n5BackupPayload(true),cloud:n5BackupPayload()}));
   assert.equal(data.manual.personalDictionary.entries.length,1);
