@@ -2448,6 +2448,7 @@ test('the welcome is optional, the gallery is a separate route, and previews wai
   await page.locator('#n5LearningSettings').click();
   await page.getByRole('heading',{name:'Giao diện & Cá nhân hóa',exact:true}).waitFor();
   const gallery=page.getByRole('group',{name:'Chọn chủ đề xem trước'});
+  await gallery.waitFor();
   assert.equal(await gallery.getByRole('button').count(),7);
   await gallery.getByRole('button',{name:'Japanese Native',exact:true}).click();
   assert.equal(await page.locator('.n5-studio-sample .n5-studio-stage').getAttribute('data-n5-theme'),'native');
