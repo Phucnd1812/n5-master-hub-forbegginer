@@ -1,0 +1,32 @@
+{
+  "welcome": {
+    "webp": "assets/welcome-256.webp",
+    "webp2x": "assets/welcome-512.webp",
+    "pngFallback": "assets/welcome-512.png"
+  },
+  "study": {
+    "webp": "assets/study-256.webp",
+    "webp2x": "assets/study-512.webp",
+    "pngFallback": "assets/study-512.png"
+  },
+  "thinking": {
+    "webp": "assets/thinking-256.webp",
+    "webp2x": "assets/thinking-512.webp",
+    "pngFallback": "assets/thinking-512.png"
+  },
+  "celebrate": {
+    "webp": "assets/celebrate-256.webp",
+    "webp2x": "assets/celebrate-512.webp",
+    "pngFallback": "assets/celebrate-512.png"
+  },
+  "encourage": {
+    "webp": "assets/encourage-256.webp",
+    "webp2x": "assets/encourage-512.webp",
+    "pngFallback": "assets/encourage-512.png"
+  },
+  "sleep": {
+    "webp": "assets/sleep-256.webp",
+    "webp2x": "assets/sleep-512.webp",
+    "pngFallback": "assets/sleep-512.png"
+  }
+}

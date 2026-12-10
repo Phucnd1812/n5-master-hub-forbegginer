@@ -1,5 +1,10 @@
 # Changelog
 
+## v6.3.0-rc.2 — Usagi Companion
+
+- Bật sáu tư thế Usagi trên GitHub Pages bằng bộ ảnh web đã duyệt. Có tùy chọn hiển thị và giảm chuyển động trong Sao lưu & khôi phục.
+- Lưu WebP, PNG dự phòng và manifest vào cache theo phiên bản để Usagi dùng được ngoại tuyến. [Checkpoint 6.3](docs/v6.3/progress.md)
+
 ## v6.3.0-rc.1 — Personal Experience Edition
 
 - Mở Particle Studio và Không gian học câu thành trang riêng. Giữ bản nháp, đáp án, tab và vị trí khi quay lại.
